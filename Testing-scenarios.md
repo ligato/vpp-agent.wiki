@@ -2,7 +2,7 @@
 
 ## Unit tests
 
-These tests should test functionality at the package level.
+_These tests should test functionality at the package level._
 
 - **ifplugin**
   * [ ] ...
@@ -18,3 +18,10 @@ These tests should test functionality at the package level.
   * [ ] ...
 - **l4plugin**
   * [ ] ...
+
+## Scenario tests
+
+_Theses tests basically test whole agent while mocking all external services (ETCD, VPP, ..). This means they should be called from northbound API and then check that various related plugins act as expected._
+
+- **memif suite**
+  * [ ] add/delete interface
