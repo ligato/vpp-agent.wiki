@@ -1,8 +1,12 @@
 # Testing scenarios
 
-## Unit tests
+- [[Unit tests|Testing-scenarios#unit-tests]]
+  > _These tests should test functionality at the package level._
 
-_These tests should test functionality at the package level._
+- [[Scenario tests|Testing-scenarios#scenario-tests]]
+  > _Theses tests basically test whole agent while mocking all external services (ETCD, VPP, etc.). This means they should be called from northbound API and then check that various related plugins act as expected._
+
+## Unit tests
 
 - **ifplugin**
   * [ ] ...
@@ -20,8 +24,6 @@ _These tests should test functionality at the package level._
   * [ ] ...
 
 ## Scenario tests
-
-_Theses tests basically test whole agent while mocking all external services (ETCD, VPP, ..). This means they should be called from northbound API and then check that various related plugins act as expected._
 
 - **memif suite**
   * [ ] add/delete interface
