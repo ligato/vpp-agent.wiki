@@ -6,7 +6,7 @@ These tests should test functionality at the package level.
 
 - **ifplugin**
   * [x] xxx
-- **l2plugin** - @jgloncak
+- **l2plugin** - [@jgloncak](https://github.com/jgloncak)
   * [x] xxx
   - **bdidx**
     * [ ] index metadata
