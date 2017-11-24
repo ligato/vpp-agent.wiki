@@ -1,7 +1,20 @@
 # Testing scenarios
 
-- `ifplugin`
-  - [x] test add interface
-- `l2plugin`
-- `l3plugin`
-  - [ ] test arp
+## Unit tests
+
+These tests should test functionality at the package level.
+
+- **ifplugin**
+  * [x] xxx
+- **l2plugin** - @jgloncak
+  * [x] xxx
+  - **bdidx**
+    * [ ] index metadata
+    * [ ] register/unregister name
+    * [ ] lookup index
+    * [ ] lookup name
+    * [ ] lookup by iface name
+- **l3plugin**
+  * [ ] xxx
+- **l4plugin**
+  * [ ] xxx
