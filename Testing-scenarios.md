@@ -27,3 +27,12 @@
 
 - **memif suite**
   * [ ] add/delete interface
+- **ifplugin/l2plugin integration**
+  * [ ] add/remove bridge domain with interfaces
+  * [ ] add/remove interfaces to existing bridge domain
+  * [ ] add interface, bridge domain and FIB entry (also in reversed order)
+  * [ ] configure FIB entry, then remove interface
+- **ifplugin/l3plugin integration**
+  * [ ] add interface and arp entry (also in reversed order)
+  * [ ] add interface and route (also in reversed order)
+
