@@ -10,7 +10,7 @@
 
 - **ifplugin**
   * [ ] ...
-- **l2plugin** - [@jgloncak](https://github.com/jgloncak)
+- **l2plugin**
   * [ ] ...
   - **bdidx**
     * [ ] index metadata
@@ -35,4 +35,9 @@
 - **ifplugin/l3plugin integration**
   * [ ] add interface and arp entry (also in reversed order)
   * [ ] add interface and route (also in reversed order)
-
+- **ifplugin resync**
+  * [ ] add interfaces of every type, restart agent & vpp 
+  * [ ] add interfaces of every type, restart agent only
+  * [ ] add/remove interfaces while agent is off with empty VPP
+  * [ ] add/remove interfaces while agent is off with configured VPP
+  * [ ] start agent with unknown interface on VPP (ETCD config does not exist)   
