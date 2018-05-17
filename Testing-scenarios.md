@@ -1,3 +1,10 @@
+# Coverage
+
+|branch|coverage|
+|---|---|
+| master | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=master)](https://coveralls.io/github/ligato/vpp-agent?branch=master) |
+| pantheon-dev | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=pantheon-dev)](https://coveralls.io/github/ligato/vpp-agent?branch=pantheon-dev) |
+
 # Testing scenarios
 
 - [[Scenario tests|Testing-scenarios#scenario-tests]]
