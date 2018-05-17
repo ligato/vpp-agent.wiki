@@ -7,8 +7,8 @@
 
 # Testing scenarios
 
-- [[Scenario tests|Testing-scenarios#scenario-tests]]
-- [[Unit tests|Testing-scenarios#unit-tests]]
+- [[Scenario tests|Testing#scenario-tests]]
+- [[Unit tests|Testing#unit-tests]]
 
 ## Scenario tests
   > _Theses tests basically test whole agent while mocking all external services (ETCD, VPP, etc.). This means they should be called from northbound API and then check that various related plugins act as expected._
