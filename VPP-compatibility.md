@@ -1,5 +1,11 @@
 ### Binary API compatibility
 
+|  | version |
+|--|--|
+| VPP | [18.07-rc0~358-ga5ee900](https://gerrit.fd.io/r/gitweb?p=vpp.git;a=commit;h=2302d0dfa27a348d96a6c9a7d667bd910280a098) |
+| VPP-Agent | [v1.4.1](https://github.com/ligato/vpp-agent/tree/v1.4.1) |
+
+*Legend:*
 * 🔳 - not implemented
 * ☑️ - partial implementation
 * ✅ - complete implementation
