@@ -1,5 +1,43 @@
 ## VPP
 
+### Models
+
+| Section | Object |
+|---|---|
+|ACL|Acl|
+||Acl_Rule|
+||Acl_Rule_Match|
+||Acl_Rule_Match_IpRule|
+||Acl_Rule_Match_MacIpRule|
+|BFD|Session|
+||Key|
+|Interfaces|Interface|
+|IPSec|TunnelInterface|
+||SPD|
+||SPD_Policy|
+||SA|
+|L2|BridgeDomain|
+||FibEntry|
+||XConnectPair|
+|L3|Route|
+||ArpEntry|
+||ProxyArpRange|
+||ProxyArpInterface|
+||STNEntry|
+||IPScanNeighbor|
+|L4|L4Features|
+||AppNamespace|
+|NAT|Nat44Global|
+||Nat44SNat|
+||Nat44DNat|
+|STN|Rule|
+|SRV6|LocalSID|
+||Policy|
+||PolicySegment|
+||Steering|
+
+### Dependencies
+
 | Section | Object | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
