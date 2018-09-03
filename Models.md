@@ -47,6 +47,7 @@
 |L2|BridgeDomain|Interfaces|interface assignment|interface existence (name)|
 |L2|FibEntry|-|fib entry existence|bridge domain existence (bridge_domain)|
 |||||interface existence (bridged_virtual_interface)|
+|||||interface assigned in bridge domain|
 |L2|XConnect|-|xconnect existence|interface existence (transmit)
 |||||interface existence (receive)
 
