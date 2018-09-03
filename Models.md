@@ -50,9 +50,19 @@
 |||||interface assigned in bridge domain|
 |L2|XConnect|-|xconnect existence|interface existence (transmit)
 |||||interface existence (receive)
+|L3|ARP|-|arp existence|interface existence
+|L3|Proxy ARP|Interfaces|enable proxy arp interface(s)|interface(s) exist(s)
+|L3|Route|-|route existence|interface exists
+|L4|App namespace|-|app ns existence|L4 features enabled
+|||||interface exists
+
+
 
 ## Linux
 
 | Section | Object | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
+|L3|ARP|-|arp existence|interface exists
+|L3|Route|static|route with outgoing interface existence|interface exists
+|||default|route exists|network is reachable by other routes
