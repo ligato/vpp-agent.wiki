@@ -11,6 +11,7 @@
 ||Acl_Rule_Match_MacIpRule|
 |BFD ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/bfd/bfd.proto))|Session|
 ||Key|
+||Echo Function|
 |Interfaces ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/interfaces/interfaces.proto))|Interface|
 |IPSec ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/ipsec/ipsec.proto))|TunnelInterface|
 ||SPD|
@@ -46,6 +47,8 @@
 |L2|BridgeDomain|Interfaces|interface assignment|interface existence (name)|
 |L2|FibEntry|-|fib entry existence|bridge domain existence (bridge_domain)|
 |||||interface existence (bridged_virtual_interface)|
+|L2|XConnect|-|xconnect existence|interface existence (transmit)
+|||||interface existence (receive)
 
 ## Linux
 
