@@ -1,5 +1,3 @@
-## Models
-
 ### Linux models
 
 | Section | Object |
