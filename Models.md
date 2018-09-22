@@ -1,38 +1,44 @@
-## VPP
+## Models
 
-### Models
+### Linux models
 
 | Section | Object |
 |---|---|
-|ACL ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/acl/acl.proto))|Acl|
+|||
+
+### VPP models
+
+| Section | Object |
+|---|---|
+|[**ACL**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/acl/acl.proto)|Acl|
 ||Acl_Rule|
 ||Acl_Rule_Match|
 ||Acl_Rule_Match_IpRule|
 ||Acl_Rule_Match_MacIpRule|
-|BFD ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/bfd/bfd.proto))|Session|
+|[**BFD**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/bfd/bfd.proto)|Session|
 ||Key|
 ||Echo Function|
-|Interfaces ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/interfaces/interfaces.proto))|Interface|
-|IPSec ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/ipsec/ipsec.proto))|TunnelInterface|
+|[**Interfaces**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/interfaces/interfaces.proto)|Interface|
+|[**IPSec**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/ipsec/ipsec.proto)|TunnelInterface|
 ||SPD|
 ||SPD_Policy|
 ||SA|
-|L2 ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l2/l2.proto))|BridgeDomain|
+|[**L2**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l2/l2.proto)|BridgeDomain|
 ||FibEntry|
 ||XConnectPair|
-|L3 ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l3/l3.proto))|Route|
+|[**L3**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l3/l3.proto)|Route|
 ||ArpEntry|
 ||ProxyArpRange|
 ||ProxyArpInterface|
 ||STNEntry|
 ||IPScanNeighbor|
-|L4 ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l4/l4.proto))|L4Features|
+|[**L4**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/l4/l4.proto)|L4Features|
 ||AppNamespace|
-|NAT ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/nat/nat.proto))|Nat44Global|
+|[**NAT**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/nat/nat.proto)|Nat44Global|
 ||Nat44SNat|
 ||Nat44DNat|
-|STN ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/stn/stn.proto))|Rule|
-|SRV6 ([proto](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/srv6/srv6.proto))|LocalSID|
+|[**STN**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/stn/stn.proto)|Rule|
+|[**SRV6**](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/srv6/srv6.proto)|LocalSID|
 ||Policy|
 ||PolicySegment|
 ||Steering|
