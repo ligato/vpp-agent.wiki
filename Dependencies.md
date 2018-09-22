@@ -1,6 +1,6 @@
 ## VPP
 
-| Section | Object | Element | Subject | Depends on |
+| Package | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
 |Interfaces|Interface|Vrf|VRF assignment     |VRF existence|
@@ -19,7 +19,7 @@
 
 ## Linux
 
-| Section | Object | Element | Subject | Depends on |
+| Package | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
 |L3|ARP|-|arp existence|interface exists
