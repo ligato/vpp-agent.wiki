@@ -9,3 +9,4 @@ Configuration items should be logically named only when:
 - there is more to the item than just it's value - e.g. interface "goes" somewhere
 - the item is already "logical" - e.g. bridge domain
 
+*TODO: add more..*
