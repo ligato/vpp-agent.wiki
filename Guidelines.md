@@ -1,4 +1,4 @@
-This page contains recommended guidelines for defining northbound proto models.
+## Defining Proto Models
 
 ### Name field
 
