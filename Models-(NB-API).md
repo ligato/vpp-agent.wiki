@@ -1,7 +1,7 @@
 This page lists models for northbound API with links to relevant proto files with model definitions.
 
-- [VPP](#VPP)
-- [Linux](#Linux)
+- [VPP](#vpp)
+- [Linux](#linux)
 
 ## VPP
 
