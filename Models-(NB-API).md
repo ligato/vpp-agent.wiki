@@ -1,10 +1,10 @@
-## Linux models
+## Linux
 
 | Section | Object |
 |---|---|
 |||
 
-## VPP models
+## VPP
 
 | Section | Object |
 |---|---|
