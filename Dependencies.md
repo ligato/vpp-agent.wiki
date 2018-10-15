@@ -2,6 +2,9 @@
 
 | Package | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
+|ACL|Acl|IpAcl (L3/L4)|||
+|ACL|Acl|MacIpAcl (L2)|||
+|ACL|Acl|Interfaces||interface existence|
 |Interfaces|Interface|-  |interface existence|-|
 |Interfaces|Interface|Vrf|VRF assignment     |VRF existence|
 |L2|BridgeDomain|-|bridge domain existence|-|
