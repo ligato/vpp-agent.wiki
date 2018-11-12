@@ -1,3 +1,5 @@
+This page contains list of all objects for VPP & Linux currently supported by vpp-agent.
+
 ## VPP
 
 | Package | Model | Element | Subject | Depends on |
