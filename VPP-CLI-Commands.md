@@ -12,7 +12,7 @@ This page lists VPP CLI commands with documentation and example outputs.
 Start with `show` or shorter version `sh`. 
 
 <details>
-  <summary>List of all show commands ❔</summary>
+  <summary>[List of all show commands] ❔</summary>
 
 ```
 vpp# show help
