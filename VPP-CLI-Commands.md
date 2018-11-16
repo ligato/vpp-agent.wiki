@@ -1,5 +1,3 @@
-# VPP CLI Commands
-
 ## Contents
 * Show Commands
   - Show Interfaces
