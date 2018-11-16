@@ -1,24 +1,21 @@
 This page lists VPP CLI commands with documentation and example outputs.
 
 ## Contents
-* Show Commands
-  - Show Interfaces
-  - Show IP ARPs
+
+* [Show commands](#show-commands)
+  - [Interfaces](#show-interfaces)
   - [Statistics](#statistics)
 * Create Commands
-* Bridge Domains
 
 ## Show Commands
 
 Start with `show` or shorter version `sh`. 
 
 <details>
-  <summary>All show commands:
-
-`show help`
-</summary>
+  <summary>List of all show commands ❔</summary>
 
 ```
+vpp# show help
   abf                            show abf commands
   acl-plugin                     show acl-plugin commands
   adj                            show adj [<adj_index>] [interface] [summary]
@@ -132,10 +129,10 @@ Start with `show` or shorter version `sh`.
   vxlan-gbp                      show vxlan-gbp commands
   vxlan-gpe                      show vxlan-gpe commands
 ```
-
 </details>
 
-### Show Interfaces: `show interfaces`
+### Show Interfaces
+`show interfaces`
 
 This command will list all interfaces:
 
