@@ -1,3 +1,5 @@
+This page lists VPP CLI commands with documentation and example outputs.
+
 ## Contents
 * Show Commands
   - Show Interfaces
