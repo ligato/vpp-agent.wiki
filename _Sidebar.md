@@ -7,5 +7,5 @@
 </h1>
 
 <p align="center">
-<a href="https://ligato.io/">https://ligato.io/</a>
+📗 <a href="https://ligato.io/">https://ligato.io/</a>
 </p>
