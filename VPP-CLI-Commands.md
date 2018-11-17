@@ -1,18 +1,18 @@
-This page lists VPP CLI commands with documentation and example outputs.
+This page summarizes useful VPP CLI commands with documentation and example outputs.
 
-## Contents
+# Contents
 
 * [Show commands](#show-commands)
   - [Interfaces](#show-interfaces)
   - [Statistics](#statistics)
 * Create Commands
 
-## Show Commands
+# Show Commands
 
-Start with `show` or shorter version `sh`. 
+Start with `show` or shorter version `sh`.
 
 <details>
-  <summary>[List of all show commands] ❔</summary>
+  <summary>All show commands</summary>
 
 ```
 vpp# show help
@@ -131,7 +131,7 @@ vpp# show help
 ```
 </details>
 
-### Show Interfaces
+## Show Interfaces
 `show interfaces`
 
 This command will list all interfaces:
@@ -142,9 +142,9 @@ local0                            0     down          0/0/0/0
 ```
 
 
-## Statistics
+# Statistics
 
-### Dump statistics
+## Dump statistics
 `show statistics segment`
 
 This command will dump statistics from the stats segment:
@@ -161,7 +161,7 @@ This command will dump statistics from the stats segment:
 ...  
 ```
 
-### Using verbose mode
+## Using verbose mode
 `show statistics segment verbose`
 
 This command will print extra info at the end of dump:
