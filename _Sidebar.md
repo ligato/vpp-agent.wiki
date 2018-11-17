@@ -4,5 +4,5 @@
 </p>
 
 <h1 align="center">
-<b>Ligato WIKI</b>
+<b>Ligato</b>
 </h1>
