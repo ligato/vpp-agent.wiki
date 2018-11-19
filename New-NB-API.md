@@ -1,12 +1,17 @@
-# New NB API
+# Refactoring NB API
 
-**Goals**
-- there should be common way for configuring SB plugins (VPP, Linux, ...)
-- all types should be registered from model packages to avoid need to change NB API
+*Goals*
+- there should be common way for defining NB API for all plugins (VPP, Linux, ...)
+- extending NB API with new plugins shouldn't need to do any modification of existing code
+- all types should be registered from the generated packages to avoid 
+  changing the NB API for each new feature/plugin
 
+## Proposal
+
+Introducing `Model` type that can wrap any protobuf message along with model key in generic _Model_ definition. 
 
 ## Model
-- represents northbound data models
+- represents NB data models
 - has two fields: key, value
 - models package defines protobuf definition for model,
   generalizing any specifics of data in some model
