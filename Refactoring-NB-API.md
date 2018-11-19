@@ -1,5 +1,3 @@
-# Refactoring NB API
-
 *Goals*
 - there should be common way for defining NB API for all plugins (VPP, Linux, ...)
 - extending NB API with new plugins shouldn't need to do any modification of existing code
