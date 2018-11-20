@@ -1,8 +1,9 @@
 *Goals*
 - there should be common way for defining NB API for all plugins (VPP, Linux, ...)
 - extending NB API with new plugins shouldn't need to do any modification of existing code
-- all types should be registered from the generated packages to avoid 
-  changing the NB API for each new feature/plugin
+- ~all types should be registered from the generated packages to 
+  avoid changing the NB API for each new feature/plugin~
+  not needed now, it's enough to have proto register the types
 
 ## Proposal
 
@@ -26,6 +27,5 @@ Introducing `Model` type that can wrap any protobuf message along with model key
 - proto message marshalled to any field
 - wrapping it with any provides decoupling of key and model,
   and not needing for classification
-
 
 ##
