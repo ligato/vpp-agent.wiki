@@ -1,4 +1,7 @@
-This page contains list of all objects for VPP & Linux currently supported by vpp-agent.
+This page contains list of all object descriptors that are supported by vpp-agent.
+
+- [VPP](#vpp)
+- [Linux](#linux)
 
 ## VPP
 
