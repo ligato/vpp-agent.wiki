@@ -1,4 +1,4 @@
-This page contains list of all object descriptors that are supported by vpp-agent.
+This page contains list of all KV descriptors for KVScheduler that are implemented by the vpp-agent.
 
 Modules:
 - [VPP](#vpp)
@@ -15,18 +15,20 @@ Modules:
 
 ## VPP
 
-| Package | Model | Element | Subject | Depends on |
+### acl
+
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |ACL|Acl|IpAcl (L3/L4)|||
 |ACL|Acl|MacIpAcl (L2)|||
 |ACL|Acl|Interfaces||interface existence|
 
-| Package | Model | Element | Subject | Depends on |
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
 |Interfaces|Interface|Vrf|VRF assignment     |VRF existence|
 
-| Package | Model | Element | Subject | Depends on |
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |L2|BridgeDomain|-|bridge domain existence|-|
 |L2|BridgeDomain|Interfaces|interface assignment|interface existence (name)|
@@ -36,7 +38,7 @@ Modules:
 |L2|XConnect|-|xconnect existence|interface existence (transmit)
 |||||interface existence (receive)
 
-| Package | Model | Element | Subject | Depends on |
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |L3|ARP|-|arp existence|interface existence
 |L3|Proxy ARP|Interfaces|enable proxy arp interface(s)|interface(s) exist(s)
@@ -44,11 +46,11 @@ Modules:
 
 ## Linux
 
-| Package | Model | Element | Subject | Depends on |
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |Interfaces|Interface|-  |interface existence|-|
 
-| Package | Model | Element | Subject | Depends on |
+| Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |L3|ARP|-|arp existence|interface exists
 |L3|Route|static|route with outgoing interface existence|interface exists
