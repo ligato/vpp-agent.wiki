@@ -1,7 +1,17 @@
 This page contains list of all object descriptors that are supported by vpp-agent.
 
+Modules:
 - [VPP](#vpp)
+  - interfaces
+  - acl
+  - l2
+  - l3
+  - ipsec
+  - nat
 - [Linux](#linux)
+  - interfaces
+  - l3
+  - namespace
 
 ## VPP
 
