@@ -49,7 +49,7 @@ along with model key in generic _Model_ definition.
   - configuration status (in get only)
   - if `status=failed`: error(s)
   - if `status=pending`: model id(s) of dependencies
-  - if `status=configured`: -
+  - if `status=configured`: none?
     
 ## Status
 - read-only from NB
