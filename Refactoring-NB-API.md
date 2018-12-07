@@ -25,6 +25,10 @@ along with model key in generic _Model_ definition.
 - wrapping it with any provides decoupling of key and model,
   and not needing for classification
 
+# Module
+- module represents group of models (e.g. vpp, linux)
+- all support modules can be listed from NB
+
 # Instance data
 - represents single model instance
 - all models configured from NB have configuration state
