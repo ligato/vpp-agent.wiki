@@ -35,7 +35,7 @@ along with model key in generic _Model_ definition.
 
 ### Instance data
 
-**Configuration** - `/vpp/config/v1/xxx`
+**Configuration** - `vpp/config/v1/xxx`
 - read-only from SB
 - synchonizes (update or remove) desired configuration
 - can retrieve (current) desired configuration
@@ -51,7 +51,7 @@ Get response contains:
   - if `status=pending`: model id(s) of dependencies
   - if `status=configured`: -
     
-**Status** - `/vpp/status/v1/xxx`
+**Status** - `vpp/status/v1/xxx`
 - read-only from NB
 - contains all dumped data including data with origin=SB
 
