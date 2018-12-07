@@ -56,5 +56,5 @@ Get response contains:
 - contains all dumped data including data with origin=SB
 
 Contains:
-    - model data (should be almost equal to the one at config)
-    - extra metadata (all extra info from southband, e.g. swIfIdx, ..)
+- model data (should be almost equal to the one at config)
+- extra metadata (all extra info from southband, e.g. swIfIdx, ..)
