@@ -15,7 +15,7 @@ along with model key in generic _Model_ definition.
 ## Model Spec
 
 **Key**
-- composed of several parts, e.g. `vpp/config/v1/interfaces/memif1`
+- composed of several parts (e.g. `vpp/config/v1/interfaces/memif1`)
   * `vpp`  			module?? (group of models)
   * `config`  		model data class (config, status, error, ?)
   * `v1` 			model version
