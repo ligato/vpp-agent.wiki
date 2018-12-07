@@ -31,7 +31,7 @@ along with model key in generic _Model_ definition.
 - **Configured** - successfully configured on soutband
 - **Pending** - dependency is missing (e.g. interfaces does not exist)
 - **Failed** - failed to configure (e.g. VPP returned error)
-- **Retrieved** - retrieved from southband
+- **Retrieved** - retrieved from southband ???
 
 ### Instance data
 
@@ -47,9 +47,9 @@ Set request contains:
 Get response contains:
   - previously set model data
   - configuration status (in get only)
-  - if _status=failed_: error(s)
-  - if _status=pending_: model id(s) of dependencies
-  - if _status=configured_: -
+  - if `status=failed`: error(s)
+  - if `status=pending`: model id(s) of dependencies
+  - if `status=configured`: -
     
 **Status** (`/vpp/status/v1/xxx`)
 - read-only from NB
