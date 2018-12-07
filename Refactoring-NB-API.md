@@ -1,31 +1,60 @@
-*Goals*
-- there should be common way for defining NB API for all plugins (VPP, Linux, ...)
-- extending NB API with new plugins shouldn't need to do any modification of existing code
-- ~all types should be registered from the generated packages to 
-  avoid changing the NB API for each new feature/plugin~
-  not needed now, it's enough to have proto register the types
+# New NB API
 
-## Proposal
+**Goals**
+- there should be common way for configuring SB plugins (VPP, Linux, ...)
+- all types should be registered from model packages to avoid need to change NB API
 
-Introducing `Model` type that can wrap any protobuf message along with model key in generic _Model_ definition. 
+Introducing `Model` type that can wrap any protobuf message 
+along with model key in generic _Model_ definition. 
 
 ## Model
-- represents NB data models
-- has two fields: key, value
+- represents supported northbound data model
 - models package defines protobuf definition for model,
   generalizing any specifics of data in some model
 
+## Model Spec
+
 **Key**
 - composed of several parts, e.g. `vpp/config/v1/interfaces/memif1`
-  * `v1` - model version
-  * `config` - model data class (config, status, error, ?)
-  * `vpp` - module?, group of models
-  * `interfaces` - model type
-  * `memif1` - model instance label
+  * `vpp`  			module?? (group of models)
+  * `config`  		model data class (config, status, error, ?)
+  * `v1` 			model version
+  * `interfaces`  	model type
+  * `memif1`  		model instance label
 
 **Value**
 - proto message marshalled to any field
 - wrapping it with any provides decoupling of key and model,
   and not needing for classification
 
-##
+## Configuration Status
+- **Configured** - successfully configured on soutband
+- **Pending** - dependency is missing (e.g. interfaces does not exist)
+- **Failed** - failed to configure (e.g. VPP returned error)
+- **Retrieved** - retrieved from southband
+
+### Instance data
+
+**Configuration** (`/vpp/config/v1/xxx`)
+- read-only from SB
+- synchonizes (update or remove) desired configuration
+- can retrieve (current) desired configuration
+- response represents actual configuration status for specific item
+
+Set request contains:
+  - model data
+  
+Get response contains:
+  - previously set model data
+  - configuration status (in get only)
+  - if _status=failed_: error(s)
+  - if _status=pending_: model id(s) of dependencies
+  - if _status=configured_: -
+    
+**Status** (`/vpp/status/v1/xxx`)
+- read-only from NB
+- contains all dumped data including data with origin=SB
+
+Contains:
+    - model data (should be almost equal to the one at config)
+    - extra metadata (all extra info from southband, e.g. swIfIdx, ..)
