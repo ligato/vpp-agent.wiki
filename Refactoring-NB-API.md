@@ -33,9 +33,9 @@ along with model key in generic _Model_ definition.
 - **Failed** - failed to configure (e.g. VPP returned error)
 - **Retrieved** - retrieved from southband ???
 
-### Instance data
+## Instance data
 
-#### Configuration
+### Configuration
 - read-only from SB
 - synchonizes (update or remove) desired configuration
 - can retrieve (current) desired configuration
@@ -51,7 +51,7 @@ along with model key in generic _Model_ definition.
   - if `status=pending`: model id(s) of dependencies
   - if `status=configured`: -
     
-#### Status
+### Status
 - read-only from NB
 - contains all dumped data including data with origin=SB
 
