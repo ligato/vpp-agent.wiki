@@ -1,5 +1,3 @@
-# New NB API
-
 **Goals**
 - there should be common way for configuring SB plugins (VPP, Linux, ...)
 - all types should be registered from model packages to avoid need to change NB API
@@ -7,12 +5,12 @@
 Introducing `Model` type that can wrap any protobuf message 
 along with model key in generic _Model_ definition. 
 
-## Model
+# Model
 - represents supported northbound data model
 - models package defines protobuf definition for model,
   generalizing any specifics of data in some model
 
-## Model Spec
+# Model Spec
 
 **Key**
 - composed of several parts (e.g. `vpp/config/v1/interfaces/memif1`)
@@ -27,15 +25,17 @@ along with model key in generic _Model_ definition.
 - wrapping it with any provides decoupling of key and model,
   and not needing for classification
 
-## Configuration Status
+# Instance data
+- represents single model instance
+- all models configured from NB have configuration state
+
+### Configuration State
 - **Configured** - successfully configured on soutband
 - **Pending** - dependency is missing (e.g. interfaces does not exist)
 - **Failed** - failed to configure (e.g. VPP returned error)
-- **Retrieved** - retrieved from southband ???
+- **Retrieved** - retrieved from southband (needed???)
 
-## Instance data
-
-### Configuration
+## Configuration
 - read-only from SB
 - synchonizes (update or remove) desired configuration
 - can retrieve (current) desired configuration
@@ -51,7 +51,7 @@ along with model key in generic _Model_ definition.
   - if `status=pending`: model id(s) of dependencies
   - if `status=configured`: -
     
-### Status
+## Status
 - read-only from NB
 - contains all dumped data including data with origin=SB
 
