@@ -35,16 +35,16 @@ along with model key in generic _Model_ definition.
 
 ### Instance data
 
-**Configuration** - `vpp/config/v1/xxx`
+**Configuration**
 - read-only from SB
 - synchonizes (update or remove) desired configuration
 - can retrieve (current) desired configuration
 - response represents actual configuration status for specific item
 
-Set request contains:
+Set request - `vpp/config/v1/xxx`:
   - model data
   
-Get response contains:
+Get response - `vpp/config-state/v1/xxx`:
   - previously set model data
   - configuration status (in get only)
   - if `status=failed`: error(s)
