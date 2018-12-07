@@ -35,26 +35,26 @@ along with model key in generic _Model_ definition.
 
 ### Instance data
 
-**Configuration**
+#### Configuration
 - read-only from SB
 - synchonizes (update or remove) desired configuration
 - can retrieve (current) desired configuration
 - response represents actual configuration status for specific item
 
-Set request - `vpp/config/v1/xxx`:
+**Set request** - `vpp/config/v1/xxx`:
   - model data
   
-Get response - `vpp/config-state/v1/xxx`:
+**Get response** - `vpp/config-state/v1/xxx`:
   - previously set model data
   - configuration status (in get only)
   - if `status=failed`: error(s)
   - if `status=pending`: model id(s) of dependencies
   - if `status=configured`: -
     
-**Status** - `vpp/status/v1/xxx`
+#### Status
 - read-only from NB
 - contains all dumped data including data with origin=SB
 
-Contains:
+**Response** - `vpp/status/v1/xxx`:
 - model data (should be almost equal to the one at config)
 - extra metadata (all extra info from southband, e.g. swIfIdx, ..)
