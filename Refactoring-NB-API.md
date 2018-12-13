@@ -1,6 +1,6 @@
 # Introduction
 
-**Current NB Access Support**
+**Current NB Support**
 
 | NB access | Etcd (KVDB) | gRPC | KVScheduler
 |---|---|---|---|
