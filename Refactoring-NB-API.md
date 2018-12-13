@@ -22,10 +22,13 @@
 - using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key 
   - *prefix* from type of proto message
   - *name* from model data
+- resync/change behavior is currently confusing newcomers 
+  - it can also cause some unrelated errors to appear (registration of memif socket with 0 ID)
 
 **Desired Goals**
-- there should be common way for configuring SB plugins (VPP, Linux, ...) 
-- all model types should be registered from model packages to avoid need to change NB API definition
+- there should be single common way to configure via NB, that uses generic API that is abstracted from specific model types
+- each model type should register some kind of model specification to central place to allow universal generation of model keys
+- resync should just be an option for writing(setting) configuration, since it does not differ from change that much
 
 # Proposal
 
