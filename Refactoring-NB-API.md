@@ -9,7 +9,7 @@
   - needs to be updated 
   - does not allow extensibility
 - gRPC has no way to support reading of model data (beside direct VPP dumping)
-- the status of the models (configured/pending/error/..) is not kept in some reachable place that provides access from NB API
+- the status of the models (configured/pending/error/..) is not kept in place that provides universal access from NB API
 - using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key 
   - *prefix* from type of proto message
   - *name* from model data
