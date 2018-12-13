@@ -1,5 +1,14 @@
 # Introduction
 
+**Current state**
+
+| NB access | Etcd (KVDB) | gRPC | KVScheduler
+|---|---|---|---|
+ Write config | ✔ | ✔ | ✔
+ Read config (NB) | ✔ | ✘ | ✔
+ Config status (NB->SB) | ✘ | ✘ | ✔
+ Dump current (SB) | ✔ | ✔ | ✔
+
 **Existing Issues**
 - developers need to **modify code in several places when adding new features** 
   - clientv1 code duplication
