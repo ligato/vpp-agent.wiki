@@ -1,6 +1,18 @@
-**Goals**
-- there should be common way for configuring SB plugins (VPP, Linux, ...)
-- all types should be registered from model packages to avoid need to change NB API
+# Introduction
+
+**Existing Issues**
+- developers need to modify code in several places when adding new features (clientv1 mess)
+- extending NB API with custom functionality (e.g. custom VPP plugins, custom SB plugin..) requires painful wrapping of existing client packages 
+- gRPC (rpc.proto) definition contains huge proto message with all currently supported models (needs to be updated, doesnt allow extensibility)
+- gRPC has no way to support reading of model data (beside direct VPP dumping)
+- the status of the models (configured/pending/error/..) is not kept in some reachable place that provides access from NB API
+- using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key (*prefix* from type of proto message, *name* from model data)
+
+**Desired Goals**
+- there should be common way for configuring SB plugins (VPP, Linux, ...) 
+- all model types should be registered from model packages to avoid need to change NB API definition
+
+# Proposal
 
 Introducing `Model` type that can wrap any protobuf message 
 along with model key in generic _Model_ definition. 
