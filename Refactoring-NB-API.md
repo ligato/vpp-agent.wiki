@@ -1,12 +1,18 @@
 # Introduction
 
 **Existing Issues**
-- developers need to modify code in several places when adding new features (clientv1 mess)
-- extending NB API with custom functionality (e.g. custom VPP plugins, custom SB plugin..) requires painful wrapping of existing client packages 
-- gRPC (rpc.proto) definition contains huge proto message with all currently supported models (needs to be updated, doesnt allow extensibility)
+- developers need to **modify code in several places when adding new features** 
+  - clientv1 code duplication
+- **extending NB API requires painful wrapping of existing client packages** 
+  - used for adding custom functionality (e.g. custom VPP plugins, custom SB plugin..)
+- NB API for gRPC (rpc.proto) contains huge proto message with supported models 
+  - needs to be updated 
+  - does not allow extensibility
 - gRPC has no way to support reading of model data (beside direct VPP dumping)
 - the status of the models (configured/pending/error/..) is not kept in some reachable place that provides access from NB API
-- using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key (*prefix* from type of proto message, *name* from model data)
+- using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key 
+  - *prefix* from type of proto message
+  - *name* from model data
 
 **Desired Goals**
 - there should be common way for configuring SB plugins (VPP, Linux, ...) 
