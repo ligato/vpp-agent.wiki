@@ -27,8 +27,10 @@
 
 **Required Functionality**
 * **gRPC API**
-  - write NB configuration, response should contain config status for all configured models (ok/pending/error)
-  - read NB configuration, along with last config status
+  - write NB configuration
+    - the response should contain config status (ok/pending/error) for configured models
+  - read NB configuration
+    - this should include last config status for all models
   - dump SB configuration (directly from SB)
 
 **Goals**
