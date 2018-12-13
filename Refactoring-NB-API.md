@@ -8,7 +8,7 @@
 - NB API for gRPC (rpc.proto) contains huge proto message with supported models 
   - needs to be updated 
   - does not allow extensibility
-- gRPC has no way to support reading of model data (beside direct VPP dumping)
+- gRPC has no way to support reading of model data (beside direct VPP dump)
 - the status of the models (configured/pending/error/..) is not kept in place that provides universal access from NB API
 - using keys for referencing models does not make much sense for gRPC, the model contains all data required to build the key 
   - *prefix* from type of proto message
