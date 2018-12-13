@@ -25,7 +25,13 @@
 - resync/change behavior is currently confusing newcomers 
   - it can also cause some unrelated errors to appear (registration of memif socket with 0 ID)
 
-**Desired Goals**
+**Required Functionality**
+* gRPC API
+  - write NB configuration, response should contain config status for all configured models (ok/pending/error)
+  - read NB configuration, along with last config status
+  - dump SB configuration (directly from SB)
+
+**Goals**
 - there should be single common way to configure via NB, that uses generic API that is abstracted from specific model types
 - each model type should register some kind of model specification to central place to allow universal generation of model keys
 - resync should just be an option for writing(setting) configuration, since it does not differ from change that much
