@@ -26,7 +26,7 @@
   - it can also cause some unrelated errors to appear (registration of memif socket with 0 ID)
 
 **Required Functionality**
-* gRPC API
+* **gRPC API**
   - write NB configuration, response should contain config status for all configured models (ok/pending/error)
   - read NB configuration, along with last config status
   - dump SB configuration (directly from SB)
