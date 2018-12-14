@@ -1,14 +1,3 @@
-**Current NB Support**
-
-| NB access | Etcd (KVDB) | gRPC | KVScheduler
-|---|---|---|---|
- Write desired config (NB) | ✔ | ✔ | ✔
- Read desired config (NB) | ✔ | ✘ | ✔
- Read/Write custom labels (NB) | ✘ | ✘ | ✘
- Get config state (NB->SB) | ✘ (some state is stored under `/state/`) | ✘ | ✔
- Dump running config (SB) | ✘ | ✔ (direct SB access) | ✔
- Export running metrics (SB) | ✔ (partly exported by some models)| ✘ | ✘
-
 **Existing Issues**
 - developers need to **modify code in several places when adding new features** 
   - clientv1 code duplication
@@ -37,6 +26,17 @@
 - there should be single common way to configure via NB, that uses generic API that is abstracted from specific model types
 - each model type should register some kind of model specification to central place to allow universal generation of model keys
 - resync should just be an option for writing(setting) configuration, since it does not differ from change that much
+
+**Current NB Support**
+
+| NB access | Etcd (KVDB) | gRPC | KVScheduler
+|---|---|---|---|
+ Write desired config (NB) | ✔ | ✔ | ✔
+ Read desired config (NB) | ✔ | ✘ | ✔
+ Read/Write custom labels (NB) | ✘ | ✘ | ✘
+ Get config state (NB->SB) | ✘ (some state is stored under `/state/`) | ✘ | ✔
+ Dump running config (SB) | ✘ | ✔ (direct SB access) | ✔
+ Export running metrics (SB) | ✔ (partly exported by some models)| ✘ | ✘
 
 # Proposal
 
