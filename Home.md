@@ -1,7 +1,6 @@
 **Welcome to the vpp-agent wiki!**
 
-
-Table of contents:
+### Table of contents
 - [User Guide](https://github.com/ligato/vpp-agent/wiki/User-Guide)
 
 
