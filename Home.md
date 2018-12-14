@@ -1,6 +1,6 @@
 **Welcome to the vpp-agent wiki!**
 
-Note that you will find a lot of information scattered around the wiki pages and these might be incomplete or not up-to-date. 
+There is lot of various information scattered around the wiki pages and these might be incomplete or not up-to-date. 
 However feel free to contribute!
 
 ### Table of contents
