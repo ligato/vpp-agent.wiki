@@ -6,7 +6,7 @@
 |---|---|---|---|
  Write desired config (NB) | ✔ | ✔ | ✔
  Read desired config (NB) | ✔ | ✘ | ✔
- Get config status (NB->SB) | ✘ (some state is stored under `/status/`) | ✘ | ✔
+ Get current state (NB->SB) | ✘ (some state is stored under `/state/`) | ✘ | ✔
  Dump running config (SB) | ✘ | ✔ (direct SB access) | ✔
 
 **Existing Issues**
