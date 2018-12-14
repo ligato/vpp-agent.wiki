@@ -72,10 +72,11 @@ along with model key in generic _Model_ definition.
 - all models configured from NB have configuration state
 
 ### Configuration State
-- **Configured** - successfully configured on soutband
-- **Pending** - dependency is missing (e.g. interfaces does not exist)
-- **Failed** - failed to configure (e.g. VPP returned error)
-- **Retrieved** - retrieved from southband (needed???)
+- **Configured** - successfully configured on SB
+- **Pending** - dependency is missing (e.g. interface does not exist)
+- **Failed** - configuration failed (e.g. SB returned error)
+- ~**Discovered** - discovered on southband (needed?? better name???)~ (this probably won't be needed)
+- **Invalid** - invalid configuration data (scrambled, incomplete)
 
 ## Configuration
 - read-only from SB
@@ -83,10 +84,12 @@ along with model key in generic _Model_ definition.
 - can retrieve (current) desired configuration
 - response represents actual configuration status for specific item
 
-**Set request** - `vpp/config/v1/xxx`:
+**Set request**
+`vpp/config/v1/xxx`:
   - model data
   
-**Get response** - `vpp/config-state/v1/xxx`:
+**Get response**
+`vpp/config-state/v1/xxx`:
   - previously set model data
   - configuration status (in get only)
   - if `status=failed`: error(s)
