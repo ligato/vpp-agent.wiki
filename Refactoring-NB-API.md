@@ -4,10 +4,10 @@
 
 | NB access | Etcd (KVDB) | gRPC | KVScheduler
 |---|---|---|---|
- Write config | ✔ | ✔ | ✔
- Read config (NB) | ✔ | ✘ | ✔
- Config status (NB->SB) | ✘ | ✘ | ✔
- Dump current (SB) | ✔ | ✔ | ✔
+ Write desired config (NB) | ✔ | ✔ | ✔
+ Read desired config (NB) | ✔ | ✘ | ✔
+ Get config status (NB->SB) | ✘ (/status/ provides some info) | ✘ | ✔
+ Dump running config (SB) | ✘ | ✔ (direct SB access) | ✔
 
 **Existing Issues**
 - developers need to **modify code in several places when adding new features** 
