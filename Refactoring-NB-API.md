@@ -7,7 +7,7 @@
  Read/Write custom labels (NB) | ✘ | ✘ | ✘
  Get config state (NB->SB) | ✘ (some state is stored under `/state/`) | ✘ | ✔
  Dump running config (SB) | ✘ | ✔ (direct SB access) | ✔
- Export running metrics (SB) | ✔ (few models export)| ✘ | ✘
+ Export running metrics (SB) | ✔ (partly exported by some models)| ✘ | ✘
 
 **Existing Issues**
 - developers need to **modify code in several places when adding new features** 
