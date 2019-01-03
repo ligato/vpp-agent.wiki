@@ -4,6 +4,7 @@
 |---|---|
 | master | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=master)](https://coveralls.io/github/ligato/vpp-agent?branch=master) |
 | pantheon-dev | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=pantheon-dev)](https://coveralls.io/github/ligato/vpp-agent?branch=pantheon-dev) |
+| dev | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=dev)](https://coveralls.io/github/ligato/vpp-agent?branch=dev) |
 
 # Testing scenarios
 
