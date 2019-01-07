@@ -1,13 +1,20 @@
-# Defining Protobuf Models
+**Contents**
+
+- [Pull Request Merging](#merging-pull-requests)
+- [Defining Protobuf Models](#defining-protobuf-models)
+
+## Merging Pull Requests
+
+The following types should be used for merging pull requests:
+- Use **Squash and merge** for PRs related robot tests
+  This makes the history a bit cleaner by squashing multiple commits into single one and skip creating merge commit. 
+- Use **Create a merge commit** for all other PRs
+
+## Defining Protobuf Models
 
 All defined Protobuf models should follow official [Style Guide](https://developers.google.com/protocol-buffers/docs/style).
 
-## Contents
-
-- [Named models](#named-models)
-- ...
-
-## Named models
+### Named models
 
 These are models that need to have name field to logically identify them. 
 
@@ -19,5 +26,3 @@ The models should only be named if these conditions are met:
 - there would be too many fields needed to include in the key for unique identification (and tagging is supported)
 - there is more to the item than just its value (e.g. interface "goes" somewhere) <= TODO: define this better
 - the item is already _logical_ (e.g. bridge domain)
-
-*TODO: add more guidelines..*
