@@ -5,3 +5,4 @@ However feel free to contribute!
 
 ### Table of contents
 - [User Guide](https://github.com/ligato/vpp-agent/wiki/User-Guide)
+- [Development Guidelines](https://github.com/ligato/vpp-agent/wiki/Development-Guidelines)
