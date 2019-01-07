@@ -1,6 +1,6 @@
 **Contents**
 
-- [Pull Request Merging](#merging-pull-requests)
+- [Merging Pull Requests](#merging-pull-requests)
 - [Defining Protobuf Models](#defining-protobuf-models)
 
 ## Merging Pull Requests
