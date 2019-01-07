@@ -4,4 +4,4 @@ There is lot of various information scattered around the wiki pages and these mi
 However feel free to contribute!
 
 ### Table of contents
-- [User Guide](https://github.com/ligato/vpp-agent/wiki/User-Guide
+- [User Guide](https://github.com/ligato/vpp-agent/wiki/User-Guide)
