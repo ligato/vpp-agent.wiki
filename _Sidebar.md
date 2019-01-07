@@ -7,5 +7,7 @@ vpp-agent wiki
 </h1>
 
 <p align="center">
-
+<ul>
+<li><a href="https://github.com/ligato/vpp-agent/wiki/Development-Guidelines">Development Guidelines</a></li>
+</ul>
 </p>
