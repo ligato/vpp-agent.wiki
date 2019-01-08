@@ -1,6 +1,7 @@
 ## Current Implementation
 
-**Supported Features**
+**Supported Operations**
+
 | NB access | Etcd (KVDB) | gRPC | KVScheduler
 |---|---|---|---|
  Write desired config (NB) | ✔ | ✔ | ✔
