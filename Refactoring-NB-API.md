@@ -1,4 +1,6 @@
-# Current Limitations
+## Current Implementation
+
+**Known Limitations**
 - developers need to **modify code in several places when adding new features** 
   - clientv1 code duplication
 - **extending NB API requires painful wrapping of existing client packages** 
