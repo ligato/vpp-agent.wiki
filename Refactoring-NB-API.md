@@ -43,12 +43,12 @@
 Introducing `Model` type that can wrap any protobuf message 
 along with model key in generic _Model_ definition. 
 
-# Model
+## Model
 - represents supported northbound data model
 - models package defines protobuf definition for model,
   generalizing any specifics of data in some model
 
-# Model Spec
+## Model Spec
 
 **Key**
 - composed of several parts (e.g. `vpp/config/v1/interfaces/memif1`)
@@ -63,11 +63,11 @@ along with model key in generic _Model_ definition.
 - wrapping it with any provides decoupling of key and model,
   and not needing for classification
 
-# Module
+## Module
 - module represents group of models (e.g. vpp, linux)
 - all support modules can be listed from NB
 
-# Instance data
+## Instance data
 - represents single model instance
 - all models configured from NB have configuration state
 
