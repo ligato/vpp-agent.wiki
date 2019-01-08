@@ -15,8 +15,6 @@ Modules:
 
 ## <a name="vpp">VPP</a>
 
-### acl
-
 | Module | Model | Element | Subject | Depends on |
 |---|---|---|---|---|
 |ACL|Acl|IpAcl (L3/L4)|||
