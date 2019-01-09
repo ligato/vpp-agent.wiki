@@ -1,6 +1,6 @@
-## Current Implementation
+# Current Implementation
 
-**Data Operations**
+## Data Operations
 
 | Operation | Upstream | Downstream | Description | Purpose
 |---|---|---|---|---|
