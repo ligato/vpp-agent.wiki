@@ -9,7 +9,7 @@
 **Model Configuration** | writes/reads | - | desired model config | defined from upstream, consumed by Agent
 **Custom Annotations** | writes/reads | - | user-defined metadata | optional annotations attached to models
 |||||
-**Configuration Status** | reads | updates | status of known config | updated on any status changes in config
+**Configuration Status** | reads | - | status of known config | updated by Agent on any status changes in config
 |||||
 **Running Configuration** | reads | syncs | actual config in SB | represents last known downstream state
 **Index Data** | reads | syncs | indexes for config | used for referencing names and indexes
