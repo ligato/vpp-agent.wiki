@@ -13,7 +13,7 @@
 |||||
 **Running Configuration** | reads | syncs | actual config in SB | represents last known downstream state
 **Index Metadata** | reads | syncs | indexes for config | used for referencing names and indexes
-**Metrics Data** | reads | publishes | statistics data from SB | various collected counters and stats
+**Collected Metrics** | reads | publishes | statistics data from SB | various collected counters and stats
 
 **Actual Support**
 
