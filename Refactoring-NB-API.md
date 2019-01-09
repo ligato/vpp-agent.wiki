@@ -1,6 +1,21 @@
 ## Current Implementation
 
-**Supported Operations**
+**Data Operations**
+
+| Operation | Upstream | Downstream | Description | Purpose
+|---|---|---|---|---|
+**Active Models** | reads | determines | supported model types | list of model specs for supported models
+|||||
+**Model Configuration** | writes/reads | - | desired model config | defined from upstream, consumed by Agent
+**Custom Annotations** | writes/reads | - | user-defined metadata | optional annotations attached to models
+|||||
+**Configuration Status** | reads | updates | status of known config | updated on any status changes in config
+|||||
+**Running Configuration** | reads | syncs | actual config in SB | represents last known downstream state
+**Index Metadata** | reads | syncs | indexes for config | used for referencing names and indexes
+**Metrics Data** | reads | publishes | statistics data from SB | various collected counters and stats
+
+**Actual Support**
 
 | NB access | Etcd (KVDB) | gRPC | KVScheduler
 |---|---|---|---|
