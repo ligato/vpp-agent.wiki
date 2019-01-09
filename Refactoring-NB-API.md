@@ -54,6 +54,8 @@
 - there should be single common way to configure via NB, that uses generic API that is abstracted from specific model types
 - each model type should register some kind of model specification to central place to allow universal generation of model keys
 - resync should just be an option for writing(setting) configuration, since it does not differ from change that much
+- it should be possible to define new type of interface outside of interface plugin
+- interface plugin should be mandatory for both linux/vpp
 
 # Proposal
 
