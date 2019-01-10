@@ -1,150 +1,224 @@
-# Punt plugin
+# Interface plugin
 
 **Written for: v1.7-vpp18.10**
 
-The punt plugin provides several options for how to configure the VPP to allow a specific IP traffic to be punted to the host TCP/IP stack. The plugin supports **punt to the host** (either directly, or **via Unix domain socket**) and registration of **IP punt redirect** rules.
+The VPP interface plugin is a base plugin able to setup various types of **VPP interfaces** and also manages **the interface status** (state data, optionally published back to the database) and **interface and DHCP lease notifications**. The VPP provides several interface types, following are supported in the VPP-agent:
 
-- [Punt to host stack](#pths)
-  * [Model](#pths-model)
-  * [Requirements](#pths-req)
-  * [Configuration](#pths-config)
-  * [Limitations](#pths-limit)
-  * [Known issues](#pths-issues)
-- [IP redirect](#ipr)
-  * [Model](#ipr-model)
-  * [Configuration](#ipr-config)
-  * [Limitations](#ipr-limit)
-  * [Known issues](#ipr-issues)
+  - Sub-interface
+  - Software loopback
+  - DPDK (physical) interface
+  - Memory interface (memif)
+  - Tap (version 1 and 2)
+  - Af-packet interface
+  - VxLAN tunnel
+  - IPSec tunnel
+  - VmxNet3 interface
+  
+All the interfaces except DPDK (physical) can be created or removed directly in the VPP if all necessary conditions are met (for example an Af-packet interface requires some VEth in the host to attach to, more in [Interface types](#ifs-model-types) section). The DPDK interfaces can be only configured, cannot be added or removed.
+  
+- [Interfaces](#ifs)
+  * [Model](#ifs-model)
+    * [Unnumbered interfaces](#ifs-model-unnumbered)
+    * [Maximum transmission unit](#ifs-model-mtu)
+    * [Interface types](#ifs-model-types)
+  * [Configuration](#ifs-config)
+  * [Limitations](#ifs-limit)
+  * [Known issues](#ifs-issues)
+- [Interface status](#ifstate)
+  * [Model](#ifstate-model)
+  * [Configuration](#ifstate-config)
+  * [Limitations](#ifstate-limit)
+  * [Known issues](#ifstate-issues)
+- [DHCP lease](#dhcp)
+  * [Model](#dhcp-model)    
+  * [Configuration](#dhcp-config)
+  * [Limitations](#dhcp-limit)
+  * [Known issues](#dhcp-issues)
+  
+## <a name="ifs">Interfaces</a>
 
-## <a name="pths">Punt to host stack</a>
+The VPP uses multiple commands and/or binary APIs to create and configure shared boundaries. The vpp-agent simplified this processes, providing the single model with specific extensions depending on required interface type. The northbound configuration is translated to a sequence of binary API calls using GOVPP library. All interface types except the DPDK (physical) interface can be directly created or removed in the VPP. Physical interfaces can be configured only. The Af-packet interface is dependent on host-interface of type VEth, and cannot exist without it. 
 
-All the incoming traffic matching one of the VPP interface addresses, and also matching defined L3 protocol, L4 protocol, and port - and would be otherwise dropped - will be instead punted to the host. If a Unix domain socket path is defined (optional), the traffic will be punted via socket. All the fields which serve as a traffic filter are mandatory.
+### <a name="ifs-model">Model</a>
 
-### <a name="pths-model">Model</a>
+The interface plugin defines following [model](../model/interfaces/interface.proto). The model is divided into part common for all interfaces, and the one exclusive for given interface type. Note that there are even exceptions in the common part, where not all fields can be defined on every interface type. For example, a physical address cannot be set on an Af-packet or a DPDK interface despite the field exists in the definition. If this is done, the value is silently ignored.
 
-The punt plugin defines the following [model](../model/punt/punt.proto) which grants support for two main configuration items defined by different northbound keys.
+Mandatory fields are **interface type** and **logical name**. The name is limited to 63 characters. The interface may or may not define unique fields for the given type.
 
-The punt to host is defined as `ToHost` object in the generated proto model. 
+In the generated proto model, the interface is referred to the `Interface` object.
 
-The key has a following format (for both, with or without socket):
-```
-vpp/config/v2/punt/tohost/l3/<L3_protocol>/l4/<L4_protocol>/port/<port_number>
-```
-
-L3/L4 protocol in the key is defined as a `string` value, however, the value is transformed to numeric representation in the VPP binary API.
-
-The usage of L3 protocol `ALL` is exclusive for IP punt to host (without socket registration) in the VPP API. If used for the IP punt with socket registration, the vpp-agent calls the binary API twice with the same parameters for both, IPv4 and IPv6.
-
-### <a name="pths-req">Requirements</a>
-
-**Important note:** in order to configure a punt to host via Unix domain socket, a specific VPP startup-config is required. The attempt to set punt without it results in errors in VPP. Startup-config:
-
-```
-punt {
-  socket /tmp/socket/punt
-}
-```
-
-The path has to match with the one in the northbound data. 
-
-### <a name="pths-config">Configuration</a>
-
-How to configure punt to host:
-
-**1. Using Key-value database:** put proto-modeled data to the database under the correct key for punt to host configuration. If the database is the ETCD, it is possible to use [vpp-agent-ctl](../../../cmd/vpp-agent-ctlv2) utility. Let's assume that we want to configure a punt to host with socket registration (with default agent label `vpp1`):
+All interfaces use the same key for every type. It means the name has to be incomparable among all interfaces. The key format:
 
 ```
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/punt/tohost/l3/IPv4/l4/UDP/port/9000" json/punt-to-host.json
-```  
+vpp/config/v2/vpp/config/v2/interface/<name>
+```
+ 
+The interface name is for the vpp-agent use only. It serves as a reference for other models (bridge domains for instance). The VPP works with indexes, which are generated when the interface instance is created. The index is a unique integer for identification and future references. In order to parse name and index, the vpp-agent stores a tag to the VPP via binary API - it's a name-to-index entry which helps the vpp-agent to classify interface name to its index. 
 
-The more simple way is to use the configuration example directly in the `vpp-agent-ctl`. The example contains pre-defined data which can be put to the ETCD with a single command. Commands are different for a punt to host alone, or registered via socket:
+#### <a name="ifs-model-unnumbered">Unnumbered interfaces</a>
+
+Every interface can have assigned one or more IPv4 or IPv6 addresses or their combination. Besides this, the VPP interface can be set as unnumbered; it takes the IP address of another interface and performs as it has the same IP address as the target instance. 
+
+To set an interface as unnumbered, omit `ip_addresses` and set `interface_with_ip`. The target interface has to exist (if not, the unnumbered interface will be postponed) and must contain at least one IP address. 
+
+#### <a name="ifs-model-mtu">Maximum transmission unit</a>
+
+The MTU is the size of the largest protocol data unit that can be communicated in a single network layer transaction. VPP interfaces allow setting custom MTU size. For this purpose, there is a field called `mtu` available in the interface model. If the field is left empty, the VPP uses a default value for the interface.
+
+The vpp-agent offers an option to automatically set the MTU of specific size to every created interface via *vpp-ifplugin* config file (example [here](../ifplugin/vpp-ifplugin.conf)). If the global MTU value is set, but interface definition contains its own value, the specific value is preferred before global.
+
+**Note:** MTU is not available for VxLan tunnels and IPSec tunnel interfaces.
+
+#### <a name="ifs-model-types">Interface types</a>
+
+Type-specific interface fields in vpp-agent are defined in special structures called links. Type of interface's link must match the type of interface itself. Description of main differences of interface types:
+
+**Sub-interface**
+
+The Sub-interface is an interface type derived from other interfaces adding VLAN ID to the interface. The sub-interface link type `SubInterface` requires a name of the parent (super) interface, and ID of the VLAN.
+
+**Software loopback**
+
+The loopback interface type does not have any special fields.
+
+**DPDK interface**
+
+The physical interface cannot be created or removed directly by the VPP agent. The PCI interface has to be connected to the VPP - they should be configured for use by the Linux kernel and shut down. Vpp-agent can set the interface IP, MAC or set it as enabled. No special configuration fields are defined.
+
+**Memory interface**
+
+Shared memory packet interface (memif) provides high-performance packet transmit and reception between VPPs. The memory interface defines additional fields in `MemifLink`. The most important is a socket filename - the VPP by default contains default socket filename with zero index which can be used to create memif interfaces (the vpp-agent needs to be resynced to register it). 
+
+**Tap interface**
+
+The Tap interface exists in two versions, where the second version is based on virtio (it knows that runs in a virtual environment, and cooperates with the hypervisor). The `TapLink` provides several setup options, where some of them are only available for TAPv2. 
+
+Field `version` sets the desired version, `host_if_name` allows to set a custom name for the TAP interface in the host OS (optional, if not set it will be autogenerated). The option `to_microservice` puts the host TAP to the desired namespace right after creation. Please refer the [interface model](../model/interfaces/interface.proto) to know which fields are defined for specific TAP interface version.
+
+**Af-packet interface**
+
+The Af-packet is a VPP "host" interface, its main purpose is to connect the VPP to the host via the OS VEth interface. Because of this, the af-packet cannot exist without its host interface and if missing, the configuration is postponed. If the host interface is removed, vpp-agent un-configures and caches related Af-packets. The `AfpacketLink` contains only one field with the name of the host interface (as defined in Linux interface plugin /*TODO add reference*/).
+
+**VxLan tunnel**
+
+VxLan tunnel endpoint (VTEP) defines `VxlanLink` with source and destination address, a VXLan network identifier (VNI) and a name of the optional multicast interface.
+
+**IPSec tunnel**
+
+IPSec virtual tunnel interface (VTI) provides a routable interface type for terminating IPSec tunnels and an easy way to define protection between sites to form an overlay network. The IPSec tunnel defines `IPSecLink` with various options like local and remote IP address, local and remote security parameter index (SPI) or cryptographic algorithms for encryption and authentication. Available cryptographic algorithms are determined from types supported by the VPP.
+
+**VmxNet3 interface**
+
+VmxNet3 is a virtual network adapter designed to deliver high performance in virtual environments. VmxNet3 requires VMware tools to be used. Type-specific fields are defined in `VmxNet3Link` structure.
+
+### <a name="ifs-config">Configuration</a>
+
+How to configure an interface:
+
+**1. Using key-value database** put the proto-modelled data with the correct key for interfaces. With the ETCD database, [vpp-agent-ctl](../../../cmd/vpp-agent-ctlv2) utility tool can be used. Several example configuration for various interface types can be found in the [json folder](../../../cmd/vpp-agent-ctlv2/json). Several examples:
 
 ```
-vpp-agent-ctl -puntr        // simple punt to host
-vpp-agent-ctl -rsocket      // register punt to host via socket
-```
+// Loopback
+vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/loop1" json/loop.json
 
-To remove/deregister data, use:
+// Memif
+vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/memif1" json/memif.json
 
-```
-vpp-agent-ctl -puntd
-vpp-agent-ctl -dsocket
-```
-
-**2. Using REST** not yet implemented
-
-**3. Using GRPC:** not yet implemented
-
-### <a name="pths-limit">Limitations</a>
-
-Current limitations for a punt to host:
-* The UDP configuration cannot be shown (or even configured) in the VPP cli.
-* The VPP does not provide API to dump configuration, which takes the vpp-agent the opportunity to read existing entries and may case issues with resync.
-* Although the vpp-agent supports the TCP protocol as the L4 protocol to filter incoming traffic, the current VPP version don't.
-* Configured punt to host entry cannot be removed since the VPP does not support this option. The attempt to do so exits with an error.
-
-Current limitations for a punt to host via unix domain socket:
-* The configuration cannot be shown (or even configured) in the VPP cli.
-* The vpp-agent cannot read registered entries since the VPP does not provide an API to dump.
-* The VPP startup config punt section requires unix domain socket path defined. The limitation is that only one path can be defined at a time.
-
-### <a name="pths-issues">Known issues</a>
-
-* VPP issue: if the Unix domain socket path is defined in the startup config, the path has to exist, otherwise the VPP fails to start. The file itself can be created by the VPP.
-
-## <a name="ipr">IP redirect</a>
-
-Defined as the IP punt, IP redirect allows a traffic matching given IP protocol to be punted to the defined TX interface and next hop IP address. All those fields have to be defined in the northbound proto-modeled data. Optionally, the RX interface can be also defined as an input filter.  
-
-### <a name="ipr-model">Model</a>
-
-IP redirect is defined as `IpRedirect` object in the generated proto model.
-
-The key has a following format:
-```
-vpp/config/v2/punt/ipredirect/l3/<L3_protocol>/tx/<tx_interface_name>
-```
-
-L3 protocol is defined as `string` value (transformed to numeric in VPP API call). The table is the same as before.
-
-If L3 protocol is set to `ALL`, the respective API is called for IPv4 and IPv6 separately.
-
-### <a name="ipr-config">Configuration</a>
-
-How to configure IP redirect:
-
-**1. Using the key-value database:** put proto-modeled data to the database under the correct key for IP redirect configuration. If the database is the ETCD, it is possible to use [vpp-agent-ctl](../../../cmd/vpp-agent-ctlv2) utility. Let's assume that we want to configure following IP redirect (with default agent label `vpp1`). Since the configuration counts with an existing interface (tap1 in this case), the interface has to be configured as well (the order does not matter).
-                                
-```
+// Tap
 vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/tap1" json/tap.json
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/punt/ipredirect/l3/IPv4/tx/tap1" json/ip-redirect.json
-```  
-                                
-The simple way is to use an configuration example directly in the `vpp-agent-ctl`. The example contains pre-defined data which can be put to ETCD with a single command. Let's configure interface and IP redirect:
-                                
-```
-vpp-agent-ctl -tap
-vpp-agent-ctl -ipredir
+
+// Af-packet (example uses linux loopback 'lo' interface as host)
+vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/afpacket" json/afpacket.json
 ```
 
-To remove IP redirect entry, use:
-
+Vpp-agent-ctl tool has commands for every interface type:
 ```
-vpp-agent-ctl -ipredird
+vpp-agent-ctl -eth      // DPDK (PCI) interface (don't forget to connect it to the VPP)
+vpp-agent-ctl -tap      // TAP interface
+vpp-agent-ctl -loop     // Loop type interface
+vpp-agent-ctl -memif    // Memif type interface
+vpp-agent-ctl -vxlan    // VxLAN type interface
+vpp-agent-ctl -afpkt    // Af_packet type interface
+vpp-agent-ctl -ipsectun // IPSec tunnel interface
 ```
 
-In case the interface is not configured, the IP redirect data are cached and marked as pending, awaiting the interface to appear in order to be re-tried.
+To remove the configuration, add `d` to the end of the command, of see vpp-agent-ctl help.
 
 **2. Using REST** not yet implemented
 
 **3. Using GRPC:** not yet implemented
 
-The VPP cli command (for configuration verification) is `show ip punt redirect `.
+The VPP cli has several CLI commands to verify configuration:
+ - to show all configured interfaces: `show interface`
+ - to show interface IP addresses: `show interface address`
+ - show connected PCI interfaces: `show PCI`
+ - various information about the state: `show hardware`
+ - show VxLan tunnel details: `show vxlan tunnel`
+ - show IPSec tunnel details: `show ipsec`
 
-### <a name="ipr-limit">Limitations</a>
+### <a name="ifs-limit">Limitations</a>
 
-* The VPP does not provide API calls to dump existing IP redirect entries. It may cause resync not to work properly.
+* No limitations are currently known.
 
-### <a name="ipr-issues">Known issues</a> 
+### <a name="ifs-issues">Known issues</a>
 
-* No issues are known with the current VPP version.
+* No issues are known with this VPP version.
+
+## <a name="ifstate">Interface status</a>
+
+The interface status is a collection of interface data and identification (tagged name, internal name, index) which can be stored to an external database or send a notification.
+
+The vpp-agent waits on several types of VPP events, like creation, deletion or counter update. The event is processed, all the data extracted and using interface index provided in the event data, vpp-agent reads the rest of the interface data from the VPP. Using all the collected information, vpp-agent builds a notification which is sent to all provided publishers (databases). All errors occurred are also stored.
+
+**Important note:** the interface status is disabled by default, since no default publishers are defined. Use vpp-ifplugin config file to define it (see the [example conf file](../ifplugin/vpp-ifplugin.conf))   
+
+### <a name="ifstate-model">Model</a>
+
+The interface state [model](../model/interfaces/state.proto) is represented by two objects: `InterfaceState` with all the status data, and `InterfaceNotification` which is a wrapper around the state with additional information required to send status as a notification.
+
+Keys used for interface status and errors:
+
+```
+// Interface status
+vpp/config/v2/vpp/status/v2/interface/<name>
+
+// Errors
+vpp/config/v2/vpp/config/v2/interface/errors/<name>
+```
+
+The interface status is meant to be read-only, published only by the VPP agent.
+
+Data provided by interface status:
+    * identification (logical and internal name, software interface index, interface type)
+    * administrative and operational status
+    * physical address, MTU value
+    * used duplex 
+    * statistics (received, transmitted or dropped packets, bytes, error count, etc)
+
+### <a name="ifstate-config">Usage</a>
+
+To read status data, use any tool with access to a given database (redis-cli for Redis, boltbrowser for BoltDB, etc). As for the rest of the configuration, `vpp-agent-ctl` works with ETCD and is able to read status data:
+
+* With `dump` command - this option does not require any argument but reads all the database which can be hard to read.
+```
+vpp-agent-ctl -dump
+``` 
+
+* With `get` command and required key. 
+```
+// Put tap interface
+vpp-agent-ctl -tap
+
+// Read its status
+vpp-agent-ctl -get /vnf-agent/vpp1/vpp/config/v2/vpp/status/v2/interface/tap1 
+```
+
+Do not forget to enable status in the config file, otherwise, the status will not be present in the database.
+
+### <a name="ifstate-limit">Limitations</a>
+
+* Current VPP version updates statistics only every 10 seconds.
+
+### <a name="ifstate-issues">Known issues</a>
+
+* No issues are known related to the interface state updater.
