@@ -6,7 +6,7 @@
 - [Testing](testing/Testing)
 - [NB Models](nb-models/NB-Models)
 - [Refactoring NB API](refactoring-nb-api/Refactoring-NB-API)
-- [KVDescriptors](kv-descriptors/KVDescriptors)
+- [KVDescriptors](KVDescriptors)
 - [VPP CLI Commands](vpp-cli-commands/VPP-CLI-Commands)
 - [VPP-Compatibility](vpp-compatibility/VPP-Compatibility)
 ---
