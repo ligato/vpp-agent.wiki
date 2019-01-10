@@ -10,8 +10,8 @@ vpp-agent wiki
 <ul>
 <li><a href="https://github.com/ligato/vpp-agent/wiki/Home">Home</a></li>
 </br>
-<li><a href="User-Guide-VPP-Ifplugin.md">Interface plugin</a></li>
-<li><a href="User-Guide-IPSecplugin.md">IPSec plugin</a></li>
-<li><a href="User-Guide-Puntplugin.md">Punt plugin</a></li>
+<li><a href="User-Guide-VPP-Ifplugin">Interface plugin</a></li>
+<li><a href="User-Guide-IPSecplugin">IPSec plugin</a></li>
+<li><a href="User-Guide-Puntplugin">Punt plugin</a></li>
 </ul>
 </p>
