@@ -22,18 +22,10 @@ All the interfaces except DPDK (physical) can be created or removed directly in 
     * [Maximum transmission unit](#ifs-model-mtu)
     * [Interface types](#ifs-model-types)
   * [Configuration](#ifs-config)
-  * [Limitations](#ifs-limit)
-  * [Known issues](#ifs-issues)
 - [Interface status](#ifstate)
   * [Model](#ifstate-model)
   * [Configuration](#ifstate-config)
   * [Limitations](#ifstate-limit)
-  * [Known issues](#ifstate-issues)
-- [DHCP lease](#dhcp)
-  * [Model](#dhcp-model)    
-  * [Configuration](#dhcp-config)
-  * [Limitations](#dhcp-limit)
-  * [Known issues](#dhcp-issues)
   
 ## <a name="ifs">Interfaces</a>
 
@@ -156,14 +148,6 @@ The VPP cli has several CLI commands to verify configuration:
  - show VxLan tunnel details: `show vxlan tunnel`
  - show IPSec tunnel details: `show ipsec`
 
-### <a name="ifs-limit">Limitations</a>
-
-* No limitations are currently known.
-
-### <a name="ifs-issues">Known issues</a>
-
-* No issues are known with this VPP version.
-
 ## <a name="ifstate">Interface status</a>
 
 The interface status is a collection of interface data and identification (tagged name, internal name, index) which can be stored to an external database or send a notification.
@@ -218,7 +202,3 @@ Do not forget to enable status in the config file, otherwise, the status will no
 ### <a name="ifstate-limit">Limitations</a>
 
 * Current VPP version updates statistics only every 10 seconds.
-
-### <a name="ifstate-issues">Known issues</a>
-
-* No issues are known related to the interface state updater.
