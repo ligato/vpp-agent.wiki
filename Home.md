@@ -2,7 +2,7 @@
 
 ### Table of contents
 - [User Guide](user-guide/User-Guide)
-- [Development Guidelines](development-guide/Development-Guide)
+- [Development Guide](development-guide/Development-Guide)
 - [Testing](testing/Testing)
 - [NB Models](nb-models/NB-Models)
 - [Refactoring NB API](refactoring-nb-api/Refactoring-NB-API)
