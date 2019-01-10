@@ -3,15 +3,11 @@
 </p>
 
 <h1 align="center">
-user guides
+vpp-agent <br> user guide
 </h1>
 
 <p align="center">
 <ul>
-<li><a href="https://github.com/ligato/vpp-agent/wiki/Home">Home</a></li>
-</br>
-<li><a href="VPP-Interface-plugin">Interface plugin</a></li>
-<li><a href="IPSec-plugin">IPSec plugin</a></li>
-<li><a href="Punt-plugin">Punt plugin</a></li>
+<li><a href="https://github.com/ligato/vpp-agent/wiki/Home">Back to Home</a></li>
 </ul>
 </p>
