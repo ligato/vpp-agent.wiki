@@ -7,5 +7,7 @@ vpp-agent <br> development guide
 </h1>
 
 <p align="center">
-[Home](../Home)
+<ul>
+<li><a href="https://github.com/ligato/vpp-agent/wiki/Home">Back to Home</a></li>
+</ul>
 </p>
