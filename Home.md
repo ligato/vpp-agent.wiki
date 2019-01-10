@@ -2,14 +2,14 @@
 
 ### Table of contents
 - [User Guide](user-guide/User-Guide)
-- [Development Guidelines](https://github.com/ligato/vpp-agent/wiki/Development-Guidelines)
-- [Testing](https://github.com/ligato/vpp-agent/wiki/Testing)
-- [NB Models](https://github.com/ligato/vpp-agent/wiki/NB-Models)
-- [Refactoring NB API](https://github.com/ligato/vpp-agent/wiki/Refactoring-NB-API)
-- [KVDescriptors](https://github.com/ligato/vpp-agent/wiki/KVDescriptors)
-- [VPP CLI Commands](https://github.com/ligato/vpp-agent/wiki/VPP-CLI-Commands)
-- [VPP-Compatibility](https://github.com/ligato/vpp-agent/wiki/VPP-Compatibility)
+- [Development Guidelines](development-guide/Development-Guide)
+- [Testing](testing/Testing)
+- [NB Models](nb-models/NB-Models)
+- [Refactoring NB API](refactoring-nb-api/Refactoring-NB-API)
+- [KVDescriptors](kv-descriptors/KVDescriptors)
+- [VPP CLI Commands](vpp-cli-commands/VPP-CLI-Commands)
+- [VPP-Compatibility](vpp-compatibility/VPP-Compatibility)
 ---
 
-Keep in mind that, there is lot of various information scattered around the wiki pages and these might be incomplete or not up-to-date. 
+Keep in mind that, there is a lot of various information scattered around the wiki pages and these might be incomplete or not up-to-date. 
 However feel free to contribute!
