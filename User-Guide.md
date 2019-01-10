@@ -1,2 +1,2 @@
 **Table of contents:**
-- [Interface Plugin](User-Guide-VPP-Ifplugin)
+- [Interface Plugin](VPP-Interface-plugin)
