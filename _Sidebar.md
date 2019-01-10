@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">
-vpp-agent wiki
+vpp-agent wikii
 </h1>
 
 <p align="center">
