@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">
-vpp-agent <br> user guide
+vpp-agent <br> user guides
 </h1>
 
 <p align="center">
