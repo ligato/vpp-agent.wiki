@@ -14,5 +14,6 @@ vpp-agent wiki
 <li><a href="https://github.com/ligato/vpp-agent/wiki/Testing">Testing</a></li>
 <li><a href="https://github.com/ligato/vpp-agent/wiki/NB-Models">Northbound Models</a></li>
 <li><a href="https://github.com/ligato/vpp-agent/wiki/Refactoring-NB-API">Refactoring NB API</a></li>
+<li><a href="https://github.com/ligato/vpp-agent/wiki/KVDescriptors">KVDescriptors</a></li>
 </ul>
 </p>
