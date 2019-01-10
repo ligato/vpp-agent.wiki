@@ -1,7 +1,7 @@
 **Welcome to the vpp-agent wiki!**
 
 ### Table of contents
-- [User Guide](https://github.com/ligato/vpp-agent/wiki/User-Guide)
+- [User Guide](user-guide/User-Guide)
 - [Development Guidelines](https://github.com/ligato/vpp-agent/wiki/Development-Guidelines)
 - [Testing](https://github.com/ligato/vpp-agent/wiki/Testing)
 - [NB Models](https://github.com/ligato/vpp-agent/wiki/NB-Models)
