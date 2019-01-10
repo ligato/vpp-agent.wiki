@@ -8,6 +8,7 @@ vpp-agent wiki
 
 <p align="center">
 <ul>
+<li><a href="https://github.com/ligato/vpp-agent/wiki/Home">Home</a></li>
 <li><a href="https://github.com/ligato/vpp-agent/wiki/Development-Guidelines">Development Guidelines</a></li>
 <li><a href="https://github.com/ligato/vpp-agent/wiki/NB-Models">Northbound Models</a></li>
 </ul>
