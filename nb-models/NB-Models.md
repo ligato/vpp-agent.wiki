@@ -1,4 +1,4 @@
-This page lists models for northbound API with links to relevant proto files with model definitions.
+This page lists all models from northbound API that are implemented in the vpp-agent:
 
 - [**VPP**](#vpp)
   - [ACL](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/model/acl/acl.proto)
