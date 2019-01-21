@@ -134,7 +134,7 @@ func NewPlugin(opts ...Option) *<your-plugin> {
 }
 ```
 
-To obtain and expose read-only access to metadata map (if used), call [KVScheduler.GetMetadataMap(<Descriptor-Name>)][get-metadata-map], anytime after the descriptor has been registered (typically done immediately after), to obtain the reference which can then be passed further via plugin's API. An example for VPP interface metadata map can be found [here][get-metadata-map-example].
+In order to obtain and expose the metadata map (if used), call [KVScheduler.GetMetadataMap(<Descriptor-Name>)][get-metadata-map], after the descriptor has been registered, which will give you a map reference that can be then passed further via plugin's own API for other plugins to access read-only. An example for VPP interface metadata map can be found [here][get-metadata-map-example].
 
 ## <a name="plugin-directory-layout">Plugin Directory Layout</a>
 
@@ -159,7 +159,7 @@ While it is not mandatory, we recommend to follow the same directory layout used
 └── options.go
 ```
 
-Directory `model` is where you would put all your proto models and the code generated from it. `descriptor` directory is a place for all the descriptors implemented by the plugin, optionally adapted for a specific protobuf type with generated adapters nested further in the sub-directory `adapter` (they should never need to be looked at and definitely not edited manually). If you define custom metadata map, put the implementation into a separate plugin's top-level directory, called for example `<model>idx`. <your-plugin.go> is where you would implement the Plugin interface (`Init`, `AfterInit`, `Close` methods) and register all the descriptors inside the Init phase. It is a non-written rule to put plugin constructor and some default options and default dependency injections into file <options.go> (example [option.go][options-example] for VPP ifplugin).
+Directory `model` is where you would put all your proto models and the code generated from it. `descriptor` directory is a place for all the descriptors implemented by your plugin, optionally adapted for a specific protobuf type with generated adapters nested further in the sub-directory `adapter` (adapters are quite hidden since they should never need to be looked at and definitely not edited manually). If you define custom metadata map, put the implementation into a separate plugin's top-level directory, called for example `<model>idx`. <your-plugin.go> is where you would implement the Plugin interface (`Init`, `AfterInit`, `Close` methods) and register all the descriptors inside the `Init` phase. It is a non-written rule to put plugin constructor and some default options and default dependency injections into the file <options.go> (example [option.go][options-example] for VPP ifplugin).
 
 [existing-descriptors]: https://github.com/ligato/vpp-agent/wiki/KVDescriptors
 [linux-interface-descr]: https://github.com/ligato/vpp-agent/blob/dev/plugins/linuxv2/ifplugin/descriptor/interface.go
