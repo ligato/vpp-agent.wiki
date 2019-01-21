@@ -56,13 +56,58 @@ What follows is a the list of all descriptor attributes, each with detailed expl
 * **Dump** (callback, optional)
   - provide callback implementing operation to read all values truly configured in the SB plane (R from CRUD)
   - it is optional in the sense that, if not provided, it is assumed that the Dump operation is not supported and therefore the state of SB for the given value type cannot be refreshed and will be assumed to be up-to-date (especially after agent restart this might not be the case)
-* **DumpDependencies** (slice of string, optional)
+* **DumpDependencies** (slice of strings, optional)
   - if in order to dump values, some other descriptors have to be dumped first, here you can list them
   - [for example][dump-deps-example], in order to dump routes, interfaces have to be dumped first, to learn the mapping between interface names (NB ID) and their indexes (SB ID) from the metadata map of the interface plugin
 
 ## Descriptor Adapter
 
+One inconvenience that you will quickly discover when using this generalized approach of value description, is that the KVDescriptor API uses bare `proto.Message` interface for values. It means that normally you couldn't define Add, Modify, Delete and other callbacks directly for your model, instead you would have to use `proto.Message` for input and output parameters and do all the re-typing inside the callbacks.
+
+To workaround this drawback, KVScheduler is shipped with a utility called [descriptor-adapter][descriptor-adapter], generating an adapter for a given value type that will prepare and hide all the type conversions.
+The tool can be installed with:
+```
+make https://github.com/ligato/vpp-agent/tree/dev/plugins/kvscheduler/descriptor-adapter
+```
+
+Then to generate adapter for your descriptor, put `go:generate` command for `descriptor-adapter` to your plugin main go file:
+```
+//go:generate descriptor-adapter --descriptor-name <Descriptor-Name>  --value-type <Your-Value-Type-Name> [--meta-type <Your-Metadata-Type-Name>] [--import <IMPORT-PATH>...] --output-dir "descriptor"
+```
+For example, go:generate for VPP interface can be found [here][vpp-iface-adapter].
+The import paths have to include packages with your own data type definitions for value (package with protobuf model) and, if used, also for metadata. The import path can be relative to the file with the go:generate command.
+
 ## Registering Descriptor
+
+Once you have adapter generated and CRUD callbacks prepared, you can initialize and register your descriptor.
+First import adapter into the go file with the descriptor ([assuming recommended directory layout](Plugin-Directory-Layout)):
+```
+"github.com/ligato/<your-agent>/plugins/<your-plugin>/descriptor/adapter"
+```
+
+Next add constructor that will return your descriptor initialized and ready for registration with the scheduler.
+The adapter will present the KVDescriptor API with value type and metadata type already casted to your own data types:
+```
+func New<Your-Model-Name>Descriptor(<args>) *adapter.<Descriptor-Name>Descriptor {
+	return &adapter.<Model-Name>Descriptor{
+		Name:        <your-descriptor-name>,
+		KeySelector: <your-key-selector>,
+                Add:         <your-Add-operation-implementation>,
+                // etc., fill all mandatory fields or whenever default value is not suitable
+	}
+}
+```
+
+Next, inside the `Init` method of your plugin, import the package with all your descriptors and register them using [KVScheduler.RegisterKVDescriptor(<DESCRIPTOR>)][register-kvdescriptor] method:
+
+```
+func (p *YourPlugin) Init() error {
+    yourDescriptor1 = descriptor.New<Descriptor-Name>Descriptor(<args>)
+    p.Deps.Scheduler.RegisterKVDescriptor(yourDescriptor1)
+    ...
+}
+```
+To obtain and expose read-only access to metadata map (if used), call [KVScheduler.GetMetadataMap(<Descriptor-Name>)][get-metadata-map], after the descriptor has been registered, to obtain the reference. An example for VPP interface metadata map can be found [here][get-metadata-map-example].
 
 ## Plugin Directory Layout
 
@@ -109,3 +154,8 @@ TODO (give concrete examples along the way):
 [bd-derived-vals]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/l2plugin/descriptor/bridgedomain.go#L225
 [bd-iface-deps]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/l2plugin/descriptor/bd_interface.go#L128
 [dump-deps-example]: https://github.com/ligato/vpp-agent/blob/dev/plugins/linuxv2/l3plugin/descriptor/route.go#L121
+[descriptor-adapter]: https://github.com/ligato/vpp-agent/tree/dev/plugins/kvscheduler/descriptor-adapter
+[vpp-iface-adapter]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/ifplugin/ifplugin.go#L15
+[register-kvdescriptor]: https://github.com/ligato/vpp-agent/blob/dev/plugins/kvscheduler/api/kv_scheduler_api.go#L206
+[get-metadata-map]: https://github.com/ligato/vpp-agent/blob/dev/plugins/kvscheduler/api/kv_scheduler_api.go#L247
+[get-metadata-map-example]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/ifplugin/ifplugin.go#L167-L173
