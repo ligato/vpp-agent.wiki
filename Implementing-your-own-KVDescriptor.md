@@ -134,14 +134,6 @@ While it is not mandatory, we recommend to follow the same directory layout used
 
 Directory `model` is where you would put all your proto models and the code generated from it. `descriptor` directory is a place for all the descriptors implemented by the plugin, optionally adapted for a specific protobuf type with generated adapters nested further in the sub-directory `adapter` (they should never need to be looked at and definitely not edited manually). If you define custom metadata map, put the implementation into a separate plugin's top-level directory, called for example `<model>idx`. <your-plugin.go> is where you would implement the Plugin interface (`Init`, `AfterInit`, `Close` methods) and register all the descriptors inside the Init phase. It is a non-written rule to put plugin constructor and some default options and default dependency injections into file <options.go> (example [option.go][options-example] for VPP ifplugin).
 
-```
-TODO (give concrete examples along the way):
- - link to kvscheduler wiki page
- - paste kvdescriptor definition,
- - explain adapter, adapter generator, directory layout, descriptor registration
- - explain every field separately, describe when it is needed
-```
-
 [existing-descriptors]: https://github.com/ligato/vpp-agent/wiki/KVDescriptors
 [linux-interface-descr]: https://github.com/ligato/vpp-agent/blob/dev/plugins/linuxv2/ifplugin/descriptor/interface.go
 [vpp-interface-descr]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/ifplugin/descriptor/interface.go
