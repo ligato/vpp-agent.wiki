@@ -105,7 +105,7 @@ Next, inside the `Init` method of your plugin, import the package with all your 
 import "github.com/<your-organization>/<your-agent>/plugins/<your-plugin>/descriptor"
 
 func (p *YourPlugin) Init() error {
-    yourDescriptor1 = descriptor.New<Descriptor-Name>Descriptor(<args>)
+    yourDescriptor1 = descriptor.New<descriptor-name>Descriptor(<args>)
     p.Deps.KVScheduler.RegisterKVDescriptor(yourDescriptor1)
     ...
 }
