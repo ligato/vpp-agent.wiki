@@ -26,7 +26,7 @@ KVScheduler is a reaction to a series of drawbacks of the original design, which
 * plugins `vpp` and `linux` became bloated and complicated, suffering with race conditions and a lack of visibility
 * the `configurators` - i.e. components of `vpp` and `linux` plugins, each processing a specific configuration item type (e.g. interface, route, etc.) - had to be effectively built from scratch, solving the same set of problems again and duplicating lot's of code
 * configurators would communicate with each other only through notifications, and react to changes asynchronously to ensure proper operation ordering - i.e. the problem of dependency resolution was effectively distributed across all configurators, making it very difficult to understand, predict and stabilise the system behaviour from the developer's global viewpoint
-* a culmination of all the issues above was an unreliable and unpredictable re-synchronization (or resync for short), also known as state reconciliation, between northbound (desired state) and southbound (actual state) planes - something that was meant to be marketed as the main feature of the VPP-Agent.
+* a culmination of all the issues above was an unreliable and unpredictable re-synchronization (or resync for short), also known as state reconciliation, between northbound (desired state) and southbound (actual state) - something that was meant to be marketed as the main feature of the VPP-Agent.
 
 ## Basic concepts and terminology
 
