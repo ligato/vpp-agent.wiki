@@ -54,12 +54,12 @@ Furthermore, KVScheduler enhances the concept of state reconciliation, and defin
 The scheduler allows to group related changes and apply them as transactions. This is not supported, however, by all agent NB interfaces - for example, changes from `etcd` datastore are always received one a time. To leverage the transaction support, localclient (the same process) or GRPC API (remote access) have to be used instead.
 
 Inside the scheduler, transactions are queued and executed synchronously to simplify the algorithm and avoid concurrency issues. The processing of a transaction is split into two stages:
-* Simulation: the set of operations to execute and their order is determined (so called *transaction plan*), without actually calling any CRUD callback from descriptors - assuming no failures.
-* Execution: executing the operations in the right order. If any operation fails, the already applied changes are reverted, unless the so called `BestEffort` mode is enabled, in which case the scheduler tries to apply the maximum possible set of required changes. `BestEffort` is default for resync.  
+* **Simulation**: the set of operations to execute and their order is determined (so called *transaction plan*), without actually calling any CRUD callback from descriptors - assuming no failures.
+* **Execution**: executing the operations in the right order. If any operation fails, the already applied changes are reverted, unless the so called `BestEffort` mode is enabled, in which case the scheduler tries to apply the maximum possible set of required changes. `BestEffort` is default for resync.  
 
 Right after simulation, transaction metadata (sequence number printed as `#xxx`, description, values to apply, etc.) are printed, together with transaction plan. This is done before execution, to ensure that the user is informed about the operations that were going to be executed even if any of the operations causes the agent to crash. After the transaction has executed, the set of actually executed operations and potentially some errors are printed to finalize the output for transaction.
 
-An example transaction output printed to logs:
+An example transaction output printed to logs (in this case there were no errors, thus plan matches the executed operations):
 ```
 +======================================================================================================================+
 | Transaction #5                                                                                        NB transaction |
