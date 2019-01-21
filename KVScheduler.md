@@ -99,7 +99,7 @@ x-------------------------------------------------------------------------------
 
 KVScheduler exposes the state of the system and the history of operations not only via formatted logs but also through a set of REST APIs:
 * transaction history: `GET /scheduler/txn-history`
-    - returns full history of executed transactions or for a given time window
+    - returns the full history of executed transactions or only for a given time window
     - args:
         - `format=<json/text>`
         - `seq-num=<txn-seq-num>`: transaction sequence number
