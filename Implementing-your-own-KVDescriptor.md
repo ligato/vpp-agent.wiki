@@ -1,4 +1,4 @@
-KVDescriptor implements CRUD operations and defines derived values and dependencies for a single value type. With these "descriptions", the [KVScheduler](KVScheduler) is then able to manipulate with key-value pairs generically, without having to understand what they actually represent. The scheduler uses the learned dependencies, reads the SB state using provided Dumps, and applies Add/Delete and Modify operations as needed to keep NB in-sync with SB.
+KVDescriptor implements CRUD operations and defines derived values and dependencies for a single value type. With these "descriptions", the [KVScheduler](KVScheduler) is then able to manipulate with key-value pairs generically, without having to understand what they actually represent. The scheduler uses the learned dependencies, reads the SB state using provided Dumps, and applies Add, Delete and Modify operations as needed to keep NB in-sync with SB.
 
 In VPP-Agent v2, all the VPP and Linux plugins were re-written (and decoupled from each other), in a way that every supported configuration item is now described by its own descriptor inside the corresponding plugin, i.e. there is a descriptor for [Linux interfaces][linux-interface-descr], [VPP interfaces][vpp-interface-descr], [VPP routes][vpp-route-descr], etc. The full list of existing descriptors can be found [here][existing-descriptors].
 
@@ -13,13 +13,13 @@ What follows is a list of all descriptor attributes, each with detailed explanat
     - put a name to your descriptor
     - it should be unique across all registered descriptors from all initialized plugins
 * **KeySelector** (callback, mandatory)
-    - provide callback that will return true for keys identifying values described by your descriptor (i.e. check that the key matches the key template of your model)
-* **ValueTypeName** (string, mandatory for non-derived values)
+    - provide a callback that will return true for keys identifying values described by your descriptor (i.e. check that the key matches the key template of your model)
+* **ValueTypeName** (string, mandatory for [non-derived values](#derived-vals))
     - provide name of the protobuf message which defines your model
     - [here is an example][value-type-name] how the proto message name can be obtained from the generated type
 * **KeyLabel** (callback, optional)
     - *optionally* provide callback that will "shorten the key" and return value identifier, that, unlike the original key, only needs to be unique in the key scope of the descriptor and not necessarily in the entire key space (e.g. interface name rather than the full key)
-    - if defined, key label will be used as value identifier in the metadata map (i.e. it will for example allow to ask for interface metadata simply by its name and not using a full key)
+    - if defined, key label will be used as value identifier in the metadata map (i.e. it for example allows to ask for interface metadata simply by the interface name rather than using a full key)
 * **ValueComparator** (callback, optional)
     - allows to optionally customize how two values are compared for equality 
     - normally, the scheduler compares two values for the same key using `proto.Equal` to determine if `Modify` operation is needed
@@ -28,7 +28,8 @@ What follows is a list of all descriptor attributes, each with detailed explanat
     - put key prefix that the scheduler should watch in NB (e.g. `etcd`) to receive all values described by this descriptor
 * **WithMetadata** (boolean, by default false)
     - enable if values should carry run-time metadata alongside the configuration
-    - metadata allows to maintain extra state data that may change with CRUD operations or after restart and cannot be determined just from the value itself (e.g. sw_if_index for interface)
+    - metadata allows to maintain extra state data that may change with CRUD operations or after agent restart and cannot be determined just from the value itself (e.g. sw_if_index for interface)
+    - metadata are often used to correlate NB configuration with dumped SB data
 * **MetadataMapFactory** (callback, optional)
     - can be used to provide a customized map implementation for value metadata, possibly extended with secondary lookups
     - if not defined, the scheduler will use the bare [NamedMapping][named-mapping] from the idxmap package.
@@ -49,7 +50,7 @@ What follows is a list of all descriptor attributes, each with detailed explanat
     - for value that has one or more dependencies, provide callback that will tell which keys must already exist for the value to be considered ready for creation
     - dependency can be specified either exactly with a specific key, or using predicate `AnyOf` that must return true for at least one of the keys of already created values for the dependency to be considered satisfied
     - The callback is optional - if not defined, the kv-pairs of the descriptor are assumed to have no dependencies
-* **DerivedValues** (callback, optional, will be renamed to **Attributes** in the next release)
+* <a name="derived-vals">**DerivedValues**</a> (callback, optional, will be renamed to **Attributes** in the next release)
     - to break the value into multiple pieces managed separately by different descriptors, provide callback DerivedValues
     - derived value is typically a single field of the original value or its property, with possibly its own dependencies (dependency on the source value is implicit), custom implementations for CRUD operations and potentially used as a target for dependencies of other key-value pairs
     - for example, every [interface to be assigned to a bridge domain][bd-interface] is treated as a [separate key-value pair][bd-derived-vals], dependent on the [target interface to be created first][bd-iface-deps], but otherwise not blocking the rest of the bridge domain to be applied
@@ -62,7 +63,7 @@ What follows is a list of all descriptor attributes, each with detailed explanat
 
 ## Descriptor Adapter
 
-One inconvenience that you will quickly discover when using this generalized approach of value description, is that the KVDescriptor API uses bare `proto.Message` interface for values. It means that normally you could not define Add, Modify, Delete and other callbacks directly for your model, instead you would have to use `proto.Message` for input and output parameters and do all the re-typing inside the callbacks.
+One inconvenience that you will quickly discover when using this generalized approach of value description, is that the KVDescriptor API uses bare `proto.Message` interface for values. It means that normally you cannot define Add, Modify, Delete and other callbacks directly for your model, instead you have to use `proto.Message` for input and output parameters and do all the re-typing inside the callbacks.
 
 To workaround this drawback, KVScheduler is shipped with a utility called [descriptor-adapter][descriptor-adapter], generating an adapter for a given value type that will prepare and hide all the type conversions.
 The tool can be installed with:
@@ -74,8 +75,8 @@ Then, to generate adapter for your descriptor, put `go:generate` command for `de
 ```
 //go:generate descriptor-adapter --descriptor-name <your-descriptor-name>  --value-type <your-value-type-name> [--meta-type <your-metadata-type-name>] [--import <IMPORT-PATH>...] --output-dir "descriptor"
 ```
-For example, go:generate for VPP interface can be found [here][vpp-iface-adapter].
-The import paths have to include packages with your own data type definitions for value (package with protobuf model) and, if used, also for metadata. The import path can be relative to the file with the go:generate command (hence the plugin's top-level directory is prefered).
+For example, `go:generate` for VPP interface can be found [here][vpp-iface-adapter].
+The import paths have to include packages with your own data type definitions for value (package with protobuf model) and, if used, also for metadata. The import path can be relative to the file with the `go:generate` command (hence the plugin's top-level directory is prefered).
 Running `go generate <your-plugin-path>` will generate the adapter for your descriptor into `adapter` sub-directory.
 
 ## Registering Descriptor
