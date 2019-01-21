@@ -1,23 +1,3 @@
-```
-TODO:
- - Motivation, describe cases in which the kvscheduler might be useful
-    - dependencies, transactions, common cache, visibility (REST API as separate page), history
- - Basic concepts and terminology: key, value, descriptor, metadata, derived values (mention renaming to attributes), origin, dependency, graph, transaction output, resync (upstream, full, downstream), etc.
- - Link to page about implementing your own descriptor and the existing ones
- - REST API:
-   - transaction history (/scheduler/txn-history)
-     - args: format=<json/text>, seq-num=<txn-seq-num>, since=<unix-timestamp>, until=<unix-timestamp>
-   - key timeline (/scheduler/key-timeline)
-     - args: key=<key-without-agent-prefix>
-   - graph snapshot (/scheduler/graph-snaphost)
-     - args: time=<time> / now if undefined
-   - flag stats (later, after the refactor, list all used flags and their meaning)
-   - downstream resync (POST /scheduler/downstream-resync)
-      - args: retry=<1/true/0/false>, verbose=<1/true/0/false>
-   - dump values (/scheduler/dump)
-      - args: descriptor=<descriptor-name>, state=<NB, SB, internal> (mention future renaming stat->view, internal->cached)
-```
-
 A major enhancement that led to the increase of the agent's major version number from 1.x to 2.x, is an introduction of a new framework, called **KVScheduler**, providing transaction-based configuration processing with a generic mechanism for dependency resolution between configuration items, which in effect simplifies and unifies the configurators. KVScheduler is shipped as a separate [plugin], even though it is now a core component around which all the VPP and Linux configurators have been re-build.
 
 ## Motivation
@@ -71,7 +51,49 @@ Furthermore, KVScheduler enhances the concept of state reconciliation, and defin
 
 ## Transactions
 
-`TODO`
+The scheduler allows to group related changes and apply them as transactions. This is not supported, however, by all agent NB interfaces - for example, changes from `etcd` datastore are always received one a time. To leverage the transaction support, localclient (the same process) or GRPC API (remote access) have to be used instead.
+
+Inside the scheduler, transactions are queued and executed synchronously to simplify the algorithm and avoid concurrency issues. The processing of a transaction is split into two stages:
+* Simulation: the set of operations to execute and their order is determined (so called *transaction plan*), without actually calling any CRUD callback from descriptors - assuming no failures.
+* Execution: executing the operations in the right order. If any operation fails, the already applied changes are reverted, unless the so called `BestEffort` mode is enabled, in which case the scheduler tries to apply the maximum possible set of required changes. `BestEffort` is default for resync.  
+
+Right after simulation, transaction metadata (sequence number printed as `#xxx`, description, values to apply, etc.) are printed, together with transaction plan. This is done before execution, to ensure that the user is informed about the operations that were going to be executed even if any of the operations causes the agent to crash. After the transaction has executed, the set of actually executed operations and potentially some errors are printed to finalize the output for transaction.
+
+An example transaction output printed to logs:
+```
++======================================================================================================================+
+| Transaction #5                                                                                        NB transaction |
++======================================================================================================================+
+  * transaction arguments:
+      - seq-num: 5
+      - type: NB transaction
+      - Description: example transaction
+      - values:
+          - key: vpp/config/v2/nat44/dnat/default/kubernetes
+            value: { label:"default/kubernetes" st_mappings:<external_ip:"10.96.0.1" external_port:443 local_ips:<local_ip:"10.3.1.10" local_port:6443 > twice_nat:SELF >  }
+          - key: vpp/config/v2/ipneigh
+            value: { mode:IPv4 scan_interval:1 stale_threshold:4  }
+  * planned operations:
+      1. ADD:
+          - key: vpp/config/v2/nat44/dnat/default/kubernetes
+          - value: { label:"default/kubernetes" st_mappings:<external_ip:"10.96.0.1" external_port:443 local_ips:<local_ip:"10.3.1.10" local_port:6443 > twice_nat:SELF >  }
+      2. MODIFY:
+          - key: vpp/config/v2/ipneigh
+          - prev-value: { scan_interval:1 max_proc_time:20 max_update:10 scan_int_delay:1 stale_threshold:4  }
+          - new-value: { mode:IPv4 scan_interval:1 stale_threshold:4  }
+o----------------------------------------------------------------------------------------------------------------------o
+  * executed operations (2019-01-21 11:29:27.794325984 +0000 UTC m=+8.270999232 - 2019-01-21 11:29:27.797588466 +0000 UTC m=+8.274261700, duration = 3.262468ms):
+     1. ADD:
+         - key: vpp/config/v2/nat44/dnat/default/kubernetes
+         - value: { label:"default/kubernetes" st_mappings:<external_ip:"10.96.0.1" external_port:443 local_ips:<local_ip:"10.3.1.10" local_port:6443 > twice_nat:SELF >  }
+      2. MODIFY:
+          - key: vpp/config/v2/ipneigh
+          - prev-value: { scan_interval:1 max_proc_time:20 max_update:10 scan_int_delay:1 stale_threshold:4  }
+          - new-value: { mode:IPv4 scan_interval:1 stale_threshold:4  }
+x----------------------------------------------------------------------------------------------------------------------x
+x #5                                                                                                          took 3ms x
+x----------------------------------------------------------------------------------------------------------------------x
+```
 
 ## REST API
 
