@@ -59,7 +59,7 @@ Inside the scheduler, transactions are queued and executed synchronously to simp
 
 Right after simulation, transaction metadata (sequence number printed as `#xxx`, description, values to apply, etc.) are printed, together with transaction plan. This is done before execution, to ensure that the user is informed about the operations that were going to be executed even if any of the operations causes the agent to crash. After the transaction has executed, the set of actually executed operations and potentially some errors are printed to finalize the output for transaction.
 
-An example transaction output printed to logs (in this case there were no errors, thus plan matches the executed operations):
+An example transaction output printed to logs (in this case there were no errors, therefore the plan matches the executed operations):
 ```
 +======================================================================================================================+
 | Transaction #5                                                                                        NB transaction |
