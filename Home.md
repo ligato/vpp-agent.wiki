@@ -7,5 +7,6 @@
 - [NB Models](nb-models/NB-Models)
 - [Refactoring NB API](refactoring-nb-api/Refactoring-NB-API)
 - [KVDescriptors](KVDescriptors)
+- [Implementing your own KVDescriptor](Implementing your own KVDescriptor)
 - [VPP CLI Commands](vpp-cli-commands/VPP-CLI-Commands)
 - [VPP-Compatibility](vpp-compatibility/VPP-Compatibility)
