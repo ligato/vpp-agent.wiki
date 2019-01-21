@@ -50,15 +50,15 @@ The idea behind scheduler is based on the Mediator pattern - configurators do no
 
 The values are described for scheduler by registered KVDescriptor-s.
 The scheduler learns two kinds of relations between values that have to be respected by the scheduling algorithm:
-   1. A depends on B:
-          - `A` cannot exist without `B`
-          - request to add `A` without `B` existing must be postponed by marking `A` as `pending` in the in-memory graph (value with unmet dependencies)
-          - if `B` is to be removed and `A` exists, `A` must be removed first and set to `pending` state in case `B` is restored in the future
-          - Note: values pushed from SB are not checked for dependencies
-   2. `B` is derived from `A`:
-          - value `B` is not added directly (by NB or SB) but gets derived from base value `A` (using the DerivedValues() method of the base value's descriptor)
-          - derived value exists only as long as its base does and gets removed (immediately, not pending) once the base value goes away
-          - derived value may be described by a different descriptor than the base and usually represents property of the base value (that other values may depend on) or an extra action to be taken when additional dependencies are met.
+1. `A` depends on `B`:
+   - `A` cannot exist without `B`
+   - request to add `A` without `B` existing must be postponed by marking `A` as `pending` (value with unmet dependencies) in the in-memory graph 
+   - if `B` is to be removed and `A` exists, `A` must be removed first and set to `pending` state in case `B` is restored in the future
+   - Note: values pushed from SB are not checked for dependencies
+2. `B` is derived from `A`:
+   - value `B` is not added directly (by NB or SB) but gets derived from base value `A` (using the DerivedValues() method of the base value's descriptor)
+   - derived value exists only as long as its base does and gets removed (immediately, not pending) once the base value goes away
+   - derived value may be described by a different descriptor than the base and usually represents property of the base value (that other values may depend on) or an extra action to be taken when additional dependencies are met.
 
 ## Resync 
 
@@ -72,6 +72,31 @@ Furthermore, KVScheduler enhances the concept of state reconciliation, and defin
 ## Transactions
 
 `TODO`
+
+## REST API
+
+KVScheduler exposes the state of the system and the history of operations not only via formatted logs but also through a set of REST APIs:
+* transaction history (/scheduler/txn-history)
+    - returns full history of executed transactions or for a given time window
+    - args:
+        - `format=<json/text>`
+        - `seq-num=<txn-seq-num>`: transaction sequence number
+        - `since=<unix-timestamp>`: if undefined, the output starts with the oldest kept record
+        - `until=<unix-timestamp>`: if undefined, the output end with the last executed transaction
+* key timeline (/scheduler/key-timeline)
+     - args:
+        - `key=<key-without-agent-prefix>`: key of the value to show changes over time for
+* graph snapshot (/scheduler/graph-snaphost)
+    - args:
+        - `time=<unix-timestamp>`: if undefined, current state is returned
+* dump values (/scheduler/dump)
+    - args (without args prints Index page):
+        - `descriptor=<descriptor-name>`
+        - `state=<NB, SB, internal>` (in the next release will be renamed to `view`): whether to dump desired, actual or the configuration state as known to kvscheduler
+* request downstream resync (POST /scheduler/downstream-resync)
+    - args:
+        - `retry=< 1/true | 0/false >`: allow to retry operations that failed during resync
+        - `verbose=< 1/true | 0/false >`: print graph after refresh (Dump)
 
 [plugin]: https://github.com/ligato/vpp-agent/tree/dev/plugins/kvscheduler
 [bd-model-example]: https://github.com/ligato/vpp-agent/blob/dev/plugins/vppv2/model/l2/bd.proto
