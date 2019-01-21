@@ -81,7 +81,7 @@ Running `go generate <your-plugin-path>` will generate the adapter for your desc
 ## Registering Descriptor
 
 Once you have adapter generated and CRUD callbacks prepared, you can initialize and register your descriptor.
-First, import adapter into the go file with the descriptor ([assuming recommended directory layout](plugin-directory-layout)):
+First, import adapter into the go file with the descriptor ([assuming recommended directory layout](#plugin-directory-layout)):
 ```
 import "github.com/<your-organization>/<your-agent>/plugins/<your-plugin>/descriptor/adapter"
 ```
@@ -136,7 +136,7 @@ func NewPlugin(opts ...Option) *<your-plugin> {
 
 To obtain and expose read-only access to metadata map (if used), call [KVScheduler.GetMetadataMap(<Descriptor-Name>)][get-metadata-map], anytime after the descriptor has been registered (typically done immediately after), to obtain the reference which can then be passed further via plugin's API. An example for VPP interface metadata map can be found [here][get-metadata-map-example].
 
-## Plugin Directory Layout
+## <a name="plugin-directory-layout">Plugin Directory Layout</a>
 
 While it is not mandatory, we recommend to follow the same directory layout used for all VPP-agent plugins:
 ```
