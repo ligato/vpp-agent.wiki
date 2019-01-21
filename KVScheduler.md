@@ -76,24 +76,24 @@ Furthermore, KVScheduler enhances the concept of state reconciliation, and defin
 ## REST API
 
 KVScheduler exposes the state of the system and the history of operations not only via formatted logs but also through a set of REST APIs:
-* transaction history (/scheduler/txn-history)
+* transaction history: `GET /scheduler/txn-history`
     - returns full history of executed transactions or for a given time window
     - args:
         - `format=<json/text>`
         - `seq-num=<txn-seq-num>`: transaction sequence number
         - `since=<unix-timestamp>`: if undefined, the output starts with the oldest kept record
         - `until=<unix-timestamp>`: if undefined, the output end with the last executed transaction
-* key timeline (/scheduler/key-timeline)
+* key timeline: `GET /scheduler/key-timeline`
      - args:
         - `key=<key-without-agent-prefix>`: key of the value to show changes over time for
-* graph snapshot (/scheduler/graph-snaphost)
+* graph snapshot: `GET /scheduler/graph-snaphost`
     - args:
         - `time=<unix-timestamp>`: if undefined, current state is returned
-* dump values (/scheduler/dump)
+* dump values: `GET /scheduler/dump`
     - args (without args prints Index page):
         - `descriptor=<descriptor-name>`
         - `state=<NB, SB, internal>` (in the next release will be renamed to `view`): whether to dump desired, actual or the configuration state as known to kvscheduler
-* request downstream resync (POST /scheduler/downstream-resync)
+* request downstream resync: `POST /scheduler/downstream-resync`
     - args:
         - `retry=< 1/true | 0/false >`: allow to retry operations that failed during resync
         - `verbose=< 1/true | 0/false >`: print graph after refresh (Dump)
