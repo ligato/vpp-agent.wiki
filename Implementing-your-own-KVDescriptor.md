@@ -113,16 +113,16 @@ func (p *YourPlugin) Init() error {
 
 As you can see, the KVScheduler becomes plugin dependency, which needs to be properly injected:
 ```
+\\\\ plugin main go file:
 import kvs "github.com/ligato/vpp-agent/plugins/kvscheduler/api"
 
-\\ plugin main go file:
 type Deps struct {
     infra.PluginDeps
     KVScheduler kvs.KVScheduler
     ...
 }
 
-\\ options.go
+\\\\ options.go
 import "github.com/ligato/vpp-agent/plugins/kvscheduler"
 
 func NewPlugin(opts ...Option) *<your-plugin> {
