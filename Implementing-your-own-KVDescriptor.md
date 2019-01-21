@@ -81,7 +81,7 @@ Running `go generate <your-plugin-path>` will generate the adapter for your desc
 ## Registering Descriptor
 
 Once you have adapter generated and CRUD callbacks prepared, you can initialize and register your descriptor.
-First, import adapter into the go file with the descriptor ([assuming recommended directory layout](Plugin-Directory-Layout)):
+First, import adapter into the go file with the descriptor ([assuming recommended directory layout](plugin-directory-layout)):
 ```
 import "github.com/<your-organization>/<your-agent>/plugins/<your-plugin>/descriptor/adapter"
 ```
