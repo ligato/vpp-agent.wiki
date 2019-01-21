@@ -62,7 +62,7 @@ What follows is a list of all descriptor attributes, each with detailed explanat
 
 ## Descriptor Adapter
 
-One inconvenience that you will quickly discover when using this generalized approach of value description, is that the KVDescriptor API uses bare `proto.Message` interface for values. It means that normally you couldn't define Add, Modify, Delete and other callbacks directly for your model, instead you would have to use `proto.Message` for input and output parameters and do all the re-typing inside the callbacks.
+One inconvenience that you will quickly discover when using this generalized approach of value description, is that the KVDescriptor API uses bare `proto.Message` interface for values. It means that normally you could not define Add, Modify, Delete and other callbacks directly for your model, instead you would have to use `proto.Message` for input and output parameters and do all the re-typing inside the callbacks.
 
 To workaround this drawback, KVScheduler is shipped with a utility called [descriptor-adapter][descriptor-adapter], generating an adapter for a given value type that will prepare and hide all the type conversions.
 The tool can be installed with:
