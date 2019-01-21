@@ -1,0 +1,17 @@
+TODO:
+ - Motivation, describe cases in which the kvscheduler might be useful
+    - dependencies, transactions, common cache, visibility (REST API as separate page), history
+ - Basic concepts and terminology: key, value, descriptor, metadata, derived values (mention renaming to attributes), origin, dependency, graph, transaction output, resync (upstream, full, downstream), etc.
+ - Link to page about implementing your own descriptor and the existing ones
+ - REST API:
+   - transaction history (/scheduler/txn-history)
+     - args: format=<json/text>, seq-num=<txn-seq-num>, since=<unix-timestamp>, until=<unix-timestamp>
+   - key timeline (/scheduler/key-timeline)
+     - args: key=<key-without-agent-prefix>
+   - graph snapshot (/scheduler/graph-snaphost)
+     - args: time=<time> / now if undefined
+   - flag stats (later, after the refactor, list all used flags and their meaning)
+   - downstream resync (POST /scheduler/downstream-resync)
+      - args: retry=<1/true/0/false>, verbose=<1/true/0/false>
+   - dump values (/scheduler/dump)
+      - args: descriptor=<descriptor-name>, state=<NB, SB, internal> (mention future renaming stat->view, internal->cached)
