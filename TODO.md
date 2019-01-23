@@ -1,0 +1,11 @@
+**KVScheduler**
+- change to CRUD
+- consider removing IsRetriableFailure (or add references to retries)
+- if Modify is not implemented acts as ModifyWithRecreate always returns true
+- remove 4 fields related to prefix/keys
+- add example diagram of planned/executed operations
+- describe dump (read)
+- describe why is DumpDependencies needed
+- add code examples for every field
+- create example with custom descriptor
+- create distincton between immeadiate failure and total failure (after retries)
