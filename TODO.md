@@ -1,6 +1,6 @@
 **KVScheduler**
 - [ ] safe/testing mode
-- [ ] item unknown origin resolve also based on dependencies
+- [ ] resolve unknown origin also based on dependencies
 - [ ] display unsatisfied deps in the graph
 - [ ] change to CRUD
 - [ ] consider removing IsRetriableFailure (or add references to retries)
