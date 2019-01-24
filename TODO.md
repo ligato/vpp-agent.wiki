@@ -1,4 +1,7 @@
 **KVScheduler**
+- [ ] safe/testing mode
+- [ ] item unknown origin resolve also based on dependencies
+- [ ] display unsatisfied deps in the graph
 - [ ] change to CRUD
 - [ ] consider removing IsRetriableFailure (or add references to retries)
 - [ ] if Modify is not implemented acts as ModifyWithRecreate always returns true
@@ -9,3 +12,4 @@
 - [ ] add code examples for every field
 - [ ] create example with custom descriptor
 - [ ] create distincton between immeadiate failure and total failure (after retries)
+- [ ] control flow diagrams
