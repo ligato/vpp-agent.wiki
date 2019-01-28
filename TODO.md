@@ -8,11 +8,11 @@
 - [ ] display unsatisfied deps in the graph (needs to do the item above first)
 - [ ] change to CRUD
 - [ ] create distinction between immediate failure and total failure (after retries)
-
-**Documentation**
 - [ ] consider removing IsRetriableFailure (or add references to retries)
 - [ ] if Modify is not implemented acts as ModifyWithRecreate always returns true
 - [ ] remove 4 fields related to prefix/keys
+
+**Documentation**
 - [ ] add example diagram of planned/executed operations
 - [ ] describe dump (read)
 - [ ] describe why is DumpDependencies needed
