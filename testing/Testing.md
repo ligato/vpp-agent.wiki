@@ -49,7 +49,7 @@
 - **l4plugin**
   * [ ] ...
 
-## Run tests
+# Run tests
 ### VM(s) -ubuntu:
   - required: python, robotframework, docker
 
@@ -116,7 +116,7 @@
 
 
 ### On jenkins:
-      **- Jenkis have some parameters:**
+    **- Jenkis have some parameters:**
         - docker image name
         - config file
         - git repo
