@@ -68,7 +68,7 @@ pybot --loglevel TRACE -v VARIABLES:jozo_local loopback_crud.robot
 ```
 
 ### Test results:
-      - log file, ...:
+      - robot log file, ...:
         - .../vpp-agent/tests/robot/suites/crud/
       - logs: vpp-agent, etcd, ...:
         - .../vpp-agent/tests/robot/suites/crud/results
