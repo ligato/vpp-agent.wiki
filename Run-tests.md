@@ -113,3 +113,4 @@
 		-v AGENT_VPP_IMAGE_NAME:${DEV_IMAGE_NAME} \
 		test1_ip_routeIPv6.robot
 
+- [[Run tests](https://github.com/ligato/vpp-agent/wiki/Run-tests)]
