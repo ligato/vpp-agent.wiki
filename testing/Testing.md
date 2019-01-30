@@ -123,7 +123,7 @@
         - slave number(where have to be run)
 
       **- Execute shell in jenkins(example):**
-        **- Example 1(test suite):**
+        ****- Example 1(test suite):****
 
 	df -h /; docker system df; docker images; docker ps -as
 
@@ -154,7 +154,7 @@
 	echo "--------------------"
 	docker images; docker system df; df -h /
 
-      **- Example 2(one test):**
+      ****- Example 2(one test):****
 	
 	export
 	cd tests/robot/suites/trafficIPv6/ip_route
