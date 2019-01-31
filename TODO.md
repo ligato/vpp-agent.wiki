@@ -9,7 +9,7 @@
 - [ ] change to CRUD
 - [x] create distinction between immediate failure and total failure (after retries)
 - [ ] consider removing IsRetriableFailure (or add references to retries)
-- [ ] if Modify is not implemented acts as ModifyWithRecreate always returns true
+- [x] if Modify is not implemented acts as ModifyWithRecreate always returns true
 - [ ] remove 4 fields related to prefix/keys
 
 **Documentation**
