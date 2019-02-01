@@ -13,7 +13,7 @@
 - [ ] remove 4 fields related to prefix/keys
 
 - [ ]  🆕 consider changing value status `FOUND` to `DISCOVERED`, _found_ implies that we were searching for even though we didn't expect it and simply discovered it during Retrieve
-- [ ]  🆕 consider changing value status `RETRIEVED` to avoid disambiguation with Retrieve operation (dump previously clearly made distinction), ideas: `NATIVE`/`AUTOMATIC`/`IGNORED`..
+- [ ]  🆕 consider changing value status `RETRIEVED` to avoid disambiguation with Retrieve operation (dump previously clearly made distinction), ideas: `NATIVE`/`AUTOMATIC`/`IGNORED`/`GENUINE`
 
 **Documentation**
 - [ ] add example diagram of planned/executed operations
