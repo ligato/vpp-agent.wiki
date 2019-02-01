@@ -1,5 +1,9 @@
 **KVScheduler**
 
+**New** 🆕
+- [ ] consider changing value status `FOUND` to `DISCOVERED`, _found_ implies that we were searching for even though we didn't expect it and simply discovered it during Retrieve
+- [ ] consider changing value status `RETRIEVED` to avoid disambiguation with Retrieve operation (dump previously clearly made distinction), ideas: `NATIVE`/`AUTOMATIC`/`IGNORED`/`GENUINE`
+
 **Code changes**
 - [x] safe/testing mode
 - [ ] resolve unknown origin also based on dependencies (or also remove SB values when needed)
@@ -11,10 +15,6 @@
 - [ ] consider removing IsRetriableFailure (or add references to retries)
 - [x] if Modify is not implemented acts as ModifyWithRecreate always returns true
 - [ ] remove 4 fields related to prefix/keys
-
-
-- [ ]  🆕 consider changing value status `FOUND` to `DISCOVERED`, _found_ implies that we were searching for even though we didn't expect it and simply discovered it during Retrieve
-- [ ]  🆕 consider changing value status `RETRIEVED` to avoid disambiguation with Retrieve operation (dump previously clearly made distinction), ideas: `NATIVE`/`AUTOMATIC`/`IGNORED`/`GENUINE`
 
 **Documentation**
 - [ ] add example diagram of planned/executed operations
