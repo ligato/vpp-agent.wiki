@@ -1,6 +1,6 @@
   # Model Instance
 
-- defined by proto.Message (Model)
+- described by proto.Message (Model)
 - may have attributes defined
   - these could be derived from **actual config** or **runtime state**
 
