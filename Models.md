@@ -1,6 +1,12 @@
-  # Model Instance
+## Model
 
-- described by proto.Message (Model)
+## Spec
+- describes model using:
+  - `module` (for grouping models)
+  - `version` (for versioning value)
+  - `type` (for recognizing kind)
+
+## Instance
 - may have attributes defined
   - these could be derived from **actual config** or **runtime state**
 
