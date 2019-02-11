@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">
-vpp-agent <br> Refactoring NB API
+vpp-agent <br> VPP Related
 </h1>
 
 <p align="center">
