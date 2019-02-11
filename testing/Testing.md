@@ -1,4 +1,12 @@
-# Coverage
+**Table of contents:**
+
+* **VPP**
+  - [Coverage](#coverage)
+  - [Testing scenarios](#tscenarios)
+  - [Unit tests](#unittests)
+  - [How to run tests locally](#htrtl)
+
+# <a name="coverage">Coverage</a>
 
 |branch|coverage|
 |---|---|
@@ -6,12 +14,7 @@
 | pantheon-dev | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=pantheon-dev)](https://coveralls.io/github/ligato/vpp-agent?branch=pantheon-dev) |
 | dev | [![Coverage Status](https://coveralls.io/repos/github/ligato/vpp-agent/badge.svg?branch=dev)](https://coveralls.io/github/ligato/vpp-agent?branch=dev) |
 
-# Testing scenarios
-
-- [[Scenario tests|Testing#scenario-tests]]
-- [[Unit tests|Testing#unit-tests]]
-
-## Scenario tests
+# <a name="tscenarios">Testing scenarios</a>
   > _Theses tests basically test whole agent while mocking all external services (ETCD, VPP, etc.). This means they should be called from northbound API and then check that various related plugins act as expected._
 
 - **memif suite**
@@ -31,7 +34,7 @@
   * [ ] add/remove interfaces while agent is off with configured VPP
   * [ ] start agent with unknown interface on VPP (ETCD config does not exist)   
 
-## Unit tests
+# <a name="unittests">Unit tests</a>
   > _These tests should test functionality at the package level._
 
 - **ifplugin**
@@ -49,9 +52,7 @@
 - **l4plugin**
   * [ ] ...
 
-## How to run tests locally
-
-# Run tests
+# <a name="htrtl">How to run tests locally</a>
 
 The following text describes how to run robot test suites (locally or in any other environment).
 
