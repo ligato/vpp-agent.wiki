@@ -1,12 +1,23 @@
-# VPP-Agent Model
+**Table of contents:**
 
-## Spec
+- [VPP-Agent Model](#vppagentmodel)
+  - [Spec](#spec)
+  - [Model instance](#modelinstance)
+- [Available Northbound API](#anbapi)  
+  - [VPP](#vpp)
+  - [Linux](#linux)
+- [Refactoring northbound API](#rnbapi)  
+- [Proposal](#proposal)
+
+# <a name="vppagentmodel">VPP-Agent Model</a>
+
+## <a name="spec">Spec</a>
 - describes model using:
   - `module` (for grouping models)
   - `version` (for versioning value)
   - `type` (for recognizing kind)
 
-## Model Instance
+## <a name="modelinstance">Model Instance</a>
 
 described by proto.Message (Model)
 - may have attributes defined
@@ -45,7 +56,7 @@ described by proto.Message (Model)
 - **Collected Stats** (`CollectedStats`)
   - statistics collected from SB
 
-# Available Northbound API 
+# <a name="anbapi">Available Northbound API</a>
 
 This page lists all models from northbound API that are implemented in the vpp-agent:
 
@@ -64,7 +75,7 @@ This page lists all models from northbound API that are implemented in the vpp-a
   - Interfaces
   - L3
 
-## VPP
+## <a name="vpp">VPP</a>
 
 | Package | Model |
 |---|---|
@@ -110,13 +121,13 @@ This page lists all models from northbound API that are implemented in the vpp-a
 ||PolicySegment|
 ||Steering|
 
-## Linux
+## <a name="linux">Linux</a>
 
 | Package | Model |
 |---|---|
 |||
 
-# Refactoring northbound API
+# <a name="rnbapi">Refactoring northbound API</a>
 
 ## Data Operations
 
@@ -175,7 +186,7 @@ This page lists all models from northbound API that are implemented in the vpp-a
 - it should be possible to define new type of interface outside of interface plugin
 - interface plugin should be mandatory for both linux/vpp
 
-# Proposal
+#  <a name="proposal">Proposal</a>
 
 Introducing `Model` type that can wrap any protobuf message 
 along with model key in generic _Model_ definition. 
