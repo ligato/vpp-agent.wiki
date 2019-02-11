@@ -1,10 +1,9 @@
 **Table of contents:**
 
-* **VPP**
-  - [Coverage](#coverage)
-  - [Testing scenarios](#tscenarios)
-  - [Unit tests](#unittests)
-  - [How to run tests locally](#htrtl)
+- [Coverage](#coverage)
+- [Testing scenarios](#tscenarios)
+- [Unit tests](#unittests)
+- [How to run tests locally](#htrtl)
 
 # <a name="coverage">Coverage</a>
 
