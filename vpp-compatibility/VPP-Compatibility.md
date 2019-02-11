@@ -1,8 +1,17 @@
-### VPP Binary API compatibility
+## VPP compatibility
 
-|VPP-Agent|VPP|
-|---|---|
-|[v1.4.1](https://github.com/ligato/vpp-agent/tree/v1.4.1) | [18.07-rc0~358-ga5ee900](https://gerrit.fd.io/r/gitweb?p=vpp.git;a=commit;h=2302d0dfa27a348d96a6c9a7d667bd910280a098)
+### Proposal for multi-version VPP compatibility using single agent version
+
+The plan for multi-version VPP compatibility is to always support some version from VPP's master (one of the latest `XX.XX-rc0`) together with last two stable releases. On each new release (next one as 19.04) we would drop support for the oldest version (18.10 will be dropped next). This means single agent version will be always compatible with 3 VPP versions.
+
+Example for agent v2.0, we would support:
+- **VPP 19.04-rc0-XXX** (some commit from VPP master branch)
+- **VPP 19.01** (branch `stable/1901`)
+- **VPP 18.10** (branch `stable/1810`)
+
+This should be achievable by using our northbound models together with interfaces defined in vppcalls packages as some _base_ which would not be tied to specific VPP in any way (this was mostly already true). This approach might require little bit of work on each VPP release (every 3 months), but we could avoid creating special branches tied to specific VPP versions and we would not have to cherry-pick fixes to all of such branches.
+
+## VPP binary API support
 
 *Legend:*
 * 🔳 - not implemented
