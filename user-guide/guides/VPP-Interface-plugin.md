@@ -1,8 +1,8 @@
 # Interface plugin
 
-**Written for: v1.7-vpp18.10**
+**Written for: v2.0-vpp18.10**
 
-The VPP interface plugin is a base plugin able to setup various types of **VPP interfaces** and also manages **the interface status** (state data, optionally published back to the database) and **interface and DHCP lease notifications**. The VPP provides several interface types, following are supported in the VPP-agent:
+The VPP interface plugin is a base plugin able to setup various types of **VPP interfaces** and also manages **the interface status** (state data, optionally published back to the database) and **interface and DHCP lease notifications**. The VPP provides multiple interface types, following are supported in the VPP-agent:
 
   - Sub-interface
   - Software loopback
@@ -13,8 +13,10 @@ The VPP interface plugin is a base plugin able to setup various types of **VPP i
   - VxLAN tunnel
   - IPSec tunnel
   - VmxNet3 interface
+
+Other types are specified as undefined for the vpp-agent purpose.
   
-All the interfaces except DPDK (physical) can be created or removed directly in the VPP if all necessary conditions are met (for example an Af-packet interface requires some VEth in the host to attach to, more in [Interface types](#ifs-model-types) section). The DPDK interfaces can be only configured, cannot be added or removed.
+All the interfaces except DPDK (physical) can be created or removed directly in the VPP if all necessary conditions are met (for example an Af-packet interface requires a VEth in the host in order to attach to it ( more in [Interface types](#ifs-model-types) section). The DPDK interfaces (PCI, physical) can be only configured, cannot be added or removed.
   
 - [Interfaces](#ifs)
   * [Model](#ifs-model)
@@ -29,11 +31,11 @@ All the interfaces except DPDK (physical) can be created or removed directly in 
   
 ## <a name="ifs">Interfaces</a>
 
-The VPP uses multiple commands and/or binary APIs to create and configure shared boundaries. The vpp-agent simplified this processes, providing the single model with specific extensions depending on required interface type. The northbound configuration is translated to a sequence of binary API calls using GOVPP library. All interface types except the DPDK (physical) interface can be directly created or removed in the VPP. Physical interfaces can be configured only. The Af-packet interface is dependent on host-interface of type VEth, and cannot exist without it. 
+The VPP uses multiple commands and/or binary APIs to create and configure shared boundaries. The vpp-agent is simplifying this processes, providing the single model with specific extensions depending on required interface type. The northbound configuration is translated to a sequence of binary API calls using GOVPP library. All interface types except the DPDK (physical) interface can be directly created or removed in the VPP. Physical interfaces can be only configured. The Af-packet interface is dependent on host-interface of the VEth type, and cannot exist without it. 
 
 ### <a name="ifs-model">Model</a>
 
-The interface plugin defines following [model](../model/interfaces/interface.proto). The model is divided into part common for all interfaces, and the one exclusive for given interface type. Note that there are even exceptions in the common part, where not all fields can be defined on every interface type. For example, a physical address cannot be set on an Af-packet or a DPDK interface despite the field exists in the definition. If this is done, the value is silently ignored.
+The interface plugin defines following [model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/interfaces/interface.proto). The model is divided to two parts - the first, which contains fields common for all interface types, and the second, exclusive for given interface type. Note that there are even exceptions in the common part, where not all fields can be defined on every interface type. For example, a physical address cannot be set to Af-packet or to DPDK interface despite the field exists in the definition. If this is done, the value is silently ignored.
 
 Mandatory fields are **interface type** and **logical name**. The name is limited to 63 characters. The interface may or may not define unique fields for the given type.
 
@@ -42,32 +44,32 @@ In the generated proto model, the interface is referred to the `Interface` objec
 All interfaces use the same key for every type. It means the name has to be incomparable among all interfaces. The key format:
 
 ```
-vpp/config/v2/vpp/config/v2/interface/<name>
+vpp/config/v2/config/vpp/v2/interface/<name>
 ```
  
-The interface name is for the vpp-agent use only. It serves as a reference for other models (bridge domains for instance). The VPP works with indexes, which are generated when the interface instance is created. The index is a unique integer for identification and future references. In order to parse name and index, the vpp-agent stores a tag to the VPP via binary API - it's a name-to-index entry which helps the vpp-agent to classify interface name to its index. 
+The interface logical name is for the vpp-agent use only. It serves as a reference for other models (bridge domains for instance). The VPP works with indexes, which are generated when the new interface instance is created. The index is a unique integer for identification and future references. In order to parse name and index, the vpp-agent stores a tag to the VPP via binary API - it's a name-to-index entry which helps the vpp-agent to classify interface name and assign the correct index to it. 
 
 #### <a name="ifs-model-unnumbered">Unnumbered interfaces</a>
 
 Every interface can have assigned one or more IPv4 or IPv6 addresses or their combination. Besides this, the VPP interface can be set as unnumbered; it takes the IP address of another interface and performs as it has the same IP address as the target instance. 
 
-To set an interface as unnumbered, omit `ip_addresses` and set `interface_with_ip`. The target interface has to exist (if not, the unnumbered interface will be postponed) and must contain at least one IP address. 
+To set an interface as unnumbered, omit `ip_addresses` and set `interface_with_ip`. The target interface has to exist (if not, the unnumbered interface will be postponed and configured later when the required interface appears) and must contain at least one IP address. 
 
 #### <a name="ifs-model-mtu">Maximum transmission unit</a>
 
-The MTU is the size of the largest protocol data unit that can be communicated in a single network layer transaction. VPP interfaces allow setting custom MTU size. For this purpose, there is a field called `mtu` available in the interface model. If the field is left empty, the VPP uses a default value for the interface.
+The MTU is the size of the largest protocol data unit that can be communicated in a single network layer transaction. The VPP interfaces allow setting custom MTU size. For this purpose, there is a field called `mtu` available in the interface model. If the field is left empty, the VPP uses a default value of the MTU.
 
-The vpp-agent offers an option to automatically set the MTU of specific size to every created interface via *vpp-ifplugin* config file (example [here](../ifplugin/vpp-ifplugin.conf)). If the global MTU value is set, but interface definition contains its own value, the specific value is preferred before global.
+The vpp-agent offers an option to automatically set the MTU of specific size to every created interface via *vpp-ifplugin* config file (example [here](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/ifplugin/vpp-ifplugin.conf)). If the global MTU value is set to non-zero value, but interface definition contains its own different value, the local value is preferred before the global one.
 
 **Note:** MTU is not available for VxLan tunnels and IPSec tunnel interfaces.
 
 #### <a name="ifs-model-types">Interface types</a>
 
-Type-specific interface fields in vpp-agent are defined in special structures called links. Type of interface's link must match the type of interface itself. Description of main differences of interface types:
+Type-specific interface fields in vpp-agent are defined in special structures called links. Type of the interface's link must match the type of the interface itself. Description of main differences of interface types:
 
 **Sub-interface**
 
-The Sub-interface is an interface type derived from other interfaces adding VLAN ID to the interface. The sub-interface link type `SubInterface` requires a name of the parent (super) interface, and ID of the VLAN.
+The Sub-interface is an interface type derived from other interfaces adding VLAN ID to it. The sub-interface link of type `SubInterface` requires a name of the parent (super) interface, and ID of the VLAN.
 
 **Software loopback**
 
@@ -83,13 +85,15 @@ Shared memory packet interface (memif) provides high-performance packet transmit
 
 **Tap interface**
 
-The Tap interface exists in two versions, where the second version is based on virtio (it knows that runs in a virtual environment, and cooperates with the hypervisor). The `TapLink` provides several setup options, where some of them are only available for TAPv2. 
+Note: The first version of the Tap interface is no longer supported by the VPP, thus cannot be managed by the vpp-agent. 
 
-Field `version` sets the desired version, `host_if_name` allows to set a custom name for the TAP interface in the host OS (optional, if not set it will be autogenerated). The option `to_microservice` puts the host TAP to the desired namespace right after creation. Please refer the [interface model](../model/interfaces/interface.proto) to know which fields are defined for specific TAP interface version.
+The Tap interface exists in two versions, only the latter can be configured. TAPv2 is based on virtio (it knows that runs in a virtual environment, and cooperates with the hypervisor). The `TapLink` provides several setup options available for the TAPv2. 
+
+Field `version` sets the desired version (should be set only to 2), `host_if_name` allows to set a custom name for the TAP interface in the host OS (optional, if not set it will be autogenerated). The option `to_microservice` puts the host TAP to the desired namespace right after creation. Please refer the [interface model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/interfaces/interface.proto) to know which fields are defined for specific TAP interface version.
 
 **Af-packet interface**
 
-The Af-packet is a VPP "host" interface, its main purpose is to connect the VPP to the host via the OS VEth interface. Because of this, the af-packet cannot exist without its host interface and if missing, the configuration is postponed. If the host interface is removed, vpp-agent un-configures and caches related Af-packets. The `AfpacketLink` contains only one field with the name of the host interface (as defined in Linux interface plugin /*TODO add reference*/).
+The Af-packet is the VPP "host" interface, its main purpose is to connect it to the host via the OS VEth interface. Because of this, the af-packet cannot exist without its host interface. If the desired VEth is missing, the configuration is postponed. If the host interface was removed, vpp-agent un-configures and caches related Af-packets. The `AfpacketLink` contains only one field with the name of the host interface (as defined in the [Linux interface plugin](Linux-Interface-plugin.md)).
 
 **VxLan tunnel**
 
@@ -111,16 +115,16 @@ How to configure an interface:
 
 ```
 // Loopback
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/loop1" json/loop.json
+vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/loop1" json/loop.json
 
 // Memif
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/memif1" json/memif.json
+vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/memif1" json/memif.json
 
 // Tap
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/tap1" json/tap.json
+vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/tap1" json/tap.json
 
 // Af-packet (example uses linux loopback 'lo' interface as host)
-vpp-agent-ctl -put "/vnf-agent/vpp1/vpp/config/v2/interface/afpacket" json/afpacket.json
+vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/afpacket" json/afpacket.json
 ```
 
 Vpp-agent-ctl tool has commands for every interface type:
@@ -134,11 +138,15 @@ vpp-agent-ctl -afpkt    // Af_packet type interface
 vpp-agent-ctl -ipsectun // IPSec tunnel interface
 ```
 
-To remove the configuration, add `d` to the end of the command, of see vpp-agent-ctl help.
+To remove the configuration, add `d` to the end of the command, or see vpp-agent-ctl help.
 
-**2. Using REST** not yet implemented
+**2. Using REST**
 
-**3. Using GRPC:** not yet implemented
+// TBD
+
+**3. Using GRPC:**
+
+// TBD
 
 The VPP cli has several CLI commands to verify configuration:
  - to show all configured interfaces: `show interface`
@@ -154,20 +162,22 @@ The interface status is a collection of interface data and identification (tagge
 
 The vpp-agent waits on several types of VPP events, like creation, deletion or counter update. The event is processed, all the data extracted and using interface index provided in the event data, vpp-agent reads the rest of the interface data from the VPP. Using all the collected information, vpp-agent builds a notification which is sent to all provided publishers (databases). All errors occurred are also stored.
 
-**Important note:** the interface status is disabled by default, since no default publishers are defined. Use vpp-ifplugin config file to define it (see the [example conf file](../ifplugin/vpp-ifplugin.conf))   
+The statistics readout is performed every second.
+
+**Important note:** the interface status is disabled by default, since no default publishers are defined. Use vpp-ifplugin config file to define it (see the [example conf file](https://github.com/ligato/vpp-agent/blob/master/plugins/vpp/ifplugin/vpp-ifplugin.conf))   
 
 ### <a name="ifstate-model">Model</a>
 
-The interface state [model](../model/interfaces/state.proto) is represented by two objects: `InterfaceState` with all the status data, and `InterfaceNotification` which is a wrapper around the state with additional information required to send status as a notification.
+The interface state [model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/interfaces/state.proto) is represented by two objects: `InterfaceState` with all the status data, and `InterfaceNotification` which is a wrapper around the state with additional information required to send status as a notification.
 
 Keys used for interface status and errors:
 
 ```
 // Interface status
-vpp/config/v2/vpp/status/v2/interface/<name>
+vpp/config/v2/status/vpp/v2/interface/<name>
 
 // Errors
-vpp/config/v2/vpp/config/v2/interface/errors/<name>
+vpp/config/v2/status/vpp/v2/interface/errors/<name>
 ```
 
 The interface status is meant to be read-only, published only by the VPP agent.
@@ -183,7 +193,7 @@ Data provided by interface status:
 
 To read status data, use any tool with access to a given database (redis-cli for Redis, boltbrowser for BoltDB, etc). As for the rest of the configuration, `vpp-agent-ctl` works with ETCD and is able to read status data:
 
-* With `dump` command - this option does not require any argument but reads all the database which can be hard to read.
+* With `dump` command - this option does not require any argument but prints all the database which can be hard to read.
 ```
 vpp-agent-ctl -dump
 ``` 
@@ -194,11 +204,7 @@ vpp-agent-ctl -dump
 vpp-agent-ctl -tap
 
 // Read its status
-vpp-agent-ctl -get /vnf-agent/vpp1/vpp/config/v2/vpp/status/v2/interface/tap1 
+vpp-agent-ctl -get /vnf-agent/vpp1/vpp/config/v2/status/vpp/v2/interface/tap1 
 ```
 
-Do not forget to enable status in the config file, otherwise, the status will not be present in the database.
-
-### <a name="ifstate-limit">Limitations</a>
-
-* Current VPP version updates statistics only every 10 seconds.
+Do not forget to enable status in the config file, otherwise, the status will not be published to the database.
