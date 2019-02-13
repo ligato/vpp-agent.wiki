@@ -2,8 +2,8 @@
 
 * **VPP-Agent**
   - [Overview](Overview) 
-  - Learn how to use it
-  - FAQ
+  - [Learn how to use it](Learn-how-to)
+  - [FAQ](Faq)
   
 * **Agent plugins and components**
   - Clientv2
