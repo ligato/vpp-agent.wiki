@@ -11,4 +11,3 @@ vpp-agent</br></br></br> </hr>
 - [Northbound API (models)](nb-models/NB-Models)
 - [VPP-Related](vpp-related/Vpp-Related)
 - [Testing](testing/Testing)
-- [Release notes](release-notes/Release-Notes)
