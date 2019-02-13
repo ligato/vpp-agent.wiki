@@ -31,6 +31,6 @@
   - Namespaces
 
 * **Utilities and examples**
-  - VPP-Agent-ctl
-  - Examples
+  - [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md)
+  - [Examples](https://github.com/ligato/vpp-agent/blob/master/examples/README.md)
   
