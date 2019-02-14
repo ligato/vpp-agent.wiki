@@ -1,11 +1,9 @@
 <p align="center">
 <a href="https://ligato.io/"><img src="https://avatars0.githubusercontent.com/u/28989152?s=100"></a>
 </p>
-<p align="center">
 <h1 align="center">
-vpp-agent</hr>
+vpp-agent
 </h1>
-</p>
 
 ### Table of contents
 - [User Guide](user-guide/User-Guide)
