@@ -1,4 +1,4 @@
-# Frequently asked questions
+# Frequently Asked Questions
 
 The list of frequently asked questions (feel free to add your own).
 
