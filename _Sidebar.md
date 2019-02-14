@@ -1,6 +1,6 @@
-<h3 align="center">
+<h2 align="center">
 vpp-agent
-</h3>
+</h2>
 
 <p align="center">
 <a href="https://ligato.io/"><img src="https://avatars0.githubusercontent.com/u/28989152"></a>
