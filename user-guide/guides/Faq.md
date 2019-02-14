@@ -27,9 +27,9 @@ The main cause it that some plugin hanged during the initialization phase. Check
 The agent tried to load two plugins with the same `PluginName`, mostly because two instances of any `DefaultPlugin` were used at once. If you need to specify multiple instances of the same plugin (e.g. two KVDB connections or HTTP servers), define it with `UseDeps()` option and define custom name for each of them. //TODO link to some example
 
 ## VPP-Agent was closed with message "mount --make-shared failed: permission denied"
-Similar error is thrown during attempt to manipulate a Linux namespace (create, read, ...) in non-privileged docker container, since this operation requires superuser privileges in target host. The solution is to run the docker image with `--priviledged` parameter. If it is not applicable in given solution, the Linux plugin can be turned off (see how to do it //TODO add link to guide).   
+Similar error is thrown during attempt to manipulate a Linux namespace (create, read, ...) in non-privileged docker container, since this operation requires superuser privileges in the target host. The solution is to run the docker image with `--priviledged` parameter. If it is not applicable in given solution, the Linux plugin can be turned off (see how to do it //TODO add link to guide).   
 
-### Certain VPP-Agent procedure end up with error "VPPApiError: <message with numeric return value>"
+### Certain VPP-Agent procedure end up with error "VPPApiError: (message with numeric return value)"
 Such an error indicates binary API call failure. It means data were processed successfully by the Agent, but the VPP refused it for some reason. Please make sure configured data are complete, and in the required format. Also this kind of errors can suddenly appear while switching to different VPP version - in that case it is most likely bug in the Agent caused by external dependency.
 
 ### Data were put to the KVDB but nothing happened
