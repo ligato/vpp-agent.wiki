@@ -1,6 +1,11 @@
 This page contains references to changelog for released VPP-Agent versions
 
+Latest release:
+
 - [1.8](https://github.com/ligato/vpp-agent/blob/master/CHANGELOG.md#16-vpp1810-2018-08-24) (2018-12-12)
+
+Older versions:
+
 - [1.7](https://github.com/ligato/vpp-agent/blob/master/CHANGELOG.md#17-vpp1810-2018-10-2) (2018-10-2)
 - [1.6](https://github.com/ligato/vpp-agent/blob/master/CHANGELOG.md#16-vpp1810-2018-08-24) (2018-08-24)
 - [1.5.2](https://github.com/ligato/vpp-agent/blob/master/CHANGELOG.md#152-2018-07-23) (2018-07-23)
