@@ -25,11 +25,6 @@ The punt plugin defines the following [model](../model/punt/punt.proto) which gr
 
 The punt to host is defined as `ToHost` object in the generated proto model. 
 
-The key has a following format (for both, with or without socket):
-```
-config/vpp/v2/punt/tohost/l3/<L3_protocol>/l4/<L4_protocol>/port/<port_number>
-```
-
 L3/L4 protocol in the key is defined as a `string` value, however, the value is transformed to numeric representation in the VPP binary API.
 
 The usage of L3 protocol `ALL` is exclusive for IP punt to host (without socket registration) in the VPP API. If used for the IP punt with socket registration, the vpp-agent calls the binary API twice with the same parameters for both, IPv4 and IPv6.
@@ -50,24 +45,26 @@ The path has to match with the one in the northbound data.
 
 How to configure punt to host:
 
-**1. Using Key-value database:** put proto-modeled data to the database under the correct key for punt to host configuration. If the database is the ETCD, it is possible to use [vpp-agent-ctl](https://github.com/ligato/vpp-agent/tree/master/cmd/vpp-agent-ctl) utility. Let's assume that we want to configure a punt to host with socket registration (with default agent label `vpp1`):
+**1. Using Key-value database:** put proto-modeled data to the database under the correct key for punt to host configuration.
 
+Key (three fields need to be filled: L3 protocol, L4 protocol and port):
 ```
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/punt/tohost/l3/IPv4/l4/UDP/port/9000" json/punt-to-host.json
+/vnf-agent/vpp1/config/vpp/v2/tohost/l3/<l3-protocol>/l4/<l4-protocol>/port/<port>
 ```  
 
-The more simple way is to use the configuration example directly in the `vpp-agent-ctl`. The example contains pre-defined data which can be put to the ETCD with a single command. Commands are different for a punt to host alone, or registered via socket:
-
+Example value:
+```json
+{  
+    "l3_protocol":"IPv4",
+    "l4_protocol":"UDP",
+    "port":9000,
+    "socket_path":"/tmp/socket/path"
+}
 ```
-vpp-agent-ctl -puntr        // simple punt to host
-vpp-agent-ctl -rsocket      // register punt to host via socket
-```
 
-To remove/deregister data, use:
-
-```
-vpp-agent-ctl -puntd
-vpp-agent-ctl -dsocket
+Use `etcdctl` to put compacted key-value entry:
+```bash
+etcdctl put /vnf-agent/vpp1/config/vpp/v2/tohost/l3/IPv4/l4/UDP/port/9000 {"l3_protocol":"IPv4","l4_protocol":"UDP","port":9000,"socket_path":"/tmp/socket/path"}
 ```
 
 **2. Using REST** not yet implemented
@@ -97,14 +94,7 @@ Defined as the IP punt, IP redirect allows a traffic matching given IP protocol 
 
 ### <a name="ipr-model">Model</a>
 
-IP redirect is defined as `IpRedirect` object in the generated proto model.
-
-The key has a following format:
-```
-config/vpp/v2/punt/ipredirect/l3/<L3_protocol>/tx/<tx_interface_name>
-```
-
-L3 protocol is defined as `string` value (transformed to numeric in VPP API call). The table is the same as before.
+IP redirect is defined as `IpRedirect` object in the generated proto model. L3 protocol is defined as `string` value (transformed to numeric in VPP API call). The table is the same as before.
 
 If L3 protocol is set to `ALL`, the respective API is called for IPv4 and IPv6 separately.
 
@@ -112,27 +102,26 @@ If L3 protocol is set to `ALL`, the respective API is called for IPv4 and IPv6 s
 
 How to configure IP redirect:
 
-**1. Using the key-value database:** put proto-modeled data to the database under the correct key for IP redirect configuration. If the database is the ETCD, it is possible to use [vpp-agent-ctl](https://github.com/ligato/vpp-agent/tree/master/cmd/vpp-agent-ctl) utility. Let's assume that we want to configure following IP redirect (with default agent label `vpp1`). Since the configuration counts with an existing interface (tap1 in this case), the interface has to be configured as well (the order does not matter).
-                                
+**1. Using the key-value database:** put proto-modeled data to the database under the correct key for IP redirect configuration.
+
+Key: 
 ```
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/tap1" json/tap.json
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/punt/ipredirect/l3/IPv4/tx/tap1" json/ip-redirect.json
-```  
-                                
-The simple way is to use an configuration example directly in the `vpp-agent-ctl`. The example contains pre-defined data which can be put to ETCD with a single command. Let's configure interface and IP redirect:
-                                
-```
-vpp-agent-ctl -tap
-vpp-agent-ctl -ipredir
+/vnf-agent/vpp1/config/vpp/v2/ipredirect/l3/<L3_protocol>/tx/<tx_interface_name>
 ```
 
-To remove IP redirect entry, use:
-
+Example value:
+```json
+{  
+    "l3_protocol":"IPv4",
+    "tx_interface":"tap1",
+    "next_hop":"192.168.0.1"
+}
 ```
-vpp-agent-ctl -ipredird
-```
 
-In case the interface is not configured, the IP redirect data are cached and marked as pending, awaiting the interface to appear in order to be re-tried.
+Use `etcdctl` to put compacted key-value entry:
+```bash
+etcdctl put /vnf-agent/vpp1/config/vpp/v2/ipredirect/l3/IPv4/tx/tap1 '{"l3_protocol":"IPv4","tx_interface":"tap1","next_hop":"192.168.0.1"}'
+```
 
 **2. Using REST**
 

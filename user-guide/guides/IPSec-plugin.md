@@ -37,39 +37,49 @@ All the binding can be resolved by the vpp-agent.
 
 How to configure the security policy database:
 
-**1. Using Key-value database:** put proto-modeled data with the correct key for SPD. If the used database is the ETCD, it is possible to use [vpp-agent-ctl](https://github.com/ligato/vpp-agent/tree/master/cmd/vpp-agent-ctl) utility. Let's try to configure an SPD with index 1, interface `tap1` and two security policy database entries depending on security associations with indexes 10 and 20. The agent label is defaulted to `vpp1`:
+**1. Using Key-value database:** put proto-modeled data with the correct key for SPD. 
 
+Key:
 ```
-// configure tap1 interface
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/tap1" json/tap.json
-
-// configure two SA with indexes 10 and 20
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/ipsec/sa/10" json/ipsec-sa10.json
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/ipsec/sa/20" json/ipsec-sa20.json
-
-// configure IPSec SPD
-vpp-agent-ctl -put "/vnf-agent/vpp1/onfig/vpp/cv2/ipsec/spd/1" json/ipsec-spd.json
-```  
-
-The order is not important here, vpp-agent can cache config waiting on binding and configure when available.
-
-Another way is to use the configuration example in the `vpp-agent-ctl` utility. The example contains pre-defined SPD data which can be put to the ETCD, together with bindings:
-
-```
-vpp-agent-ctl -tap          // interface
-vpp-agent-ctl -sa           // puts both security associations
-vpp-agent-ctl -spd          
+/vnf-agent/vpp1/config/vpp/ipsec/v2/spd/<spd-index>
 ```
 
-To remove data, use:
-
+Example value:
+```json
+{
+  "index":"1",
+  "interfaces": [
+    { "name": "tap1" }
+  ],
+  "policy_entries": [
+    {
+      "priority": 10,
+      "is_outbound": false,
+      "remote_addr_start": "10.0.0.1",
+      "remote_addr_stop": "10.0.0.1",
+      "local_addr_start": "10.0.0.2",
+      "local_addr_stop": "10.0.0.2",
+      "action": 3,
+      "sa_index": "20"
+    },
+    {
+      "priority": 10,
+      "is_outbound": true,
+      "remote_addr_start": "10.0.0.1",
+      "remote_addr_stop": "10.0.0.1",
+      "local_addr_start": "10.0.0.2",
+      "local_addr_stop": "10.0.0.2",
+      "action": 3,
+      "sa_index": "10"
+    }
+  ]
+}
 ```
-vpp-agent-ctl -spdd
-vpp-agent-ctl -sad
-vpp-agent-ctl -tapd
-```
 
-The order of putting/removal does not matter here as well.
+Use `etcdctl` to put compacted key-value entry:
+```bash
+etcdctl put /vnf-agent/vpp1/config/vpp/ipsec/v2/spd/1 '{"index":"1","interfaces":[{"name":"tap1"}],"policy_entries":[{"priority":10,"is_outbound":false,"remote_addr_start":"10.0.0.1","remote_addr_stop":"10.0.0.1","local_addr_start":"10.0.0.2","local_addr_stop":"10.0.0.2","action":3,"sa_index":"20"},{"priority":10,"is_outbound":true,"remote_addr_start":"10.0.0.1","remote_addr_stop":"10.0.0.1","local_addr_start":"10.0.0.2","local_addr_stop":"10.0.0.2","action":3,"sa_index":"10"}]}'
+```
 
 **2. Using REST**
 
@@ -102,22 +112,29 @@ The SA has no dependencies on other configuration types.
 
 How to configure the security association:
 
-**1. Using Key-value database:** use proto-modeled data with the correct security association key. If the ETCD database is used, the example configuration put via [vpp-agent-ctl](https://github.com/ligato/vpp-agent/tree/master/cmd/vpp-agent-ctl) utility is also available. Use it to configure an SA with index 10, and agent label set to `vpp1`:
+**1. Using Key-value database:** use proto-modeled data with the correct security association key. 
 
+Key:
 ```
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/ipsec/sa/10" json/ipsec-sa10.json
+/vnf-agent/vpp1/config/vpp/ipsec/v2/sa/<sa-index>
 ```  
 
-Another way how to configure SA is to use the pre-defined configuration in the `vpp-agent-ctl` utility. The example configures two security associations with indexes 10 and 20:
-
+Example value:
+```json
+{
+  "index":"1",
+  "spi": 1001,
+  "protocol": 1,
+  "crypto_alg": 1,
+  "crypto_key": "4a506a794f574265564551694d653768",
+  "integ_alg": 2,
+  "integ_key": "4339314b55523947594d6d3547666b45764e6a58"
+}
 ```
-vpp-agent-ctl -sa           
-```
 
-To remove the SA entries, use:
-
-```
-vpp-agent-ctl -sad
+Use `etcdctl` to put compacted key-value entry:
+```bash
+etcdctl put /vnf-agent/vpp1/config/vpp/ipsec/v2/sa/1 '{"index":"1","spi":1001,"protocol":1,"crypto_alg":1,"crypto_key":"4a506a794f574265564551694d653768","integ_alg":2,"integ_key":"4339314b55523947594d6d3547666b45764e6a58"}'
 ```
 
 **2. Using REST**

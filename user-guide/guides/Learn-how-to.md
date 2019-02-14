@@ -221,9 +221,8 @@ Running multiple VPPs on the same host requires different shared memory prefix (
 
 **Put the configuration to the KVDB:**
 
-Store value following given model with proper key to the KVDB.
-
-The easiest way how to start testing VPP agent is to use [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md), which helps with storing pre-defined key-value entries to the ETCD, or with any other configuration. Information about keys and data structures can be found in the documentation for respective plugin, which can be found in the [user guide main page](../User-Guide).
+Store value following given model with proper key to the KVDB. Depending on the KVDB type, we recommend to use appropriate tool to put key-value data (e.g. `etcdctl` for the ETCD, or `redis-cli` for the Redis).
+. Information about keys and data structures can be found in the documentation for respective plugin, which can be found in the [user guide main page](../User-Guide).
 
 **Use clientv2**
 

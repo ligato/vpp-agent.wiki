@@ -111,34 +111,57 @@ VmxNet3 is a virtual network adapter designed to deliver high performance in vir
 
 How to configure an interface:
 
-**1. Using key-value database** put the proto-modelled data with the correct key for interfaces. With the ETCD database, [vpp-agent-ctl](../../../cmd/vpp-agent-ctlv2) utility tool can be used. Several example configuration for various interface types can be found in the [json folder](../../../cmd/vpp-agent-ctlv2/json). Several examples:
+**1. Using key-value database** put the proto-modelled data with the correct key for interfaces. 
 
+Key:
 ```
-// Loopback
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/loop1" json/loop.json
-
-// Memif
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/memif1" json/memif.json
-
-// Tap
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/tap1" json/tap.json
-
-// Af-packet (example uses linux loopback 'lo' interface as host)
-vpp-agent-ctl -put "/vnf-agent/vpp1/config/vpp/v2/interface/afpacket" json/afpacket.json
+vpp/config/v2/config/vpp/v2/interface/<name>
 ```
 
-Vpp-agent-ctl tool has commands for every interface type:
-```
-vpp-agent-ctl -eth      // DPDK (PCI) interface (don't forget to connect it to the VPP)
-vpp-agent-ctl -tap      // TAP interface
-vpp-agent-ctl -loop     // Loop type interface
-vpp-agent-ctl -memif    // Memif type interface
-vpp-agent-ctl -vxlan    // VxLAN type interface
-vpp-agent-ctl -afpkt    // Af_packet type interface
-vpp-agent-ctl -ipsectun // IPSec tunnel interface
+Example value of common interface configuration, since loopback type does not use any type specific fields.
+```json
+{  
+    "name":"loop1",
+    "type":"SOFTWARE_LOOPBACK",
+    "enabled":true,
+    "phys_address":"7C:4E:E7:8A:63:68",
+    "ip_addresses":[  
+        "192.168.25.3/24",
+        "172.125.45.1/24"
+    ],
+    "mtu":1478
+}
 ```
 
-To remove the configuration, add `d` to the end of the command, or see vpp-agent-ctl help.
+Use `etcdctl` to put compacted loop interface key-value entry:
+```bash
+etcdctl put vpp/config/v2/config/vpp/v2/interface/loop1 '{"name":"loop1","type":"SOFTWARE_LOOPBACK","enabled":true,"phys_address":"7C:4E:E7:8A:63:68","ip_addresses":["192.168.25.3/24","172.125.45.1/24"],"mtu":1478}'
+```
+
+Another example with memif type interface. Note memif-specific fields in `memif` section:
+```json
+{  
+    "name":"memif1",
+    "type":"MEMIF",
+    "enabled":true,
+    "phys_address":"4E:93:2A:38:A7:77",
+    "ip_addresses":[  
+        "172.125.40.1/24"
+    ],
+    "mtu":1478,
+    "memif":{  
+        "master":true,
+        "id":1,
+        "socket_filename":"/tmp/memif1.sock",
+        "secret":"secret"
+    }
+}
+```
+
+Use `etcdctl` to put compacted memif interface key-value entry:
+```bash
+etcdctl put vpp/config/v2/config/vpp/v2/interface/memif1 '{"name":"memif1","type":"MEMIF","enabled":true,"phys_address":"4E:93:2A:38:A7:77","ip_addresses":["172.125.40.1/24"],"mtu":1478,"memif":{"master":true,"id":1,"socket_filename":"/tmp/memif1.sock","secret":"secret"}}'
+```
 
 **2. Using REST**
 
@@ -191,20 +214,17 @@ Data provided by interface status:
 
 ### <a name="ifstate-config">Usage</a>
 
-To read status data, use any tool with access to a given database (redis-cli for Redis, boltbrowser for BoltDB, etc). As for the rest of the configuration, `vpp-agent-ctl` works with ETCD and is able to read status data:
+To read status data, use any tool with access to a given database (etcdctl for the ETCD, redis-cli for Redis, boltbrowser for BoltDB, etc). 
 
-* With `dump` command - this option does not require any argument but prints all the database which can be hard to read.
+Let's read interface status data with `etcdctl`:
 ```
-vpp-agent-ctl -dump
-``` 
-
-* With `get` command and required key. 
+etcdctl get --prefix /vnf-agent/vpp1/vpp/status/v2/interface/
 ```
-// Put tap interface
-vpp-agent-ctl -tap
 
-// Read its status
-vpp-agent-ctl -get /vnf-agent/vpp1/vpp/config/v2/status/vpp/v2/interface/tap1 
+The command above returns status for all interfaces, which have it currently stored inside the ETCD. To read the status just for single interface, add its name to the end:
+```
+etcdctl get --prefix /vnf-agent/vpp1/vpp/status/v2/interface/loop1
+etcdctl get --prefix /vnf-agent/vpp1/vpp/status/v2/interface/memif1
 ```
 
 Do not forget to enable status in the config file, otherwise, the status will not be published to the database.

@@ -116,6 +116,7 @@ An L2 forwarding information base (FIB) (also known as a forwarding table) can b
 
 A FIB entry is defined in following [model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/l2/fib.proto). To successfully configure FIB entry, a MAC address, interface and bridge domain must be provided. Also the condition that the interface is a part of the bridge domain has to be fulfilled. The interface nad the bridge domain are referenced with logical names.  
 Note that the FIB entry will not appear in the VPP until all conditions are met.
+The FIB entry is referred as the `FIBEntry` object in the generated proto. 
 
 ### <a name="ftconf">Configuration</a> 
 
@@ -161,6 +162,7 @@ The Agent supports L2 cross connect feature, which sets interface pair to cross 
 ### <a name="ccmodel">Model</a>  
 
 The cross connect mode uses very simple [model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/l2/xconnect.proto) which defines references to transmit and receive interface. Both interfaces are mandatory fields and must exist in order to set the mode successfully. If one or both of them are missing, configuration is postponed. 
+The cross connect is referred as `XConnectPair` in generated code. 
 
 ### <a name="ccconf">Configuration</a>
 
