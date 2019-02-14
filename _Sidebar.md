@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://ligato.io/"><img src="https://avatars0.githubusercontent.com/u/28989152?s=100"></a>
+<a href="https://ligato.io/"><img src="https://avatars0.githubusercontent.com/u/28989152"></a>
 </p>
 <h1 align="center">
 vpp-agent
