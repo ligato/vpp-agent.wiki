@@ -26,7 +26,7 @@ The main cause it that some plugin hanged during the initialization phase. Check
 ### VPP-Agent failed to start with message "You are trying to register same resync twice"
 The agent tried to load two plugins with the same `PluginName`, mostly because two instances of any `DefaultPlugin` were used at once. If you need to specify multiple instances of the same plugin (e.g. two KVDB connections or HTTP servers), define it with `UseDeps()` option and define custom name for each of them. //TODO link to some example
 
-## VPP-Agent was closed with message "mount --make-shared failed: permission denied"
+### VPP-Agent was closed with message "mount --make-shared failed: permission denied"
 Similar error is thrown during attempt to manipulate a Linux namespace (create, read, ...) in non-privileged docker container, since this operation requires superuser privileges in the target host. The solution is to run the docker image with `--priviledged` parameter. If it is not applicable in given solution, the Linux plugin can be turned off (see how to do it //TODO add link to guide).   
 
 ### Certain VPP-Agent procedure end up with error "VPPApiError: (message with numeric return value)"
