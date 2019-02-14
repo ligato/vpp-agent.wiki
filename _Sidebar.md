@@ -5,5 +5,7 @@
 ### Table of contents
 - [User Guide](user-guide/User-Guide)
 - [Development Guide](development-guide/Development-Guide)
-- [VPP-Related](vpp-related/Vpp-Related)
+- VPP Related
+  - [CLI commands](VPP-CLI-Commands)
+  - [Compatibility](VPP-Compatibility)
 - [Testing](testing/Testing)
