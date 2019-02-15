@@ -4,6 +4,10 @@
   - [Overview](Overview) 
   - [Learn how to use it](Learn-how-to)
   - [FAQ](Faq)
+
+* **Main concepts**
+  - Plugin lifecycle
+  - Key-value store
   
 * **Agent plugins and components**
   - Clientv2
