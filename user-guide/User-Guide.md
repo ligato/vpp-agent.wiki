@@ -7,7 +7,7 @@
 
 * **Main concepts**
   - Plugin lifecycle
-  - Key-value store
+  - [Key-value store](KV-Store)
   
 * **Agent plugins and components**
   - Clientv2
