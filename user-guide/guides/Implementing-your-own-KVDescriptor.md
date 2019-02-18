@@ -4,7 +4,7 @@ KVDescriptor implements CRUD operations and defines derived values and dependenc
 
 In VPP-Agent v2, all the VPP and Linux plugins were re-written (and decoupled from each other), in a way that every supported configuration item is now described by its own descriptor inside the corresponding plugin, i.e. there is a descriptor for [Linux interfaces][linux-interface-descr], [VPP interfaces][vpp-interface-descr], [VPP routes][vpp-route-descr], etc. The full list of existing descriptors can be found [here][existing-descriptors].
 
-This design pattern improves modularity, resulting in loosely coupled plugins, allowing further extensibility beyond the already supported configuration items. The KVScheduler is not even limited to VPP/Linux as the SB plane. Actually, control plane for any system whose items can be represented as key-value pairs and operated through CRUD operations qualifies for integration with the framework. Here we provide a step-by-step guide to implementing and registering your own KVDescriptor.
+This design pattern improves modularity, resulting in loosely coupled plugins, allowing further extensibility beyond the already supported configuration items. The KVScheduler is not even limited to VPP/Linux as the SB plane. Actually, the control plane for any system whose items can be represented as key-value pairs and operated through CRUD operations qualifies for integration with the framework. Here we provide a step-by-step guide to implementing and registering your own KVDescriptor.
 
 ## Descriptor API
 

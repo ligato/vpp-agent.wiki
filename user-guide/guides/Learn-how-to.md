@@ -12,7 +12,7 @@ This page describes how to use the VPP-Agent
 
 # <a name="suye">Set up your environment</a>
 
-Options are to get prepared docker image, build the image localy or build the VPP-Agent with the VPP locally without image. 
+Options are to get prepared docker image, build the image locally or build the VPP-Agent with the VPP locally without the image. 
 
 ## <a name="gtdimage">Get the Docker image</a>
 
@@ -45,13 +45,13 @@ Get from docker hub: `docker pull ligato/dev-vpp-agent`
 git clone https://github.com/ligato/vpp-agent.git
 ```
 
-2. Navigate to the [docker](https://github.com/ligato/vpp-agent/tree/master/docker) directory. Inside, choose whether the production or the development image should be build. Both directories contain `build.sh` script with automatic build process. The development image builds image using `dev_vpp-agent` image, production image is build with files taken from the `vpp-agent` image.
+2. Navigate to the [docker](https://github.com/ligato/vpp-agent/tree/master/docker) directory. Inside, choose whether the production or the development image should be built. Both directories contain `build.sh` script with the automatic build process. The development image builds an image using `dev_vpp-agent` image, production image is built with files taken from the `vpp-agent` image.
 
-The script also recognizes the architecture. The correct VPP code source and commit ID is taken from the [vpp.env](https://github.com/ligato/vpp-agent/blob/master/vpp.env) file (inside the Agent repository).
+The script also recognizes architecture. The correct VPP code source and commit ID is taken from the [vpp.env](https://github.com/ligato/vpp-agent/blob/master/vpp.env) file (inside the Agent repository).
 
 **Image in debug mode**
 
-The development image can be build in the `DEBUG` mode, instead of the release mode. 
+The development image can be built in the `DEBUG` mode, instead of the release mode. 
 
 ```
 $ VPP_DEBUG_DEB=y ./build.sh
@@ -59,7 +59,7 @@ $ VPP_DEBUG_DEB=y ./build.sh
 
 Although, this only builds the image with debug mode support. Use `RUN_VPP_DEBUG=y` to start the image in the debug mode.
 
-The image can be shrank with script `./shrink.sh`, which creates a new image with removed installation files (which decreases its size). To execute this procedure successfully, docker version 1.13 or newer is required.
+The image can be shrunk with script `./shrink.sh`, which creates a new image with removed installation files (which decreases its size). To execute this procedure successfully, docker version 1.13 or newer is required.
 
 ### <a name="startimage">Start the image</a>
 
@@ -69,7 +69,7 @@ Execution command to start the agent:
 sudo docker run -it --name vpp_agent --privileged --rm prod_vpp_agent bash
 ```
 
-Note that the Agent is executed in `priviliged` mode. Several Agent operations (like Linux namespace handling) require permissions on target host instance. Running in non-privileged mode may cause Agent fail to start (more information //TODO add link to linux plugin turn off guide)
+Note that the Agent is executed in `privileged` mode. Several Agent operations (like Linux namespace handling) require permissions on target host instance. Running in non-privileged mode may cause Agent to fail to start (more information //TODO add a link to the Linux plugin turn off guide)
 
 Open another terminal:
 ```
@@ -90,9 +90,9 @@ Another alternative is to build the VPP and the Agent directly (without image). 
 
 The VPP should be built first in order to provide required libraries to the host OS.
 
-1. Clone the VPP code and checkout to the defined commit. Use the `vpp.env` as a source (in the Agent repo root). Building different VPP commit/version can cause Agent to fail to start because of the incompatibility.
+1. Clone the VPP code and checkout to the defined commit. Use the `vpp.env` as a source (in the Agent repo root). Building different VPP commit/version can cause the Agent to fail at start because of the incompatibility.
 
-2. Use following commands to build the VPP:
+2. Use the following commands to build the VPP:
 
 ```bash
 make install-dep 
@@ -154,13 +154,13 @@ Run:
 vpp-agent
 ```
 
-To enable certain features (database connection, messaging), Agent requires static configuration files, referred as `.conf`. Majority of plugins support .conf files. While some plugins cannot be loaded without it even if defined as part of the agent plugin set(for example Kafka), some of them use default value, thus .conf files can be used to modify certain plugin behavior.
+To enable certain features (database connection, messaging), Agent requires static configuration files, referred to as `.conf`. Majority of plugins support .conf files. While some plugins cannot be loaded without it even if defined as part of the agent plugin set(for example Kafka), some of them use the default value, thus .conf files can be used to modify certain plugin behavior.
 
 Read more about the vpp-agent start-up configuration. // TODO add link 
 
 ### <a name="cakvdb">Connect Agent to the KVDB<a>
 
-In order to provide configuration from any KVDB (key-value data base), the agent needs to know how to connect to the desired instance. The connection information (IP address, port) is provided via the particular .conf file. Every KVDB plugin defines its own config file. 
+In order to provide configuration from any KVDB (key-value database), the agent needs to know how to connect to the desired instance. The connection information (IP address, port) is provided via the particular .conf file. Every KVDB plugin defines its own config file. 
 
 //TODO add link to list of supported kvdb plugins
 
@@ -207,26 +207,26 @@ vpp-agent --etcd-config=/opt/vpp-agent/dev/etcd.conf --kafka-config=/opt/vpp-age
 
 **1. Microservice label**
 
-Currently, single Agent instance can serve single VPP instance, while multiple agents can use the same KVDB store. Agent instances (analogy to microservices) are distinguished with microservice label. The label is a part of the KVDB key to make clear which part of configuration belongs to which agent, since every agent watches only to keys with its own microservice label. 
+Currently, a single Agent instance can serve single VPP instance, while multiple agents can use the same KVDB store. Agent instances (analogy to microservices) are distinguished with the microservice label. The label is a part of the KVDB key to make clear which part of configuration belongs to which Agent since every Agent watches only to keys with its own microservice label. 
 
 The default microservice label is `vpp1`, it can be changed with environment variable `MICROSERVICE_LABEL`, or via `-microservice-label` flag.
 
-It is possible to use the same label for multiple agents to "broadcast" identical configuration, however this approach is in general not recommended.
+It is possible to use the same label for multiple agents to "broadcast" identical configuration, however, this approach is in general not recommended.
 
 **2. Shared memory prefix**
 
-Running multiple VPPs on the same host requires different shared memory prefix (SHM) to distinguish communication sockets for given VPP instances. In order to connect the Agent to the VPP with custom socket, correct SHM has to be provided to the GoVPP mux plugin (see [plugin's readme](https://github.com/ligato/vpp-agent/blob/master/plugins/govppmux/README.md))
+Running multiple VPPs on the same host requires different shared memory prefix (SHM) to distinguish communication sockets for given VPP instances. In order to connect the Agent to the VPP with a custom socket, correct SHM has to be provided to the GoVPP mux plugin (see [plugin's readme](https://github.com/ligato/vpp-agent/blob/master/plugins/govppmux/README.md))
  
 # <a name="myfc">Make your first configuration<a> 
 
 **Put the configuration to the KVDB:**
 
-Store value following given model with proper key to the KVDB. Depending on the KVDB type, we recommend to use appropriate tool to put key-value data (e.g. `etcdctl` for the ETCD, or `redis-cli` for the Redis).
-. Information about keys and data structures can be found in the documentation for respective plugin, which can be found in the [user guide main page](../User-Guide).
+Store value following the given model with the proper key to the KVDB. Depending on the KVDB type, we recommend to use the appropriate tool to put key-value data (e.g. `etcdctl` for the ETCD, or `redis-cli` for the Redis).
+. Information about keys and data structures can be found in the documentation for the respective plugin, which can be found in the [user guide main page](../User-Guide).
 
 **Use clientv2**
 
-Package [clientv2](https://github.com/ligato/vpp-agent/blob/master/clientv2/README.md) contains API definition for every supported configuration item and can be used to pass data without external data base.
+Package [clientv2](https://github.com/ligato/vpp-agent/blob/master/clientv2/README.md) contains API definition for every supported configuration item and can be used to pass data without a external database.
 
 
 
