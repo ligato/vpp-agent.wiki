@@ -27,11 +27,6 @@ The bridge domain does not have any mandatory fields except logical name. In tha
 
 In the generated proto model, the bridge domain is referred as the `BridgeDomain` object. 
 
-Key:
-```
-"/vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/<name>"
-```
-
 The bridge domain logical name is for the plugin-use and also as a reference in other configuration types dependent on specific bridge domain. The bridge domain index can be obtained via retrieve, but the value is only informative since it cannot be changed, set or referenced.
 
 ### <a name="bdconf">Configuration</a> 

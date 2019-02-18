@@ -24,7 +24,7 @@
   - [Interfaces](VPP-Interface-plugin)
   - [IPSec](IPSec-plugin)
   - [L2 plugin](L2-plugin)
-  - L3 plugin
+  - [L3 plugin](L3-plugin)
   - NAT plugin
   - [Punt](Punt-plugin)
   - STN plugin
