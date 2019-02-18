@@ -8,4 +8,5 @@
   - [CLI commands](VPP-CLI-Commands)
   - [Compatibility](VPP-Compatibility)
 - [Testing](testing/Testing)
+- [Tutorials](tutorials/Tutorials)
 - [Release notes](release-notes/Release-Notes)
