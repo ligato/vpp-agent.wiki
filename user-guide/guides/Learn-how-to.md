@@ -162,7 +162,7 @@ Read more about the vpp-agent start-up configuration. // TODO add link
 
 In order to provide configuration from any KVDB (key-value database), the agent needs to know how to connect to the desired instance. The connection information (IP address, port) is provided via the particular .conf file. Every KVDB plugin defines its own config file. 
 
-//TODO add link to list of supported kvdb plugins
+More information about the KVDB: [KV-Store guide](KV-Store)
 
 **Example with the ETCD:**
 
