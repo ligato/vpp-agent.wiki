@@ -11,5 +11,5 @@ Welcome to the vpp-agent wiki, a collection of information about the [vpp-agent]
 - [Testing](testing/Testing) contains information for testing the vpp-agent.
 
 ## Troubleshooting
-- Problem with running the vpp-agent? Have a look at the [most common issues](FAQ).
+- Problem with running the vpp-agent? Have a look at the [most common issues (FAQ)](FAQ).
 
