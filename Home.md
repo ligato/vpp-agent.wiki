@@ -11,6 +11,6 @@
 
 ## Development with vpp-agent
 - [Development Guide](development-guide/Development-Guide) is the best place to start for developers.
-- [Go docs](https://godoc.org/github.com/ligato/vpp-agent) provides auto-generated code documentation.
+- [Go Docs](https://godoc.org/github.com/ligato/vpp-agent) provides auto-generated code documentation.
 - [Testing](testing/Testing) contains information for testing vpp-agent.
 
