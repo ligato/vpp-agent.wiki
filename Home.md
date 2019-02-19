@@ -1,9 +1,5 @@
 Welcome to the vpp-agent wiki, a collection of information about the [vpp-agent](https://ligato.io/vpp-agent).
 
-# Table of Contents
-- [Getting started with vpp-agent](#getting-started-with-vpp-agent)
-- [Development with vpp-agent](#development-with-vpp-agent)
-
 ## Getting started with vpp-agent
 - [User Guide](user-guide/User-Guide) is the best place to start for users.
 - [Tutorials](tutorials/Tutorials) will show you step-by-step tutorials.
