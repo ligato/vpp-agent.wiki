@@ -159,7 +159,7 @@ In this case, absence of the config file does not prevent agent from starting, s
 
 The file with configuration can be edited with any text editor, like `vim`.
 
-# <a name="htuiip">How to use it in a plugin</a>
+## <a name="htuiip">How to use it in a plugin</a>
 
 In the plugin which intends to use KVDB connection for publishing or watching, define similar fields of the type:
 ```go 
