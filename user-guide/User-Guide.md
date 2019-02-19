@@ -26,7 +26,7 @@ Welcome to the vpp-agent user guide.
   * Providing northbound access:
     - Clientv2
     - [REST API](REST)
-    - GRPC
+    - [GRPC](GRPC)
   * Managing data flow and synchronization:
     - Configurator  
     - Orchestrator
