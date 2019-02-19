@@ -10,4 +10,4 @@
   - [Compatibility](VPP-Compatibility)
 - [Testing](testing/Testing)
 - [Tutorials](tutorials/Tutorials)
-- [Release Notes](https://github.com/ligato/vpp-agent/releases)
+- [Releases](https://github.com/ligato/vpp-agent/releases)
