@@ -10,3 +10,6 @@ Welcome to the vpp-agent wiki, a collection of information about the [vpp-agent]
 - [Go Docs](https://godoc.org/github.com/ligato/vpp-agent) provides auto-generated code documentation.
 - [Testing](testing/Testing) contains information for testing the vpp-agent.
 
+## Troubleshooting
+- Problem with running the vpp-agent? Have a look at the [most common issues](FAQ).
+
