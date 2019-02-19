@@ -1,12 +1,12 @@
 Welcome to the vpp-agent user guide.
 
 ## The vpp-agent basics
-- Get the general [overview](Overview) of to learn what it is, what it can do and what components is it made of.
-- [Learn how to](Learn-how-to) prepare the environment for the vpp-agent and how to use to for configuration.
+- Get the general [overview](Overview) of to learn what the vpp-agent is, what it can do and what components is it made of.
+- [Learn how to](Learn-how-to) prepare the environment for the vpp-agent and how to use it for the configuration.
 
 ## The vpp-agent concepts
-- The plugin lifecycle
-- [Key-value datastore](KV-Store)
+- The plugin lifecycle.
+- [Key-value datastore](KV-Store).
 
 ## Plugins and components
 - The vpp-agent plugins managing the VPP configuration:
@@ -18,7 +18,7 @@ Welcome to the vpp-agent user guide.
   * NAT plugin
   * [Punt](Punt-plugin)
   * STN plugin
-- Plugin managing the Linux configuration:
+- Plugins managing the Linux configuration:
   * Linux Interfaces
   * Linux L3 plugin
   * Namespaces
@@ -27,16 +27,16 @@ Welcome to the vpp-agent user guide.
     - Clientv2
     - [REST API](REST)
     - GRPC
-  * Manage data flow and synchronization:
+  * Managing data flow and synchronization:
     - Configurator  
     - Orchestrator
     - [KV Scheduler](KVScheduler)
       * [Implement your own KV Descriptor](Implementing-your-own-KVDescriptor) // more fitting to the development guide
-  * Provide the VPP connection:
+  * Providing the VPP connection:
     - GoVPP mux
-  * Collect and export the VPP statistics:
+  * Collecting and exporting the VPP statistics:
     - Telemetry
 
 ## Utilities and examples    
-- The [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md) to test the vpp-agent with pre-prepared configuration data.(https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md)
+- The [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md) to test the vpp-agent with pre-prepared configuration data.
 - [Examples](https://github.com/ligato/vpp-agent/blob/master/examples/README.md) for various vpp-agent features.        
