@@ -15,6 +15,7 @@
   - Orchestrator
   - GoVPP mux
   - REST API
+  - GRPC
   - [KV Scheduler](KVScheduler)
     - [Implement your own KV Descriptor](Implementing-your-own-KVDescriptor)
   - Telemetry    
