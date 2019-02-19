@@ -59,13 +59,58 @@ To remove configuration:
 etcdctl del /vnf-agent/vpp1/config/vpp/v2/arp/tap1/192.168.10.21
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all ARP entries via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/arps
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the ARP data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l3"
+)
+
+arp := &l3.ARPEntry{
+		Interface: "if1",
+		IpAddress: "10.20.30.40/24",
+		PhysAddress: "55:65:75:a7:35:45",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			Arps: []*l3.ARPEntry {    
+			    arp,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI ARP commands:**
 
 The VPP cli has following CLI commands to verify configuration:
  - show list of all configured ARPs: `show ip arp`
@@ -114,13 +159,65 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/v2/proxyarp-global/settings '{"interfaces":[{"name":"tap1"},{"name":"tap2"}],"ranges":[{"first_ip_addr":"10.0.0.1","last_ip_addr":"10.0.0.3"}]}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The Proxy ARP uses two cURL commands to obtain interfaces and ranges: 
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/proxyarp/interfaces
+curl -X GET http://localhost:9191/dump/vpp/v2/proxyarp/ranges
+
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the Proxy-ARP data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l3"
+)
+
+xc := &l2.XConnectPair{
+		ReceiveInterface: "if1",
+		TransmitInterface: "if2",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+proxyArp := &l3.ProxyARP{
+		Interfaces: []*l3.ProxyARP_Interface{
+			{
+				Name: "if1",
+			},
+		},
+		Ranges: []*l3.ProxyARP_Range{
+			{
+				FirstIpAddr: "10.0.0.1",
+				LastIpAddr: "10.0.0.255",
+			},
+		},
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI Proxy ARP commands:**
 
 To verify ARP configuration, use the same call as for the ordinary ARP:
  - show list of all configured proxy ARPs: `show ip arp`
@@ -178,13 +275,60 @@ Use `etcdctl` to put compacted inter-VRF route:
 etcdctl put /vnf-agent/vpp1/config/vpp/v2/route/vrf/0/dst/1.2.3.4/32/gw '{"type":"INTER_VRF","dst_network":"1.2.3.4/32","via_vrf_id":1}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all routes via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/routes
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the VPP route data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l3"
+)
+
+route := &l3.Route{
+		VrfId:             0,
+		DstNetwork:        "10.1.1.3/32",
+		NextHopAddr:       "192.168.1.13",
+		Weight:            60,
+		OutgoingInterface: "if1",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			Routes: []*l3.Route {}
+				route,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI route commands:**
 
 The route configuration can be verified with:
  - show all rotes: `show ip fib`
@@ -224,13 +368,57 @@ Use `etcdctl` to put compacted data:
 etcdctl put /vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings '{"mode":"BOTH","scan_interval":11,"max_proc_time":36,"max_update":5,"scan_int_delay":16,"stale_threshold":26}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+IP scan neighbor configuration type does not support REST.
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the IP scan neighbor data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l3"
+)
+
+ipScanNeigh := &l3.IPScanNeighbor{
+		Mode:           l3.IPScanNeighbor_BOTH,
+		ScanInterval:   11,
+		MaxProcTime:    36,
+		MaxUpdate:      5,
+		ScanIntDelay:   16,
+		StaleThreshold: 26,
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			IpscanNeighbor: *l3.IPScanNeighbor {  
+				ipScanNeigh,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI IP scan neighbor commands:**
 
 The IP scan neighbor configuration can be verified with:
  - show IP scan neighbor: `show ip scan-neighbor`

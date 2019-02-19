@@ -67,9 +67,53 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/v2/tohost/l3/IPv4/l4/UDP/port/9000 {"l3_protocol":"IPv4","l4_protocol":"UDP","port":9000,"socket_path":"/tmp/socket/path"}
 ```
 
-**2. Using REST** not yet implemented
+**2. Using REST:** 
 
-**3. Using GRPC:** not yet implemented
+Punt currently does not support REST.
+
+**3. Using GRPC:**
+
+* Prepare the Punt data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/punt"
+)
+
+punt := &punt.ToHost{
+		L3Protocol: punt.L3Protocol_IPv4,
+		L4Protocol: punt.L4Protocol_UDP,
+		Port:       9000,
+		SocketPath: "/tmp/socket/path",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			PuntTohosts: []*punt.ToHost {
+				punt,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
 
 ### <a name="pths-limit">Limitations</a>
 
@@ -123,13 +167,52 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/v2/ipredirect/l3/IPv4/tx/tap1 '{"l3_protocol":"IPv4","tx_interface":"tap1","next_hop":"192.168.0.1"}'
 ```
 
-**2. Using REST**
+**2. Using REST:** 
 
-// TBD
+Punt currently does not support REST.
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the IP redirect data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/punt"
+)
+
+punt := &punt.IPRedirect{
+		L3Protocol:  punt.L3Protocol_IPv4,
+		TxInterface: "if1",
+		NextHop:     "192.168.0.1",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			PuntTohosts: []*punt.ToHost {
+				punt,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
 
 The VPP cli command (for configuration verification) is `show ip punt redirect `.
 

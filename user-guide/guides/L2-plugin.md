@@ -91,13 +91,68 @@ To remove the configuration:
 etcdctl del /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd1
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all bridge domains via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/bd
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the bridge domain data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l2"
+)
+
+bd := &l2.BridgeDomains_BridgeDomain{
+		Name:                "bd1",
+		Flood:               false,
+		UnknownUnicastFlood: false,
+		Forward:             true,
+		Learn:               true,
+		ArpTermination:      false,
+		Interfaces: []*l2.BridgeDomains_BridgeDomain_Interfaces{
+			{
+				Name: "if1",
+				BridgedVirtualInterface: true,
+			}
+		},
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			BridgeDomains: []*l2.BridgeDomain{
+				bd,
+			},
+			
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI bridge domain commands:** 
 
 The VPP cli has following CLI commands to verify configuration:
  - show list of all configured bridge domains: `show bridge-domain`
@@ -139,13 +194,59 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/l2/v2/fib/bd1/mac/62:89:C6:A3:6D:5C '{"phys_address":"62:89:C6:A3:6D:5C","bridge_domain":"bd1","outgoing_interface":"tap1","action":"FORWARD","static_config":true,"bridged_virtual_interface":false}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all FIBs via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/fib
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the FIB data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l2"
+)
+
+fib := &l2.FIBEntry{
+		PhysAddress: "a7:35:45:55:65:75",
+		BridgeDomain: "bd1",
+		Action: l2.FIBEntry_FORWARD,
+		OutgoingInterface: "if1",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			Fibs: []*l2.FIBEntry {
+				bd,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI FIB commands:**
 
 The VPP cli has following CLI command to verify FIB configuration:
  - show list of all configured FIB entries: `show l2fib`
@@ -180,13 +281,57 @@ Use `etcdctl` to put compacted key-value entry:
 ```bash
 etcdctl put /vnf-agent/vpp1/config/vpp/l2/v2/xconnect/if1 '{"receive_interface":"if1","transmit_interface":"if2"}'
 ```
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all cross-connect entries via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/xc
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the cross-connect data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/l2"
+)
+
+xc := &l2.XConnectPair{
+		ReceiveInterface: "if1",
+		TransmitInterface: "if2",
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			XconnectPairs: []*l2.XConnectPair {
+				xc,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI cross-connect commands:**
 
 The cross-connect mode can be shown on the VPP with command `show mode`
 

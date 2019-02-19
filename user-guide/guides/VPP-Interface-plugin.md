@@ -163,13 +163,77 @@ Use `etcdctl` to put compacted memif interface key-value entry:
 etcdctl put vpp/config/v2/config/vpp/v2/interface/memif1 '{"name":"memif1","type":"MEMIF","enabled":true,"phys_address":"4E:93:2A:38:A7:77","ip_addresses":["172.125.40.1/24"],"mtu":1478,"memif":{"master":true,"id":1,"socket_filename":"/tmp/memif1.sock","secret":"secret"}}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+The REST currently supports only retrieving of the existing configuration. The following command can be used to read all interfaces via cURL:
+
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces
+```
+
+The interface type-specific calls:
+```bash
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/loopback
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/ethernet
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/memif
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/tap
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/vxlan
+curl -X GET http://localhost:9191/dump/vpp/v2/interfaces/afpacket
+```
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the interface data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/interfaces"
+)
+
+memoryInterface := &vpp.Interface{
+        Name:        "memif1",
+        Type:        interfaces.Interface_MEMIF,
+        Enabled:     true,
+        IpAddresses: []string{"192.168.10.1/24"},
+        Link: &interfaces.Interface_Memif{
+            Memif: &interfaces.MemifLink{
+                Id:             1,
+                Master:         true,
+                SocketFilename: "/tmp/memif1.sock",
+            },
+        },
+    }
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			Interfaces: []*interfaces.Interface{
+				memoryInterface,
+			},
+			
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI interface commands:** 
 
 The VPP cli has several CLI commands to verify configuration:
  - to show all configured interfaces: `show interface`

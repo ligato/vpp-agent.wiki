@@ -81,13 +81,69 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/ipsec/v2/spd/1 '{"index":"1","interfaces":[{"name":"tap1"}],"policy_entries":[{"priority":10,"is_outbound":false,"remote_addr_start":"10.0.0.1","remote_addr_stop":"10.0.0.1","local_addr_start":"10.0.0.2","local_addr_stop":"10.0.0.2","action":3,"sa_index":"20"},{"priority":10,"is_outbound":true,"remote_addr_start":"10.0.0.1","remote_addr_stop":"10.0.0.1","local_addr_start":"10.0.0.2","local_addr_stop":"10.0.0.2","action":3,"sa_index":"10"}]}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+IPSec currently does not support REST.
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the IPSec SPD data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/ipsec"
+)
+
+spd := ipsec.SecurityPolicyDatabase{
+		Index: "1",
+		Interfaces: []*ipsec.SecurityPolicyDatabase_Interface{
+			{
+				Name: "if1",
+			}
+		},
+		PolicyEntries: []*ipsec.SecurityPolicyDatabase_PolicyEntry{
+			{
+				Priority:        10,
+				IsOutbound:      false,
+				RemoteAddrStart: "10.0.0.1",
+				RemoteAddrStop:  "10.0.0.1",
+				LocalAddrStart:  "10.0.0.2",
+				LocalAddrStop:   "10.0.0.2",
+				Action:          3,
+				SaIndex:         "1",
+			},
+		},
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			IpsecSpds: []*ipsec.SecurityPolicyDatabase {
+				spd,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI IPSec SPD commands:**
 
 The VPP cli has a command to show the SPD IPSec configuration: `sh ipsec`
 
@@ -137,12 +193,58 @@ Use `etcdctl` to put compacted key-value entry:
 etcdctl put /vnf-agent/vpp1/config/vpp/ipsec/v2/sa/1 '{"index":"1","spi":1001,"protocol":1,"crypto_alg":1,"crypto_key":"4a506a794f574265564551694d653768","integ_alg":2,"integ_key":"4339314b55523947594d6d3547666b45764e6a58"}'
 ```
 
-**2. Using REST**
+**2. Using REST:**
 
-// TBD
+IPSec currently does not support REST.
 
 **3. Using GRPC:**
 
-// TBD
+* Prepare the IPSec SA data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/models/vpp"
+	"github.com/ligato/vpp-agent/api/models/vpp/ipsec"
+)
+
+sa := ipsec.SecurityAssociation{
+		Index:          "1",
+		Spi:            1001,
+		Protocol:       1,
+		CryptoAlg:      1,
+		CryptoKey:      "4a506a794f574265564551694d653768",
+		IntegAlg:       2,
+		IntegKey:       "4339314b55523947594d6d3547666b45764e6a58",
+		EnableUdpEncap: true,
+	}
+```
+
+* Prepare the GRPC config data:
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+	"github.com/ligato/vpp-agent/api/models/vpp"
+)
+
+config := &configurator.Config{
+		VppConfig: &vpp.ConfigData{
+			IpsecSas: []*ipsec.SecurityAssociation {
+				sa,
+			},	
+		}
+	}
+```
+
+The config data can be combined with any other VPP or Linux configuration.
+
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+```go
+import (
+	"github.com/ligato/vpp-agent/api/configurator"
+)
+
+response, err := client.Update(context.Background(), &configurator.UpdateRequest{Update: config, FullResync: true})
+```
+
+**The VPP CLI IPSec SA commands:**
 
 Show the IPSec configuration with the VPP cli command: `sh ipsec`
