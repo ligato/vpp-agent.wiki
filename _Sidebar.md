@@ -5,9 +5,9 @@
 ### Table of contents
 - [User Guide](user-guide/User-Guide)
 - [Development Guide](development-guide/Development-Guide)
-- VPP Related
-  - [CLI commands](VPP-CLI-Commands)
-  - [Compatibility](VPP-Compatibility)
 - [Testing](testing/Testing)
 - [Tutorials](tutorials/Tutorials)
 - [Releases](https://github.com/ligato/vpp-agent/releases)
+- VPP Related
+  - [CLI commands](VPP-CLI-Commands)
+  - [Compatibility](VPP-Compatibility)
