@@ -28,7 +28,6 @@ src/grpc
 └───plugins
     │
     └───grpc
-           config.co 
            grpc_client.go
            options.go
 ```   
