@@ -10,7 +10,7 @@ The tutorial shows how to use CN-Infra/VPP-Agent plugins in order to implement G
 The tutorial assumes the GO environment is already set properly.
 
 - [The GRPC plugin](#plugin)
-- [The Agent wiring](#wiring)
+- [The application wiring](#wiring)
 - [The plugin usage](#usage)
   - [Config publisher](#configpublisher)
   - [Notification watcher](#notifwatcher)
@@ -210,13 +210,13 @@ func dialer(socket, address string, timeoutVal time.Duration) func(string, time.
 
 As you can see, the code only depends on CN-Infra infrastructure (plugin definition) and external GRPC dependency. Later it will consume some VPP-Agent API proto-definitions so it will be dependent at actual VPP-Agent code.
 
-The plugin is ready to use, with the GRPC client ready. However, is still needs to be [wired as the Agent application](#wiring). See also the [testing](#testing) section in order to learn how to use client to manage the configuration or notifications.
+The plugin is ready to use, with the GRPC client ready. However, is still needs to be [wired as the application](#wiring). See also the [testing](#testing) section in order to learn how to use client to manage the configuration or notifications.
 
-## <a name="wiring">The Agent wiring</a>
+## <a name="wiring">The application wiring</a>
 
 In this part we use CN-Infra to create a running application from our GRPC plugin and connect it to the server.
 
-**1. Prepare the plugin adapter for the Agent** in the `/grpc/plugins/options.go` file. It allows to load the plugin in default setup or customize its dependencies:
+**1. Prepare the plugin adapter for the application** in the `/grpc/plugins/options.go` file. It allows to load the plugin in default setup or customize its dependencies:
 ```go
 package grpc
 
@@ -244,7 +244,7 @@ func NewPlugin(opts ...Option) *GRPCClient {
 type Option func(*GRPCClient)
 ```
 
-**2. Define the Agent as a top-level plugin** - prepare the structure in the `/grpc/cmd/client/main.go` with all methods required to implement the plugin interface (as before). For simplicity, the structure defines only our GRPC plugin.
+**2. Define the App as a top-level plugin** - prepare the structure in the `/grpc/cmd/client/main.go` with all methods required to implement the plugin interface (as before). For simplicity, the structure defines only our GRPC plugin.
 ```go
 package main
 
@@ -292,7 +292,7 @@ import (
 )
 
 func main() {
-	// Prepare the Agent instance
+	// Prepare the App instance
 	a := agent.NewAgent(
 		agent.AllPlugins(New()),
 	)
