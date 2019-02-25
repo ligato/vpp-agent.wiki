@@ -1,4 +1,4 @@
-# <a name="htrtl">How to run tests locally</a>
+## <a name="htrtl">How to run tests locally</a>
 
 The following text describes how to run robot test suites (locally or in any other environment).
 
