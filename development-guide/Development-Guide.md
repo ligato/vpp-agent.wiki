@@ -1,4 +1,4 @@
-**Contents**
+**Table of Contents**
 
 - [Merging Pull Requests](#merging-pull-requests)
 - [Defining Protobuf Models](#defining-protobuf-models)
