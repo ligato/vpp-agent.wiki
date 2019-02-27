@@ -2,7 +2,8 @@
 
 The list of frequently asked questions (feel free to add your own).
 
-Any issue? Try to find quick solution here. 
+Any issue or something is not clear? Try to find a quick solution here. 
+* [What is ...](#whatis)
 * [Start-up](#startup)
 * [Configuration (plugins)](#config)
 * [KVDB (database)](#kvdb)
@@ -10,12 +11,32 @@ Any issue? Try to find quick solution here.
 * [REST](#rest) 
 * [The issue I have is not listed here](#notlisted)
 
+## <a name="whatis">What is ...</a>
+
+#### ... the vpp-agent?
+The vpp-agent is control/management plane for VPP-based cloud-native virtual network functions. It is built on the CN-Infra framework providing generic plugins (KVDB connection, Kafka connection, generic GRPC, HTTP, etc). The vpp-agent itself consist from plugins taken from the CN-Infra, but also defines its own plugins for the VPP management. Thus the vpp-agent can also be used as an extended framework for VPP-based solutions.
+
+#### ... the cn-infra?
+The CN-Infra is a set of plugins/libraries providing various functionality, most importantly the connection to different KVDB stores. The CN-Infra also defines the plugin infrastructure providing intuitive mechanism to load various plugins and solve dependencies between them.
+
+#### ... the plugin?
+The plugin is a structure fulfilling the CN-Infra plugin definition (implements the plugin interface). Such a structure can be used in the plugin lifecycle management and started together with other native plugins.
+
+#### ... the resync?
+The resync is a synchronization procedure which ensure the consistent initial state between the KVDB (if used), the vpp-agent and the VPP. Usually it is called at startup, but can be called on other events (like VPP restart). The resync reads the current VPP configuration and adds or removes configuration items according to the northbound data. The resync ensures consistent VPP state at any point.  
+
+#### ... the microservice label?
+The microservice label is unique vpp-agent identifier in multi-agent environment, and a part of the configuration key in the key-value scheme. Every key must contain the microservice label in format `/vnf-agent/<microservice-lable>/...`. The vpp-agent has the microservice label defined at startup and uses it to identify key-value pairs for it. The label allows to use single data store for multiple agents. The default microservice label is set to `vpp1`. 
+
+#### ... the configuration file?
+The configuration file (usually `*.conf`) represents a static config passed to the agent before the startup, adjusting some parameters according to current use case. The config file is per plugin, but not all plugins support it. Sometimes it is mandatory (for example the ETCD plugin uses config file to know what is the IP of the server).
+
 ## <a name="startup">Start-up</a>
 
 #### The vpp-agent crashed printing the stack-trace
 This is also related to the case if the vpp-agent crashed during termination. Please proceed [here](#notlisted)
 
-#### The vpp-agent failed to start with error "VPP is incompatible: unknown message ..."
+#### The vpp-agent failed to start with the error "VPP is incompatible: unknown message ..."
 The version of the VPP API the Agent is trying to connect is different than supported. Please use the compatible VPP version (refer to the [vpp.env](https://github.com/ligato/vpp-agent/blob/master/vpp.env) in the VPP-Agent repository root) or use prepared images from the [docker-hub](https://hub.docker.com/r/ligato/vpp-agent).
 If you have the local build of the VPP, you can try to re-generate binary API using the following command:
 ```
