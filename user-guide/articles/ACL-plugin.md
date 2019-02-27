@@ -183,7 +183,7 @@ config := &configurator.Config{
 
 The config data can be combined with any other VPP or Linux configuration.
 
-* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods here //TODO add link):
+* Update the data via the GRPC using the client of the `ConfigurationClient` type (read more about how to prepare the GRPC connection and about other CRUD methods in the [GRPC tutorial](https://github.com/ligato/vpp-agent/wiki/GRPC-tutorial)):
 ```go
 import (
 	"github.com/ligato/vpp-agent/api/configurator"

@@ -119,7 +119,7 @@ Overview of the core plugins provided functionality to the default VPP functiona
 
 **ACL plugin**
 
-More in: ACL plugin //TODO
+More in: [ACL plugin](ACL-plugin)
 
 The ACL plugin handles the configuration of the VPP access control lists. The ACL stands out as the permission attached to a given interface. If rules defined in the access list are met by the incoming traffic, packets are allowed to perform defined action.
 
@@ -149,7 +149,7 @@ The L3 plugin configures L3-related features like ARPs (including proxy ARPs) or
 
 **NAT plugin**
 
-More in: nat-plugin //TODO
+More in: [NAT-plugin](NAT-plugin)
 
 Handles data related to the network address translation. 
 
