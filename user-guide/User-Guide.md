@@ -15,7 +15,7 @@ Welcome to the vpp-agent user guide.
   * [IPSec](IPSec-plugin)
   * [L2 plugin](L2-plugin)
   * [L3 plugin](L3-plugin)
-  * NAT plugin
+  * [NAT plugin](NAT-plugin)
   * [Punt](Punt-plugin)
   * STN plugin
 - Plugins managing the Linux configuration:
