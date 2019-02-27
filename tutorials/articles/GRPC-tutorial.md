@@ -2,6 +2,8 @@ This page describes how to use Ligato plugins to implement the gRPC
 
 # GRPC tutorial
 
+Related article: [GRPC guide](https://github.com/ligato/vpp-agent/wiki/GRPC)
+
 1. Create a application with GRPC plugin based on Ligato
 2. Learn the application to communicate with the VPP-Agent as the server
 
