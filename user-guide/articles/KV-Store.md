@@ -90,7 +90,7 @@ sudo docker run -p 2379:2379 --name etcd --rm \
     -listen-client-urls http://0.0.0.0:2379
 ``` 
 
-The Agent must start with the KVDB sync plugin using ETCD as a connector (to know how to do this, see code above or code inside [this example](https://github.com/VladoLavor/cn-infra/tree/master/examples/datasync-plugin)). The information where the ETCD is running (IP address, port) has to be also provided on the Agent startup via the configuration file. 
+The Agent must start with the KVDB sync plugin using ETCD as a connector (to know how to do this, see code above or code inside [this example](https://github.com/VladoLavor/cn-infra/tree/master/examples/datasync-plugin)). Information where the ETCD is running (IP address, port) has to be also provided on the Agent startup via the configuration file. 
 
 The minimal content of the file may look as follows:
 ```
@@ -111,7 +111,7 @@ Redis is another type of in-memory data structure store, used as a database, cac
 
 Follow [this guide](https://redis.io/topics/quickstart) to learn how to install `redis-server` on any machine.
 
-The Agent must start with the KVDB sync plugin using Redis as a connector (to know how to do this, see code above or code inside [this example](https://github.com/VladoLavor/cn-infra/tree/master/examples/datasync-plugin)). The information where the Redis is running (IP address, port) has to be also provided on the Agent startup via the configuration file. 
+The Agent must start with the KVDB sync plugin using Redis as a connector (to know how to do this, see code above or code inside [this example](https://github.com/VladoLavor/cn-infra/tree/master/examples/datasync-plugin)). Information where the Redis is running (IP address, port) has to be also provided on the Agent startup via the configuration file. 
 
 The content of the .yaml configuration file:
 ```yaml
