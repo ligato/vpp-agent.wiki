@@ -19,7 +19,7 @@ Welcome to the vpp-agent user guide.
   * [Punt](Punt-plugin)
   * STN plugin
 - Plugins managing the Linux configuration:
-  * Linux Interfaces
+  * [Linux Interfaces](Linux-Interface-plugin)
   * Linux L3 plugin
   * Namespaces
 - Other vpp-agent plugins:

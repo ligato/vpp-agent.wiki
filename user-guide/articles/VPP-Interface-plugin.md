@@ -165,7 +165,7 @@ etcdctl put vpp/config/v2/config/vpp/v2/interface/memif1 '{"name":"memif1","type
 
 **2. Using REST:**
 
-The REST currently supports only retrieving of the existing configuration. The following command can be used to read all interfaces via cURL:
+The REST currently supports only retrieval of the existing configuration. The following command can be used to read all interfaces via cURL:
 
 ```bash
 curl -X GET http://localhost:9191/dump/vpp/v2/interfaces
