@@ -10,6 +10,8 @@ This article will often refer to two HTTP plugins which must be distinguished to
 - **The CN-Infra REST (HTTP) plugin** which enables general HTTP functionality and security
 - **The VPP-Agent REST plugin** which is the Agent-specific implementation of the CN-Infra REST plugin  
 
+Content:
+
 - [Basics](#basics)
   - [Supported URLs](#urls)
   - [Logging mechanism](#logging)
@@ -40,10 +42,10 @@ The REST to get the index page. Configuration items are sorted by type (interfac
 
 URLs to obtain ACL IP/MACIP configuration:
 ```
-// ACL IP
+# ACL IP
 /dump/vpp/v2/acl/ip
 
-// ACL MAC IP
+# ACL MAC IP
 /dump/vpp/v2/acl/macip
 ```
 
@@ -52,25 +54,25 @@ URLs to obtain ACL IP/MACIP configuration:
 The REST plugin exposes configured VPP interfaces, which can be shown all together, or interfaces
 of specific type only:
 ```
-// All interfaces
+# All interfaces
 /dump/vpp/v2/interfaces
 
-// Loopback
+# Loopback
 /dump/vpp/v2/interfaces/loopback
 
-// Ethernet
+# Ethernet
 /dump/vpp/v2/interfaces/ethernet
 
-// Memory interface
+# Memory interface
 /dump/vpp/v2/interfaces/memif
 
-// Tap
+# Tap
 /dump/vpp/v2/interfaces/tap
 
-// VxLAN tunnel
+# VxLAN tunnel
 /dump/vpp/v2/interfaces/vxlan
 
-// Af-Packet interface
+# Af-Packet interface
 /dump/vpp/v2/interfaces/afpacket
 ```
 
@@ -86,13 +88,13 @@ with interfaces in the default namespace:
 
 The support for bridge domains, FIB entries and cross connects:
 ```
-// Bridge domains
+# Bridge domains
 /dump/vpp/v2/bd
 
-// FIB entries
+# FIB entries
 /dump/vpp/v2/fib
 
-// Cross-connects
+# Cross-connects
 /dump/vpp/v2/xc
 ```
 
@@ -100,16 +102,16 @@ The support for bridge domains, FIB entries and cross connects:
 
 ARPs, proxy ARP interfaces/ranges and static routes exposed via REST:
 ```
-// Routes
+# Routes
 /dump/vpp/v2/routes
 
-// ARPs
+# ARPs
 /dump/vpp/v2/arps
 
-// Proxy ARP interfaces
+# Proxy ARP interfaces
 dump/vpp/v2/proxyarp/interfaces
 
-// Proxy ARP ranges
+# Proxy ARP ranges
 /dump/vpp/v2/proxyarp/ranges
 ```
 
@@ -117,10 +119,10 @@ dump/vpp/v2/proxyarp/interfaces
 
 The Linux ARPs and routes exposed via REST:
 ```
-// Linux routes
+# Linux routes
 /dump/linux/v2/routes
 
-// Linux ARPs
+# Linux ARPs
 /dump/linux/v2/arps
 ```
 
@@ -128,13 +130,13 @@ The Linux ARPs and routes exposed via REST:
 
 The REST plugin allows to dump NAT44 global configuration, DNAT configuration or both of them together:
 ```
-// REST path of a NAT
+# REST path of a NAT
 /dump/vpp/v2/nat
 
-// Global NAT config
+# Global NAT config
 /dump/vpp/v2/nat/global
 
-// DNAT configurations
+# DNAT configurations
 /dump/vpp/v2/nat/dnat
 ```
 
