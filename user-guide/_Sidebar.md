@@ -14,15 +14,15 @@
 - [Key-value datastore](KV-Store).
 
 #### Agent plugins
-- Clientv2
+- [Clientv2](Clientv2)
 - [REST API](REST)
-- GRPC
+- [GRPC](GRPC)
 - Configurator  
 - Orchestrator
 - [KV Scheduler](KVScheduler)
   - [Implement your own KV Descriptor](Implementing-your-own-KVDescriptor) guide
-- GoVPP mux
-- Telemetry
+- [GoVPP mux](Govppmux)
+- [Telemetry](Telemetry)
 
 #### VPP Plugins
 - [Access Lists](ACL-plugin)
@@ -35,9 +35,9 @@
 - STN plugin
 
 #### Linux plugins
-- Linux Interfaces
-- Linux L3 plugin
-- Namespaces
+- [Linux Interfaces](Linux-Interface-plugin)
+- [Linux L3 plugin](Linux-L3)
+- [Namespaces](Namespaces-plugin)
   
 #### Utilities and examples    
 - [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md) 
