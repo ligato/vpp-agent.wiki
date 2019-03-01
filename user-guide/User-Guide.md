@@ -27,15 +27,15 @@ Welcome to the vpp-agent user guide.
     - [Clientv2](Clientv2)
     - [REST API](REST)
     - [GRPC](GRPC)
-  * Managing data flow and synchronization:
+  * Managing the data flow and synchronization:
     - Configurator  
     - Orchestrator
     - [KV Scheduler](KVScheduler)
       * [Implement your own KV Descriptor](Implementing-your-own-KVDescriptor) // more fitting to the development guide
   * Providing the VPP connection:
-    - GoVPP mux
+    - [GoVPP mux](Govppmux)
   * Collecting and exporting the VPP statistics:
-    - Telemetry
+    - [Telemetry](Telemetry)
 
 ## Utilities and examples    
 - The [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md) to test the vpp-agent with pre-prepared configuration data.
