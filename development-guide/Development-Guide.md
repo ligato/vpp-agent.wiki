@@ -1,5 +1,7 @@
 ### Table of Contents
 
+Note: to learn about the vpp-agent concepts, plugins and configuration refer to the [user guide](../user-guide/User-Guide)
+
 - [Merging Pull Requests](#merging-pull-requests)
 - [Defining Protobuf Models](#defining-protobuf-models)
 
