@@ -24,7 +24,7 @@ Welcome to the vpp-agent user guide.
   * [Namespaces](Namespace-plugin)
 - Other vpp-agent plugins:
   * Providing northbound access:
-    - Clientv2
+    - [Clientv2](Clientv2)
     - [REST API](REST)
     - [GRPC](GRPC)
   * Managing data flow and synchronization:
