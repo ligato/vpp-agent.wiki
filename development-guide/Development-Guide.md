@@ -1,6 +1,6 @@
 ### Table of Contents
 
-Note: to learn about the vpp-agent concepts, plugins and configuration refer to the [user guide](../user-guide/User-Guide.md)
+Note: to learn about the vpp-agent concepts, plugins and configuration refer to the [user guide](https://github.com/ligato/vpp-agent/wiki/user-guide)
 
 - [Merging Pull Requests](#merging-pull-requests)
 - [Defining Protobuf Models](#defining-protobuf-models)
