@@ -184,7 +184,7 @@ This page lists all models from northbound API that are implemented in the vpp-a
 - each model type should register some kind of model specification to central place to allow universal generation of model keys
 - resync should just be an option for writing(setting) configuration, since it does not differ from change that much
 - it should be possible to define new type of interface outside of interface plugin
-- interface plugin should be mandatory for both linux/vpp
+- interface plugin should be mandatory for both Linux/vpp
 
 #  <a name="proposal">Proposal</a>
 
@@ -212,7 +212,7 @@ along with model key in generic _Model_ definition.
   and not needing for classification
 
 ## Module
-- module represents group of models (e.g. vpp, linux)
+- module represents group of models (e.g. vpp, Linux)
 - all support modules can be listed from NB
 
 ## Instance data

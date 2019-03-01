@@ -20,8 +20,8 @@ Welcome to the vpp-agent user guide.
   * STN plugin
 - Plugins managing the Linux configuration:
   * [Linux Interfaces](Linux-Interface-plugin)
-  * Linux L3 plugin
-  * Namespaces
+  * [Linux L3 plugin](Linux-L3)
+  * [Namespaces](Namespace-plugin)
 - Other vpp-agent plugins:
   * Providing northbound access:
     - Clientv2

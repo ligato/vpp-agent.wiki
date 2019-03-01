@@ -69,7 +69,7 @@ Execution command to start the agent:
 sudo docker run -it --name vpp_agent --privileged --rm prod_vpp_agent bash
 ```
 
-Note that the Agent is executed in `privileged` mode. Several Agent operations (like Linux namespace handling) require permissions on target host instance. Running in non-privileged mode may cause Agent to fail to start (more information //TODO add a link to the Linux plugin turn off guide)
+Note that the Agent is executed in `privileged` mode. Several Agent operations (like Linux namespace handling) require permissions on target host instance. Running in non-privileged mode may cause Agent to fail to start ([more information here](https://github.com/ligato/vpp-agent/wiki/Linux-Interface-plugin)).
 
 Open another terminal:
 ```

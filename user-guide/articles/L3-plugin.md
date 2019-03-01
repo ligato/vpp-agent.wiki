@@ -2,7 +2,7 @@
 
 **Written for: v2.0-vpp18.10**
 
-The VPP L3 plugin is capable of configuring **ARP** entries (including **proxy ARP**), **VPP routes** and **IP neighbor** feature. The L2 plugin is dependent on [interface plugin](VPP-Interface-plugin.md) in many aspects since several configuration items require the interface to be already present.
+The VPP L3 plugin is capable of configuring **ARP** entries (including **proxy ARP**), **VPP routes** and **IP neighbor** feature. The L3 plugin is dependent on [interface plugin](VPP-Interface-plugin.md) in many aspects since several configuration items require the interface to be already present.
 
 - [ARP entries](#arps)
   * [Model](#arpmodel)

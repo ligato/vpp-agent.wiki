@@ -1,6 +1,6 @@
 # Linux interface plugin
 
-The linux interface plugin is a base plugin managing unix-based host OS interfaces. Currently it only supports interfaces of type vETH and TAP, since these interface types mostly serve as counterparts to VPP interfaces. 
+The Linux interface plugin is a base plugin managing unix-based host OS interfaces. Currently it only supports interfaces of type vETH and TAP, since these interface types mostly serve as counterparts to VPP interfaces. 
 
 The plugin also watches interface changes but only supported types are considered relevant. The difference between the VPP and Linux interface plugin is that the Linux plugin does not remove any "redundant" (in terms of agent) configuration and leaves it intact. Instead, the plugin holds state of all vETH and TAP interfaces present in the default namespace.
 
@@ -9,8 +9,8 @@ Namespaces are also supported, however they are handled by a different plugin. I
 The vpp-agent uses external library to fetch data about OS interfaces and manage them.  
 
 * [Model](#ifs-model)
-- [Veth](#ifs-veth)
-- [TAP](#ifs-tap)
+  - [Veth](#ifs-veth)
+  - [TAP](#ifs-tap)
 * [Configuration](#ifs-config)
 * [Limitations](#ifs-limit)
 * [Disable the Linux plugin](#ifs-disable)  
@@ -35,13 +35,13 @@ The VETH interface is in the vpp-agent used as an target for the VPP af-packet i
 
 The TAP interface is a virtual network kernel interface which simulates a link-layer device. TAP interfaces are not directly created by the vpp-agent - they are automatically put to the host OD default namespace by the VPP after the VPP TAP interface is created. The [VPP interface plugin model](VPP-Interface-plugin) for TAPs defines a special field used to define the host name of the Linux TAP interface created.
  
-After that, the linux interface can be modified by the linux plugin - IP or MAC address can be set, or the interface can be moved to different namespace.
+After that, the Linux interface can be modified by the linux plugin - IP or MAC address can be set, or the interface can be moved to different namespace.
  
-The linux tap delete means that the interface is reverted to the original state, all configured fields are stripped and it is moved back to default namespace. The interface disappears when its VPP counterpart is removed. 
+The Linux tap delete means that the interface is reverted to the original state, all configured fields are stripped and it is moved back to default namespace. The interface disappears when its VPP counterpart is removed. 
 
 #### <a name="ifs-config">Configuration</a>
 
-How to configure an linux interface:
+How to configure an Linux interface:
 
 Key:
 ```
@@ -118,18 +118,18 @@ Tap interface:
 Use `etcdctl` to put both compacted interface key-value entries:
 ```bash
 # VETH1
-etcdctl put config/linux/interfaces/v2/interface/veth1 {"name":"veth1","type":"VETH","namespace":{"type":"NSID","reference":"ns1"},"enabled":true,"ip_addresses":["192.168.22.1/24","10.0.2.2/24"],"phys_address":"D2:74:8C:12:67:D2","mtu":1500,"veth":{"peer_if_name":"veth2"}}
+etcdctl put config/linux/interfaces/v2/interface/veth1 '{"name":"veth1","type":"VETH","namespace":{"type":"NSID","reference":"ns1"},"enabled":true,"ip_addresses":["192.168.22.1/24","10.0.2.2/24"],"phys_address":"D2:74:8C:12:67:D2","mtu":1500,"veth":{"peer_if_name":"veth2"}}'
 
 # VETH 2
-etcdctl put config/linux/interfaces/v2/interface/veth2 {"name":"veth2","type":"VETH","namespace":{"type":"NSID","reference":"ns2"},"enabled":true,"ip_addresses":["192.168.22.5/24"],"phys_address":"92:C7:42:67:AB:CD","mtu":1500,"veth":{"peer_if_name":"veth1"}}
+etcdctl put config/linux/interfaces/v2/interface/veth2 '{"name":"veth2","type":"VETH","namespace":{"type":"NSID","reference":"ns2"},"enabled":true,"ip_addresses":["192.168.22.5/24"],"phys_address":"92:C7:42:67:AB:CD","mtu":1500,"veth":{"peer_if_name":"veth1"}}'
 
 # TAP
-etcdctl put config/linux/interfaces/v2/interface/tap1 {"name":"tap1","type":"TAP_TO_VPP","namespace":{"type":"NSID","reference":"ns2"},"host_if_name":"tap-host","enabled":true,"ip_addresses":["172.52.45.127/24"],"phys_address":"BC:FE:E9:5E:07:04","mtu":1500,"tap":{"vpp_tap_if_name":"tap-host"}}
+etcdctl put config/linux/interfaces/v2/interface/tap1 '{"name":"tap1","type":"TAP_TO_VPP","namespace":{"type":"NSID","reference":"ns2"},"host_if_name":"tap-host","enabled":true,"ip_addresses":["172.52.45.127/24"],"phys_address":"BC:FE:E9:5E:07:04","mtu":1500,"tap":{"vpp_tap_if_name":"tap-host"}}'
 ```
 
 **2. Using REST:**
 
-The REST currently supports only retrieval of the existing configuration. The following command can be used to read all linux interfaces via cURL:
+The REST currently supports only retrieval of the existing configuration. The following command can be used to read all Linux interfaces via cURL:
 
 ```bash
 curl -X GET http://localhost:9191/dump/linux/v2/interfaces
@@ -168,7 +168,7 @@ import (
 )
 
 config := &configurator.Config{
-		LiunuxConfig: &linux.ConfigData{
+		LinuxConfig: &linux.ConfigData{
 			Interfaces: []*interfaces.Interface{
 				memoryInterface,
 			},
@@ -193,4 +193,4 @@ The linux plugin namespace management requires docker ran in the privileged mode
 
 #### <a name="ifs-disable">Disable the Linux plugin</a>
 
-Use the linux config file for interfaces and for l3 plugin and set `disabled` na `true` (both of them must be disabled).
+Use the Linux config file for interfaces and for l3 plugin and set `disabled` na `true` (both of them must be disabled).

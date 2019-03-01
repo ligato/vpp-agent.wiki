@@ -169,20 +169,20 @@ The implementation of the control plane for the VPP STN (Steal the NIC)
 
 **Linux Interface plugin**
 
-More in: linux if plugin  //TODO
+More in: [linux-if-plugin](Linux-Interface-plugin)
 
 The Linux interface plugin processes Linux interfaces related to the adjacent VPP configuration (VEth, TAPv2). Virtual Ethernet interfaces
 can be directly created by the Agent.
 
 **Linux L3 plugin**
 
-More in: linux-l3-plugin //TODO
+More in: [linux-l3-plugin](Linux-L3)
 
 The Linux L3 plugin can be used to configure Linux routes or ARPs. 
 
 **Namespace plugin**
 
-More in: ns-plugin //TODO
+More in: [ns-plugin](Namespace-plugin.)
 
 The namespace plugin is a helper plugin tied with the Linux interface/l3 plugins. It manages namespaces in terms of Linux (named namespace) or as a microservice in the container-based environment.  
 
