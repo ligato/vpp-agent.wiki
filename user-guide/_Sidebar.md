@@ -37,7 +37,7 @@
 #### Linux plugins
 - [Linux Interfaces](Linux-Interface-plugin)
 - [Linux L3 plugin](Linux-L3)
-- [Namespaces](Namespaces-plugin)
+- [Namespaces](Namespace-plugin)
   
 #### Utilities and examples    
 - [VPP-Agent-ctl](https://github.com/ligato/vpp-agent/blob/master/cmd/vpp-agent-ctl/README.md) 
