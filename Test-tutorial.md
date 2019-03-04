@@ -56,7 +56,7 @@ Configure Environment
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
 ### Mostly used in test
-This part make snapshots ETCD. This is needed for better debugging tests and finding bugs.
+* This part make snapshots ETCD. This is needed for better debugging tests and finding bugs.
 
 ```
 TestSetup
@@ -66,7 +66,10 @@ TestTeardown
     Make Datastore Snapshots    ${TEST_NAME}_test_teardown
 ```
 
-
+* Wait until, used if can be needed wait for configuration
+```
+Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    
+```
 
 
 
