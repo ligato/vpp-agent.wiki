@@ -66,7 +66,7 @@ TestTeardown
     Make Datastore Snapshots    ${TEST_NAME}_test_teardown
 ```
 
-* Wait until, used if can be needed wait for configuration
+* "Wait until Keyword" is used if can be needed wait for configuration
 ```
 Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    
 ```
