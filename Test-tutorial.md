@@ -1,8 +1,6 @@
 This page contains information how to do integration tests for VPP Agent.
 
-# How to write test
-
-## <a name="htrtl">How to run tests locally</a>
+**# How to write test**
 
 The following text describes how to run robot test suites (locally or in any other environment).
 
