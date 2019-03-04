@@ -35,7 +35,7 @@ Test Setup        TestSetup
 Test Teardown     TestTeardown
 ```
 
-All libraries:
+If you need add another libraries, then you add lib in to -All libraries:
 ```
 ../vpp-agent/tests/robot/libraries/all_libs.robot
 ```
