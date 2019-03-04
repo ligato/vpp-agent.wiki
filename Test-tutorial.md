@@ -35,6 +35,11 @@ Test Setup        TestSetup
 Test Teardown     TestTeardown
 ```
 
+All libraries:
+```
+../vpp-agent/tests/robot/libraries/all_libs.robot
+```
+
 ### Core part of test
 Configuring test enviroment
 
