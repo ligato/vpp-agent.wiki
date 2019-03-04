@@ -9,6 +9,56 @@ The following text describes how to write robot test suites (locally or in any o
 git clone https://github.com/ligato/vpp-agent.git
 ```
 
+### Crete file
+you need create file in(choose crud, crudIPv6, traffic, tafficIPv6, ...):
+../vpp-agent/tests/robot/.../testname.robot
+
+### Setup test
+
+If you have created file, you need define(libraries, resources, variables, tags):
+```
+Library      OperatingSystem
+Library      Collections
+resorces
+Resource     ../../variables/${VARIABLES}_variables.robot
+Resource     ../../libraries/all_libs.robot
+*** Variables ***
+...
+
+Force Tags        crud     IPv6    #(ExpectedFailure, traffic, misc, sfc)
+
+Suite Setup       Testsuite Setup
+Suite Teardown    Suite Cleanup
+Test Setup        TestSetup
+Test Teardown     TestTeardown
+```
+
+### Core part of test
+Configuring test enviroment
+
+```
+Configure Environment
+    [Tags]    setup
+    Configure Environment 8
+```
+
+Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
+
+### Mostly used in test
+This part make snapshots ETCD. This is needed for better debugging tests and finding bugs.
+
+```
+TestSetup
+    Make Datastore Snapshots    ${TEST_NAME}_test_setup
+
+TestTeardown
+    Make Datastore Snapshots    ${TEST_NAME}_test_teardown
+```
+
+
+
+
+
 sdfdssdfsdf
   - required: python, robotframework, docker
 
