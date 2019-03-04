@@ -2,9 +2,14 @@ This page contains information how to do integration tests for VPP Agent.
 
 # How to write test
 
-The following text describes how to run robot test suites (locally or in any other environment).
+The following text describes how to write robot test suites (locally or in any other environment).
 
-### VM(s) -ubuntu:
+### Clone git vpp-agent:
+```
+git clone https://github.com/ligato/vpp-agent.git
+```
+
+sdfdssdfsdf
   - required: python, robotframework, docker
 
   - install Docker CE: https://docs.docker.com/install/linux/docker-ce/ubuntu/#prerequisites
@@ -23,5 +28,3 @@ sudo pip install robotframework-sshlibrary
 sudo pip install -U robotframework-requests
 sudo pip install --upgrade robotframework-httplibrary
 ```
-Clone git vpp-agent:
-git clone https://github.com/ligato/vpp-agent.git
