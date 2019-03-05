@@ -60,8 +60,8 @@ Configure Environment
 
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
- - Mostly used in test
-* This part make snapshots ETCD. This is needed for better debugging tests and finding bugs.
+
+ - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
 ```
 TestSetup
