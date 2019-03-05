@@ -24,7 +24,7 @@ Example:
 If you have created file, you need define(libraries, resources, tags, variables).
 - Base used library is "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
  - Resources are defined [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/resources). 
- - Tags are used to right run job on our Jenkins.
+ - Tags are used to skip tests or mark them as non-critical.
  - Example:
 ```
 Library      OperatingSystem
@@ -81,7 +81,7 @@ Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}
 
   - CRUD test example:
 
-```
+>```robot
 *** Settings ***
 Library      OperatingSystem
 #Library      RequestsLibrary
@@ -208,4 +208,4 @@ TestTeardown
 #Suite Cleanup
 #    #Stop SFC Controller Container
 #    Testsuite Teardown
-```
+>```robot
