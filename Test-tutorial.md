@@ -26,7 +26,7 @@ If you have created file, you need define(libraries, resources, tags, variables)
  - Resources are defined [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/resources). 
  - Tags are used to skip tests or mark them as non-critical.
  - Example:
-```
+```robot
 Library      OperatingSystem
 Library      Collections
 
@@ -52,7 +52,7 @@ If you need add another libraries, then you add lib in to -All libraries:
 ### Core part of test
  - Configuring test enviroment
 
-```
+```robot
 Configure Environment
     [Tags]    setup
     Configure Environment 1
@@ -83,7 +83,7 @@ Configure Environment
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
-```
+```robot
 TestSetup
     Make Datastore Snapshots    ${TEST_NAME}_test_setup
 
@@ -92,8 +92,8 @@ TestTeardown
 ```
 
 * "Wait until Keyword" is used if can be needed wait for configuration
-```
-Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    
+```robot
+Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
 ```
 
 
