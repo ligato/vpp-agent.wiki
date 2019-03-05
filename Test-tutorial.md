@@ -21,11 +21,13 @@ Example:
 
 ### Setup test
 
-If you have created file, you need define(libraries, resources, tags, variables):
+If you have created file, you need define(libraries, resources, tags, variables).
+Base used library is "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "Collections".
+Example:
 ```
 Library      OperatingSystem
 Library      Collections
-resorces
+
 Resource     ../../variables/${VARIABLES}_variables.robot
 Resource     ../../libraries/all_libs.robot
 
