@@ -12,7 +12,7 @@ git clone https://github.com/ligato/vpp-agent.git
 ### Crete file
 you need create file:
 ```
-../tests/robot/.../testname.robot
+../testname.robot
 ```
 Example:
 ```
