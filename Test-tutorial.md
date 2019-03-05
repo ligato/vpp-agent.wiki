@@ -83,6 +83,15 @@ Configure Environment
     Set Suite Variable          ${DATA_FOLDER}
     Configure Environment 2        acl_basic.conf
 ```
+ - Docker container keywords: Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
+ are here:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/docker.robot
+```
+ - Get, Put, keywords for read, write into ETCD:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/etcdctl.robot
+```
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
