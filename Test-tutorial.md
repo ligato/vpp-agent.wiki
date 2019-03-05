@@ -21,15 +21,13 @@ Example:
 
 ### Setup test
 
-If you have created file, you need define(libraries, resources, variables, tags):
+If you have created file, you need define(libraries, resources, tags, variables):
 ```
 Library      OperatingSystem
 Library      Collections
 resorces
 Resource     ../../variables/${VARIABLES}_variables.robot
 Resource     ../../libraries/all_libs.robot
-*** Variables ***
-...
 
 Force Tags        crud     IPv6    #(ExpectedFailure, traffic, misc, sfc)
 
@@ -37,6 +35,9 @@ Suite Setup       Testsuite Setup
 Suite Teardown    Suite Cleanup
 Test Setup        TestSetup
 Test Teardown     TestTeardown
+
+*** Variables ***
+...
 ```
 
 If you need add another libraries, then you add lib in to -All libraries:
