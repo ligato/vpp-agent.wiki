@@ -50,7 +50,7 @@ If you need add another libraries, then you add lib in to -All libraries:
 ```
 
 ### Core part of test
-Configuring test enviroment
+ - Configuring test enviroment
 
 ```
 Configure Environment
@@ -60,7 +60,7 @@ Configure Environment
 
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
-### Mostly used in test
+ - Mostly used in test
 * This part make snapshots ETCD. This is needed for better debugging tests and finding bugs.
 
 ```
