@@ -55,7 +55,19 @@ If you need add another libraries, then you add lib in to -All libraries:
 ```
 Configure Environment
     [Tags]    setup
-    Configure Environment 8
+    Configure Environment 1
+```
+
+ - Configuration keyword is based on add VPP nodes and run them:
+```robot
+Configure Environment 1
+    Add Agent VPP Node    agent_vpp_1
+    Add Agent VPP Node    agent_vpp_2
+    Execute In Container    agent_vpp_1    echo $MICROSERVICE_LABEL
+    Execute In Container    agent_vpp_2    echo $MICROSERVICE_LABEL
+    Execute In Container    agent_vpp_1    ls -al
+    Execute On Machine    docker    ${DOCKER_COMMAND} images
+    Execute On Machine    docker    ${DOCKER_COMMAND} ps -as
 ```
 
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
