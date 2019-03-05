@@ -60,6 +60,14 @@ Configure Environment
 
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
+ - Example specific configuration:	
+```robot
+Configure Environment
+    [Tags]    setup
+    ${DATA_FOLDER}=       Catenate     SEPARATOR=/       ${CURDIR}         ${TEST_DATA_FOLDER}
+    Set Suite Variable          ${DATA_FOLDER}
+    Configure Environment 2        acl_basic.conf
+```
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
@@ -84,8 +92,6 @@ Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}
 ```robot
 *** Settings ***
 Library      OperatingSystem
-#Library      RequestsLibrary
-#Library      SSHLibrary      timeout=60s
 Library      Collections
 
 Resource     ../../variables/${VARIABLES}_variables.robot
@@ -123,13 +129,6 @@ ${UP_STATE}=         up
 Configure Environment
     [Tags]    setup
     Configure Environment 1
-
-#Example specific configuration:	
-#Configure Environment
-#    [Tags]    setup
-#    ${DATA_FOLDER}=       Catenate     SEPARATOR=/       ${CURDIR}         ${TEST_DATA_FOLDER}
-#    Set Suite Variable          ${DATA_FOLDER}
-#    Configure Environment 2        acl_basic.conf
 
 Show Something Before Setup
     ${interfaces}=    vpp_term: Show Interfaces    agent_vpp_1
