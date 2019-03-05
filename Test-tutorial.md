@@ -23,7 +23,7 @@ Example:
 
 If you have created file, you need define(libraries, resources, tags, variables).
 - Base used library are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
- - Resources are defined [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/resources). 
+ - Resources are defined [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/libraries). 
  - Tags are used to skip tests or mark them as non-critical.
  - Example:
 ```robot
