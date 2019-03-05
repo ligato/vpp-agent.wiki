@@ -81,7 +81,7 @@ Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}
 
   - CRUD test example:
 
->```robot
+```robot
 *** Settings ***
 Library      OperatingSystem
 #Library      RequestsLibrary
@@ -208,4 +208,4 @@ TestTeardown
 #Suite Cleanup
 #    #Stop SFC Controller Container
 #    Testsuite Teardown
->```robot
+```robot
