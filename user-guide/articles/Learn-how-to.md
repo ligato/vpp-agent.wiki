@@ -164,16 +164,17 @@ In order to provide configuration from any KVDB (key-value database), the agent 
 
 More information about the KVDB: [KV-Store guide](KV-Store)
 
-**Example with the ETCD:**
+**Start the ETCD:**
 
-The ETCD server can be run in its own container on a local host as follows:
+The ETCD server is started in its own container on a local host. The command is as follows:
+
 ```
-sudo docker run -p 2379:2379 --name etcd --rm \
-    quay.io/coreos/etcd:v3.1.0 /usr/local/bin/etcd \
-    -advertise-client-urls http://0.0.0.0:2379 \
-    -listen-client-urls http://0.0.0.0:2379
+docker run -p 2379:2379 --name etcd --rm quay.io/coreos/etcd:v3.1.0 /usr/local/bin/etcd -advertise-client-urls http://0.0.0.0:2379 -listen-client-urls http://0.0.0.0:2379
 ```
-In the default docker environment, the ETCD server will be available on the IP `172.17.0.1` on port `2379`. Start the agent with ETCD plugin flag `--etcd-config` and provide a config file - default configuration is:
+
+The etcd docker image is downloaded (if does not exist already) and started, ready to serve requests. In the default docker environment, the ETCD server will be available on the IP `172.17.0.1` on port `2379`. The command above can be edited to get different version that `3.1.0`, or change the listen/advertise address. 
+
+The vpp-agent defines flag for the ETCD plugin `--etcd-config` which can be used to provide static config (most importantly what is the IP address of an ETCD enpodint(s)). The example configuration (and the default one):
 
 ```
 insecure-transport: true
@@ -182,25 +183,29 @@ endpoints:
  - "172.17.0.1:2379"
 ```
 
+Start the agent with the config flag (default path to .conf file is `/opt/vpp-agent/dev`):
+```
+vpp-agent --etcd-config=/opt/vpp-agent/dev/etcd.conf
+```
+
 **Example with Kafka:**
 
-Start the Kafka server in separate container:
+Kafka server is started in the separate contained. The command fetches the kafka container (if missing) and starts the Kafka server:
+
 ```
-sudo docker run -p 2181:2181 -p 9092:9092 --name kafka --rm \
- --env ADVERTISED_HOST=172.17.0.1 --env ADVERTISED_PORT=9092 spotify/kafka
+docker run -p 2181:2181 -p 9092:9092 --name kafka --rm --env ADVERTISED_HOST=172.17.0.1 --env ADVERTISED_PORT=9092 spotify/kafka
 ```
 
-Prepare .conf file as follows:
+The vpp-agent needs to know the IP address and port of the kafka server. This information is set via the config file, which is provided with flag `--kafka-conf`. The example config:
+
 ```
 addrs:
  - "172.17.0.1:9092"
 ```
 
-Start the Agent with the `--kafka-conf` flag. 
-
-The default directory for configuration files is `/opt/vpp-agent/dev/`. To start the Agent with both config files, use:
+Start the agent with the config flag (default path to .conf file is `/opt/vpp-agent/dev`): 
 ```
-vpp-agent --etcd-config=/opt/vpp-agent/dev/etcd.conf --kafka-config=/opt/vpp-agent/dev/kafka.conf
+vpp-agent --kafka-config=/opt/vpp-agent/dev/kafka.conf
 ```
 
 ### <a name="htuma">How to use multiple Agents<a>
