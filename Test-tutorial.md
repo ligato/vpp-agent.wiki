@@ -69,7 +69,10 @@ Configure Environment 1
     Execute On Machine    docker    ${DOCKER_COMMAND} images
     Execute On Machine    docker    ${DOCKER_COMMAND} ps -as
 ```
-
+ - Mostly used configurations:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/configurations.robot
+```
 Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
  - Example specific configuration:	
