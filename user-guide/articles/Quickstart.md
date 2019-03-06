@@ -41,7 +41,7 @@ docker pull ligato/vpp-agent
 or for the development image:
 
 ```bash
-docker push ligato/dev-vpp-agent:dev
+docker pull ligato/dev-vpp-agent:dev
 ```
 
 The command `docker images` shows us that the image exists:
