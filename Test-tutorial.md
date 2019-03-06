@@ -194,25 +194,25 @@ Configure Environment
 Show Something Before Setup
     ${interfaces}=    vpp_term: Show Interfaces    agent_vpp_1
 
-Add Something Interface
+Add Something
     vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1}
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1}    ip=${IP_TAP1}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
 
-Check Something Interface Is Created
+Check Something Is Created
     ${interfaces}=       vat_term: Interfaces Dump    node=agent_vpp_1
     Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Is Created    node=agent_vpp_1    mac=${MAC_TAP1}
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
 
-Add Something_Other Interface
+Add Something_Other
     Sleep     5
 
-Check Something_Other Interface Is Created
+Check Something_Other Is Created
     No Operation
 
 Check Something Is Still Configured
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
 
-Update Something Interface
+Update Something
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1_2}    ip=${IP_TAP1_2}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
 
 Check Something Is Created
