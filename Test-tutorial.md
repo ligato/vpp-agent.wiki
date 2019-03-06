@@ -103,6 +103,14 @@ Inside are keywords for create, delete or read interfaces and interface status. 
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/pretty_keywords.robot
 ```
+ - Keyword used for Open SSH Connection, Testsuite Setup, Test Setup, Testsuite Teardown, Test Teardown, Logs, Datastore, Dump, Snapshots:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/setup-teardown.robot
+```
+ - SSH - Execute On Machine, Write To Machine:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/ssh.robot
+```
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
