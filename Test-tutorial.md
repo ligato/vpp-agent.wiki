@@ -111,15 +111,15 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/setup-tear
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/ssh.robot
 ```
- - VAT terminal is used for check status interfaces, bridge domains, ... in docker. You read ("Write To Machine") from docker.
+ - VAT terminal keywords are used for check status interfaces, bridge domains, ... in docker. You read ("Write To Machine") from docker.
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vat_term.robot
 ```
- - Start, stop VPP(in docker) and write into VPP:
+ - Start, stop keywords for VPP(in docker) and write into VPP:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp.robot
 ```
- - Direct show (interfaces, acl, BD, route, DNAT,...), ping and other commands in VPP(not docker, inside VPP):
+ - Direct keywords to show (interfaces, acl, BD, route, DNAT,...), ping and other commands in VPP(not docker, inside VPP):
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.robot
 ```
