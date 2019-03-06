@@ -1,8 +1,13 @@
 This page is an overview of all keys supported for the VPP-Agent
 
-#Key overview
+# Key overview
 
-Key parts in `<>` must be set with the same value as in a model. The microservice label is set to `vpp1` in every mentioned key, but if different value is used, it needs to be replaced in the key as well.
+- [VPP keys](#vpp)
+- [Linux keys](#linux)
+
+Parts of the key in `<>` must be set with the same value as in a model. The microservice label is set to `vpp1` in every mentioned key, but if different value is used, it needs to be replaced in the key as well.
+
+### <a name="vpp">VPP keys</a>
 
 **Access control lists:**
 
@@ -29,15 +34,6 @@ Key:
 Key:
 ```
 /vnf-agent/vpp1/vpp/status/v2/interface/<name>
-```
-
-**Linux interfaces:**
-
-[Linux interface model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/interfaces/interface.proto)
-
-Key:
-```
-/vnf-agent/vpp1/config/linux/interfaces/v2/interface/<name>
 ```
 
 **Bridge domains:**
@@ -76,15 +72,6 @@ Key:
 /vnf-agent/vpp1/config/vpp/v2/arp/<interface>/<ip_address>
 ```
 
-**Linux ARP entries:**
-
-[Linu ARP model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/l3/arp.proto)
-
-Key:
-```
-/vnf-agent/vpp1/config/linux/l3/v2/arp/<interface>/<ip_address>
-```
-
 **VPP proxy ARP entries:**
 
 [Proxy ARP model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/l3/l3.proto)
@@ -101,15 +88,6 @@ Key (single for the entire proxy-arp configuration):
 Key (dst_network is with mask in format <ip>/<mask>, gw can be empty if not set):
 ```
 /vnf-agent/vpp1/config/vpp/v2/route/vrf/<vrf_id>/dst/<dst_network>/gw/<next_hop_addr>
-```
-
-**Linux routes:**
-
-[Linux route model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/l3/route.proto)
-
-Key (dst_network is with mask in format <ip>/<mask>):
-```
-/vnf-agent/vpp1/config/linux/l3/v2/route/<dst_network>/<outgoing_interface>
 ```
 
 **IP scan neighbor:**
@@ -184,5 +162,32 @@ Key:
 /vnf-agent/vpp1/config/vpp/stn/v2/rule/<interface>/ip/<ip_address>
 ```
 
+### <a name="linux">Linux keys</a>
 
+**Linux interfaces:**
+
+[Linux interface model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/interfaces/interface.proto)
+
+Key:
+```
+/vnf-agent/vpp1/config/linux/interfaces/v2/interface/<name>
+```
+
+**Linux ARP entries:**
+
+[Linu ARP model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/l3/arp.proto)
+
+Key:
+```
+/vnf-agent/vpp1/config/linux/l3/v2/arp/<interface>/<ip_address>
+```
+
+**Linux routes:**
+
+[Linux route model](https://github.com/ligato/vpp-agent/blob/master/api/models/linux/l3/route.proto)
+
+Key (dst_network is with mask in format <ip>/<mask>):
+```
+/vnf-agent/vpp1/config/linux/l3/v2/route/<dst_network>/<outgoing_interface>
+```
 
