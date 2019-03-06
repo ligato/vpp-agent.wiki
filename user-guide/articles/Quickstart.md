@@ -136,7 +136,7 @@ This section is divided into several parts:
 - how to obtain the status (stored in the ETCD) provided by the vpp-agent
 - how to connect to the VPP cli and verify the configuration 
 
-#### <a name="mangeconf">6.1 Configure the VPP using the vpp-agent</a>
+#### <a name="manageconf">6.1 Configure the VPP using the vpp-agent</a>
 
 In this step we configure a simple loopback interface with an IP address putting the key-value data to the ETCD:
 ```bash
