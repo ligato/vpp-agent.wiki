@@ -115,6 +115,18 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/ssh.robot
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vat_term.robot
 ```
+ - Start, stop VPP(in docker) and write into VPP:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp.robot
+```
+ - Direct show (interfaces, acl, BD, route, DNAT,...), ping and other commands in VPP(not docker, inside VPP):
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.robot
+```
+ - VXLAN keywords:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
+```
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
