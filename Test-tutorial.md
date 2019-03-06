@@ -93,6 +93,17 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/docker.rob
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/etcdctl.robot
 ```
 
+ - If you will use Linux interfaces and commands inside Linux for tests you need this library:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/linux.robot
+```
+Inside are keywords for create, delete or read interfaces and interface status. Also are there keyword for ping in tests(traffic tests).
+
+ - Most keywords for create, delete, update, show interfaces and routes in VPP-Agent are here:
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/pretty_keywords.robot
+```
+
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
 ```robot
