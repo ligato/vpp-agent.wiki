@@ -111,6 +111,10 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/setup-tear
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/ssh.robot
 ```
+ - VAT terminal is used for check status interfaces, bridge domains, ... in docker. You read ("Write To Machine") from docker.
+```
+https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vat_term.robot
+```
 
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
