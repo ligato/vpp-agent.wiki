@@ -50,8 +50,9 @@ If you need add another libraries, then you add lib in to -All libraries:
 ```
 
 ## Core part of test
- - Configuring test enviroment
+### Configuring test enviroment
 
+ - Base configuration:
 ```robot
 Configure Environment
     [Tags]    setup
@@ -84,7 +85,7 @@ Configure Environment
     Configure Environment 2        acl_basic.conf
 ```
 
-
+### Test Setup, Teardown
  - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
 
 ```robot
@@ -95,10 +96,6 @@ TestTeardown
     Make Datastore Snapshots    ${TEST_NAME}_test_teardown
 ```
 
-* "Wait until Keyword" is used if can be needed wait for configuration
-```robot
-Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
-```
 ## Keywords
  - Docker container keywords: Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
  are here:
@@ -143,6 +140,10 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.r
  - VXLAN keywords:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
+```
+ - "Wait until Keyword" is used if can be needed wait for configuration
+```robot
+Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
 ```
 
 ## Test examples
