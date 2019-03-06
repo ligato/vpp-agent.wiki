@@ -1,4 +1,4 @@
-This page describes how to use the VPP-Agent
+This page describes in more detail how to prepare and work with the vpp-agent.
 
 - [Set up your environment](#suye)
   - [Get the Docker image](#gtdimage)

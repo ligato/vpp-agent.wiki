@@ -2,7 +2,8 @@ Welcome to the vpp-agent user guide.
 
 ## The vpp-agent basics
 - Get the general [overview](Overview) of to learn what the vpp-agent is, what it can do and what components is it made of.
-- [Learn how to](Learn-how-to) prepare the environment for the vpp-agent and how to use it for the configuration.
+- Begin with the [quickstart guide](Quickstart) how to download, install and run the vpp-agent. 
+- [Learn more about how to](Learn-how-to) prepare the environment for the vpp-agent and how to use it for the configuration.
 
 ## The vpp-agent concepts
 - The plugin lifecycle.
