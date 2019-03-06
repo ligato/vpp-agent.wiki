@@ -78,7 +78,7 @@ Key (dst_network is with mask in format <ip>/<mask>, gw can be empty if not set)
 
 Key (single for the entire ip-scan-neighbor configuration):
 ```
- /vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings
+/vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings
 ```
 
 **[NAT global settings:](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/nat/nat.proto)**

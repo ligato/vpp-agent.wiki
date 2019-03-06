@@ -49,7 +49,7 @@ How to configure punt to host:
 
 Key (three fields need to be filled: L3 protocol, L4 protocol and port):
 ```
-/vnf-agent/vpp1/config/vpp/v2/tohost/l3/<l3-protocol>/l4/<l4-protocol>/port/<port>
+/vnf-agent/vpp1/config/vpp/v2/tohost/l3/<l3_protocol>/l4/<l4_protocol>/port/<port>
 ```  
 
 Example value:
@@ -150,7 +150,7 @@ How to configure IP redirect:
 
 Key: 
 ```
-/vnf-agent/vpp1/config/vpp/v2/ipredirect/l3/<L3_protocol>/tx/<tx_interface_name>
+/vnf-agent/vpp1/config/vpp/v2/ipredirect/l3/<l3_protocol>/tx/<tx_interface>
 ```
 
 Example value:

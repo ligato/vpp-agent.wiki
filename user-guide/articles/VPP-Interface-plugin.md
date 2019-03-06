@@ -115,7 +115,7 @@ How to configure an interface:
 
 Key:
 ```
-config/vpp/v2/interfaces/<name>
+/vnf-agent/vpp1/config/vpp/v2/interfaces/<name>
 ```
 
 Example value of common interface configuration, since loopback type does not use any type specific fields.

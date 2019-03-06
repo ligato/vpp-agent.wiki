@@ -31,7 +31,7 @@ How to configure Linux ARP entry:
 
 Key:
 ```
-/vnf-agent/vpp1/config/linux/v2/arp/<interface>/<ip-address>
+/vnf-agent/vpp1/config/linux/l3/v2/arp/<interface>/<ip_address>
 ```
 
 Example value:
@@ -117,7 +117,7 @@ How to configure a Linux Route:
 
 Key:
 ```
-/vnf-agent/vpp1/config/linux/l3/v2/route/<dst_network_ip>/<dst_network_mask>/<interface>
+/vnf-agent/vpp1/config/linux/l3/v2/route/<dst_network>/<outgoing_interface>
 ```
 
 Example configuration:

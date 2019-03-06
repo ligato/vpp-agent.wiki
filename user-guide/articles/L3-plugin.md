@@ -35,7 +35,7 @@ How to configure ARP table entry:
 
 Key:
 ```
-/vnf-agent/vpp1/config/vpp/v2/arp/<interface>/<ip-address>
+/vnf-agent/vpp1/config/vpp/v2/arp/<interface>/<ip_address>
 ```
 
 Example value:
@@ -130,6 +130,8 @@ The proxy ARP type is referred to `ProxyARP`.
 How to configure the proxy ARP:
 
 **1. Using a key-value database** put proto-modeled data under correct proxy ARP key to the KVDB. Note that only one key is defined for proxy ARP (there is no unique field as name, so all IP ranges and interfaces are grouped):
+
+Key:
 ```
 /vnf-agent/vpp1/config/vpp/v2/proxyarp-global/settings
 ```
@@ -242,7 +244,7 @@ How to configure a VPP route:
 
 Key (destination address is in format <ip>/<mask>, gateway is only IP address and does not need to be specified if not used in data. Also make sure the VRF matches the one in the model data - otherwise the value from key is being used):
 ```
-/vnf-agent/vpp1/config/vpp/v2/route/vrf/<vrf>/dst/<dst-network>/gw/<next-hop-address>
+/vnf-agent/vpp1/config/vpp/v2/route/vrf/<vrf_id>/dst/<dst_network>/gw/<next_hop_addr>
 ```
 
 Example data (intra-VRF route):
@@ -347,6 +349,8 @@ The [model](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/l3/l3
 How to set IP scan neighbor feature:
 
 **1. Using a key-value database** put the proto-modeled data with the correct key to the database. The key is global (as for proxy ARP) - it means only one can be present in the KVDB at a time.
+
+Key:
 ```
 /vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings
 ``` 

@@ -45,7 +45,7 @@ How to configure an Linux interface:
 
 Key:
 ```
-config/linux/interfaces/v2/interface/<name>
+/vnf-agent/vpp1/config/linux/interfaces/v2/interface/<name>
 ```
 
 Example configuration for VETH. Keep in mind that two interfaces must be defined with correct peer name:

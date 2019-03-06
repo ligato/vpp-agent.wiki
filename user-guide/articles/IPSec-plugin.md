@@ -41,7 +41,7 @@ How to configure the security policy database:
 
 Key:
 ```
-/vnf-agent/vpp1/config/vpp/ipsec/v2/spd/<spd-index>
+/vnf-agent/vpp1/config/vpp/ipsec/v2/spd/<index>
 ```
 
 Example value:
@@ -157,7 +157,7 @@ Security association is defined in the common IPSec [model](https://github.com/l
 
 Key format:
 ```
-vpp/config/v2/ipsec/sa/<index>
+/vnf-agent/vpp1/config/vpp/ipsec/v2/sa/<index>
 ```
 
 The SA uses the same indexing system as SPD. The index is a user-defined unique identifier of the security association in `uint32` range. Similarly to SPD, the SA index is also defined as `string` type field in the model but can be set only to numerical values. Attempt to set other values causes processing errors.

@@ -37,7 +37,7 @@ How to configure a bridge domain:
 
 Key:
 ```
-"/vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/<name>"
+/vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/<name>
 ```
 
 Example value:
@@ -174,7 +174,7 @@ How to configure a FIB:
 
 Key (composed from the bridge domain name and a MAC address as unique identifier):
 ```
-/vnf-agent/vpp1/config/vpp/l2/v2/fib/<bridge-domain-name>/mac/<physical-address>
+/vnf-agent/vpp1/config/vpp/l2/v2/fib/<bridge_domain>/mac/<phys_address>
 ```
 
 Example value:
@@ -266,7 +266,7 @@ How to configure cross-connect:
 
 Key (note that the interface is the receive interface):
 ```
-/vnf-agent/vpp1/config/vpp/l2/v2/xconnect/tap1
+/vnf-agent/vpp1/config/vpp/l2/v2/xconnect/<receive-interface>
 ```
 
 Example value:
