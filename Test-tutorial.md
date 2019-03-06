@@ -33,7 +33,7 @@ Library      Collections
 Resource     ../../variables/${VARIABLES}_variables.robot
 Resource     ../../libraries/all_libs.robot
 
-Force Tags        crud     IPv6    #(ExpectedFailure, traffic, misc, sfc)
+Force Tags        crud     IPv4    #(ExpectedFailure, IPv6, traffic, misc, sfc)
 
 Suite Setup       Testsuite Setup
 Suite Teardown    Suite Cleanup
@@ -133,7 +133,7 @@ Resource     ../../variables/${VARIABLES}_variables.robot
 
 Resource     ../../libraries/all_libs.robot
 
-Force Tags        crud     IPv6
+Force Tags        crud     IPv4
 Suite Setup       Testsuite Setup
 Suite Teardown    Suite Cleanup
 Test Setup        TestSetup
