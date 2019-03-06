@@ -1,12 +1,14 @@
 This page is a quickstart how-to guide for the vpp-agent
 
-# Quickstart guide 
+# Vpp-agent quickstart guide 
 
 You will learn how to:
 - install the vpp-agent
 - install and use the ETCD and Kafka
 - run the vpp-agent container
 - interact with the vpp-agent
+
+Table of content:
 
 - [1. Prerequisites](#prerequisites)
 - [2. Get the agent image from the dockerhub](#image)
