@@ -12,7 +12,10 @@ This page describes in more detail how to prepare and work with the vpp-agent.
 
 # <a name="suye">Set up your environment</a>
 
-Options are to get prepared docker image, build the image locally or build the VPP-Agent with the VPP locally without the image. 
+Options are:
+ * get pre-prepared docker image from the dockerhub
+ * build the image locally 
+ * build the VPP-Agent with the VPP locally without the image
 
 ## <a name="gtdimage">Get the Docker image</a>
 
