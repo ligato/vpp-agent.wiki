@@ -19,7 +19,7 @@ Example:
 ../tests/robot/suites/crud/acl_crud.robot
 ```
 
-### Setup test
+## Setup test
 
 If you have created file, you need define(libraries, resources, tags, variables).
 - Base used library are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
@@ -49,7 +49,7 @@ If you need add another libraries, then you add lib in to -All libraries:
 ../vpp-agent/tests/robot/libraries/all_libs.robot
 ```
 
-### Core part of test
+## Core part of test
  - Configuring test enviroment
 
 ```robot
@@ -83,6 +83,23 @@ Configure Environment
     Set Suite Variable          ${DATA_FOLDER}
     Configure Environment 2        acl_basic.conf
 ```
+
+
+ - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
+
+```robot
+TestSetup
+    Make Datastore Snapshots    ${TEST_NAME}_test_setup
+
+TestTeardown
+    Make Datastore Snapshots    ${TEST_NAME}_test_teardown
+```
+
+* "Wait until Keyword" is used if can be needed wait for configuration
+```robot
+Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
+```
+## Keywords
  - Docker container keywords: Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
  are here:
 ```
@@ -127,22 +144,6 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.r
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
 ```
-
- - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
-
-```robot
-TestSetup
-    Make Datastore Snapshots    ${TEST_NAME}_test_setup
-
-TestTeardown
-    Make Datastore Snapshots    ${TEST_NAME}_test_teardown
-```
-
-* "Wait until Keyword" is used if can be needed wait for configuration
-```robot
-Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
-```
-
 
 ## Test examples
 
