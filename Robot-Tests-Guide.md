@@ -1,13 +1,13 @@
-This page contains information how to do integration tests for VPP Agent.
+This page contains how to guide for writing custom integration tests using VPP Agent's libraries for Robot framework.
 
-# How to write test
+### Table of contents
+
+- aaa
+- bbb
+
+## How to write test
 
 The following text describes how to write robot test suites (locally or in any other environment).
-
-### Clone git vpp-agent:
-```
-git clone https://github.com/ligato/vpp-agent.git
-```
 
 ### Crete file
 you need create file:
