@@ -99,7 +99,18 @@ TestTeardown
 ### Test body
 Test cases are based on usage keywords from our libraries.
 After configuration and setup setup and teardown you can start with testing.
-First step is good check if isn't configure in 
+First step is good check if isn't something configured.
+```robot
+Show Something Before Setup
+    ${interfaces}=    vpp_term: Show Interfaces    agent_vpp_1
+```
+This only show configuration. You can use keyword with compare output, or check if is empty(used in next step- Interface Not Exists).
+Next step is configure something(in example interface):
+```robot
+Add Something
+    vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1}
+    Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1}    ip=${IP_TAP1}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
+```
 
 
 # Reference guide
