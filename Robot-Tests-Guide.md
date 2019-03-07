@@ -112,6 +112,75 @@ Add Something
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1}    ip=${IP_TAP1}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
 ```
 
+Every configuration must be chcecked(somethimes need wait, use Wait Until keyword):
+```robot
+Check Something Is Created
+    ${interfaces}=       vat_term: Interfaces Dump    node=agent_vpp_1
+    Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Is Created    node=agent_vpp_1    mac=${MAC_TAP1}
+    ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
+```
+Always is good add other configuration from same thing and check if is created(delete "No Operation" and use same configuration from "Add Something" and "Check Something Is Created". You need only change interface name, mac, ip):
+```robot
+Add Something_Other
+    No Operation
+
+Check Something_Other Is Created
+    No Operation
+```
+
+After this you need chceck if first thing(interface) is still configured and without fail:
+```robot
+Check Something Is Still Configured
+    ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
+```
+In CRUD test is needed try update configured data and check it:
+```robot
+Update Something
+    Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1_2}    ip=${IP_TAP1_2}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
+
+Check Something Is Created
+    Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Is Created    node=agent_vpp_1    mac=${MAC_TAP1_2}
+    ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1_2}    ipv4=${IP_TAP1_2}/${PREFIX}    state=${UP_STATE}
+```
+
+
+```robot
+Check Something_Other Has Not Changed
+    No Operation
+```
+
+```robot
+Delete Something
+    Delete VPP Interface    agent_vpp_1    ${NAME_TAP1}
+```
+
+```robot
+Check Something Has Been Deleted
+    Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1_2}
+```
+
+```
+Check Something_Other Is Still Configured
+    No Operation
+```
+
+This part could you help with debugging:
+```robot
+Show Interfaces And Other Objects After Setup
+    vpp_term: Show Interfaces    agent_vpp_1
+    Write To Machine    agent_vpp_1_term    show int addr
+    Write To Machine    agent_vpp_1_term    show h
+    Write To Machine    agent_vpp_1_term    show br
+    Write To Machine    agent_vpp_1_term    show br 1 detail
+    Write To Machine    agent_vpp_1_term    show vxlan tunnel
+    Write To Machine    agent_vpp_1_term    show err
+    vat_term: Interfaces Dump    agent_vpp_1
+    Execute In Container    agent_vpp_1    ip a
+```
+
+
+
+
 
 # Reference guide
 ## Keywords
