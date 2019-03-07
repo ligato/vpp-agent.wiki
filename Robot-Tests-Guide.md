@@ -5,7 +5,7 @@ This page contains how to guide for writing custom integration tests using VPP A
 - aaa
 - bbb
 
-## How to write test
+# How to write test
 
 The following text describes how to write robot test suites (locally or in any other environment).
 
@@ -19,7 +19,7 @@ Example:
 ../tests/robot/suites/crud/acl_crud.robot
 ```
 
-## Setup test
+### Setup test
 
 If you have created file, you need define(libraries, resources, tags, variables).
 - Base used library are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
@@ -96,7 +96,14 @@ TestTeardown
     Make Datastore Snapshots    ${TEST_NAME}_test_teardown
 ```
 
-### Keywords
+### Test body
+Test cases are based on usage keywords from our libraries.
+After configuration and setup setup and teardown you can start with testing.
+First step is good check if isn't configure in 
+
+
+# Reference guide
+## Keywords
  - Docker container keywords: Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
  are here:
 ```
