@@ -6,10 +6,10 @@ This page contains how to guide for writing custom integration tests using VPP A
    - [Create file](#create-file)
    - [Setup test](#setup-test)
    - [Configuring test enviroment](#configuring-test-enviroment)
-   - [](#)
-   - [](#)
-   - [](#)
+   - [Test Setup, Teardown](#test-setup-teardown)
+   - [Test body](#test-body)
 - [Reference guide](#reference-guide)
+- [Test examples](#test-examples)
 
 # How to write test
 
