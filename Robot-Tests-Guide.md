@@ -144,28 +144,26 @@ Check Something Is Created
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1_2}    ipv4=${IP_TAP1_2}/${PREFIX}    state=${UP_STATE}
 ```
 
-
+Also need:
 ```robot
 Check Something_Other Has Not Changed
     No Operation
 ```
-
+Try delete something and check it:
 ```robot
 Delete Something
     Delete VPP Interface    agent_vpp_1    ${NAME_TAP1}
-```
 
-```robot
 Check Something Has Been Deleted
     Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1_2}
 ```
-
+After delete need check other configuration isn't changed:
 ```
 Check Something_Other Is Still Configured
     No Operation
 ```
 
-This part could you help with debugging:
+Last part can be in your own manage. This example could you help with debugging:
 ```robot
 Show Interfaces And Other Objects After Setup
     vpp_term: Show Interfaces    agent_vpp_1
