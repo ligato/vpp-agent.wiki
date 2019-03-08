@@ -296,7 +296,7 @@ Check Something Is Created
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
 
 Add Something_Other
-    Sleep     5
+    No Operation
 
 Check Something_Other Is Created
     No Operation
