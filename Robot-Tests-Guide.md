@@ -2,16 +2,18 @@ This page contains how to guide for writing custom integration tests using VPP A
 
 ### Table of contents
 
-- aaa
-- bbb
 - [How to write test](#how-to-write-test)
+   - [Create file](#crete-file)
+   - [](#how-to-write-test)
+   - [](#how-to-write-test)
+   - [](#how-to-write-test)
 - [Reference guide](#reference-guide)
 
 # How to write test
 
 The following text describes how to write robot test suites (locally or in any other environment).
 
-### Crete file
+### Create file
 you need create file:
 ```
 ../testname.robot
