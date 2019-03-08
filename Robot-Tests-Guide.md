@@ -4,6 +4,8 @@ This page contains how to guide for writing custom integration tests using VPP A
 
 - aaa
 - bbb
+- [How to write test](#how-to-write-test)
+- [Reference guide](#reference-guide)
 
 # How to write test
 
