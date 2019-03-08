@@ -43,7 +43,7 @@ Resource     ../../libraries/all_libs.robot
 Force Tags        crud     IPv4    #(ExpectedFailure, IPv6, traffic, misc, sfc)
 
 Suite Setup       Testsuite Setup
-Suite Teardown    Suite Cleanup
+Suite Teardown    Testsuite Teardown
 Test Setup        TestSetup
 Test Teardown     TestTeardown
 
