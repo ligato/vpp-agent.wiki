@@ -18,6 +18,7 @@ Example:
 ```
 ../tests/robot/suites/crud/acl_crud.robot
 ```
+Setup resource in next step is based on where you create this file. 
 
 ### Setup test
 
@@ -269,8 +270,6 @@ ${IP_TAP2}=          20.20.2.1
 ${PREFIX}=           24
 ${MTU}=              4800
 ${UP_STATE}=         up
-
-
 
 
 *** Test Cases ***
