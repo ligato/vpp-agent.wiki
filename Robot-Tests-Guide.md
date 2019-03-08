@@ -255,7 +255,7 @@ Resource     ../../libraries/all_libs.robot
 
 Force Tags        crud     IPv4
 Suite Setup       Testsuite Setup
-Suite Teardown    Suite Cleanup
+Suite Teardown    Testsuite Teardown
 Test Setup        TestSetup
 Test Teardown     TestTeardown
 
