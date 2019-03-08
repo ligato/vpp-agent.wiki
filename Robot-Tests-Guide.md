@@ -4,9 +4,11 @@ This page contains how to guide for writing custom integration tests using VPP A
 
 - [How to write test](#how-to-write-test)
    - [Create file](#create-file)
-   - [](#how-to-write-test)
-   - [](#how-to-write-test)
-   - [](#how-to-write-test)
+   - [Setup test](#setup-test)
+   - [Configuring test enviroment](#configuring-test-enviroment)
+   - [](#)
+   - [](#)
+   - [](#)
 - [Reference guide](#reference-guide)
 
 # How to write test
