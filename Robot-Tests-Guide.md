@@ -3,7 +3,7 @@ This page contains how to guide for writing custom integration tests using VPP A
 ### Table of contents
 
 - [How to write test](#how-to-write-test)
-   - [Create file](#crete-file)
+   - [Create file](#create-file)
    - [](#how-to-write-test)
    - [](#how-to-write-test)
    - [](#how-to-write-test)
