@@ -1,4 +1,4 @@
-This page contains how to guide for writing custom integration tests using VPP Agent's libraries for Robot framework.
+This page contains a how-to guide for writing custom integration tests using the VPP Agent's libraries for the Robot framework.
 
 ### Table of contents
 
@@ -11,12 +11,12 @@ This page contains how to guide for writing custom integration tests using VPP A
 - [Reference guide](#reference-guide)
 - [Test examples](#test-examples)
 
-# How to write test
+# How to write a test
 
 The following text describes how to write robot test suites (locally or in any other environment).
 
 ### Create file
-you need create file:
+you need to create a test file in format:
 ```
 ../testname.robot
 ```
@@ -24,13 +24,13 @@ Example:
 ```
 ../tests/robot/suites/crud/acl_crud.robot
 ```
-Setup resource in next step is based on where you create this file. 
+Resource setup in the next step is based on where you have created the file. 
 
 ### Setup test
 
-If you have created file, you need define(libraries, resources, tags, variables).
-- Base used library are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
- - Resources are defined [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/libraries). 
+When you have the file, you need to define (libraries, resources, tags, variables).
+- Base libraries used are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
+ - Resources are defined in [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/libraries). 
  - Tags are used to skip tests or mark them as non-critical. ["Robot Tags"](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#tagging-test-cases)
  - Example:
 ```robot
@@ -51,13 +51,13 @@ Test Teardown     TestTeardown
 ...
 ```
 
-If you need add another libraries, then you add lib in to -All libraries:
+If you need to add another library, then you add lib into -All libraries:
 ```
 ../vpp-agent/tests/robot/libraries/all_libs.robot
 ```
 
-## Core part of test
-### Configuring test enviroment
+## Core part of the test
+### Configuring the test enviroment
 
  - Base configuration:
 ```robot
@@ -81,9 +81,9 @@ Configure Environment 1
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/configurations.robot
 ```
-Somethimes you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
+Sometimes, you can use next keyword for other needed configuration. Its means interfaces, fill files, routes, ... .
 
- - Example specific configuration:	
+ - Specific configuration example:	
 ```robot
 Configure Environment
     [Tags]    setup
@@ -93,7 +93,7 @@ Configure Environment
 ```
 
 ### Test Setup, Teardown
- - Mostly used in test is "make snapshots ETCD". This is needed for better debugging tests and finding bugs.
+ - Mostly used in test is "make snapshots ETCD". This is needed for better test debugging.
 
 ```robot
 TestSetup
@@ -104,22 +104,22 @@ TestTeardown
 ```
 
 ### Test body
-Test cases are based on usage keywords from our libraries.
-After configuration and setup setup and teardown you can start with testing.
-First step is good check if isn't something configured.
+Test cases use keywords from our libraries.
+After configuration, setup and teardown you can start with testing.
+Before starting the test, it is a good practise to check whether there is no existing configuration from previous runs.
 ```robot
 Show Something Before Setup
     ${interfaces}=    vpp_term: Show Interfaces    agent_vpp_1
 ```
-This only show configuration. You can use keyword with compare output, or check if is empty(used in next step- Interface Not Exists).
-Next step is configure something(in example interface):
+This shows only the configuration. You can use keywords comparing output, or check if the output is empty(used in next step- Interface Not Exists).
+The next step is to configure something (in example interface):
 ```robot
 Add Something
     vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1}
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1}    ip=${IP_TAP1}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
 ```
 
-Every configuration must be chcecked(somethimes need wait, use Wait Until keyword):
+Every configuration must be checked (sometimes a timeout is needed, in that case use the Wait Until keyword):
 ```robot
 Check Something Is Created
     ${interfaces}=       vat_term: Interfaces Dump    node=agent_vpp_1
@@ -135,12 +135,12 @@ Check Something_Other Is Created
     No Operation
 ```
 
-After this you need chceck if first thing(interface) is still configured and without fail:
+After this you need to check wheteher the first thing (interface) is still configured and without failure:
 ```robot
 Check Something Is Still Configured
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
 ```
-In CRUD test is needed try update configured data and check it:
+In the CRUD, test should try to update configured data and check whether they are correct:
 ```robot
 Update Something
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1_2}    ip=${IP_TAP1_2}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
@@ -155,7 +155,7 @@ Also need:
 Check Something_Other Has Not Changed
     No Operation
 ```
-Try delete something and check it:
+Try delete the configuration and check it:
 ```robot
 Delete Something
     Delete VPP Interface    agent_vpp_1    ${NAME_TAP1}
@@ -163,7 +163,7 @@ Delete Something
 Check Something Has Been Deleted
     Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1_2}
 ```
-After delete need check other configuration isn't changed:
+After delete, check other configuration for changes (there should not be any):
 ```
 Check Something_Other Is Still Configured
     No Operation
@@ -235,7 +235,7 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.r
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
 ```
- - "Wait until Keyword" is used if can be needed wait for configuration
+ - "Wait until Keyword" is used when some time is needed to provide to the test:
 ```robot
 Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
 ```
