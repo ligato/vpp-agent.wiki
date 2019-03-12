@@ -31,6 +31,8 @@ Table of content:
 - **ETCD** 
 - **Kafka**
 
+![Quick-start diagram](img/quickstart-diagram.png "Result topology covered by this guide")
+
 ### <a name="image">2. Get the agent image from the dockerhub</a>
 
 The command will download the vpp-agent image (vpp-agent + compatible vpp) from the [dockerhub](https://hub.docker.com/u/ligato):
