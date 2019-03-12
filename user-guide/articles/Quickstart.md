@@ -31,7 +31,7 @@ Table of content:
 - **ETCD** 
 - **Kafka**
 
-![Quick-start diagram](img/quickstart-diagram.png "Result topology covered by this guide")
+![quickstart-diagram](https://user-images.githubusercontent.com/15376606/54192164-a5a0e600-44b7-11e9-9a8c-c034bf6b7443.png)
 
 ### <a name="image">2. Get the agent image from the dockerhub</a>
 
