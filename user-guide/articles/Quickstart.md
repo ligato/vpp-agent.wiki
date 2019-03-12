@@ -78,11 +78,10 @@ f3db6e6d8975        quay.io/coreos/etcd:v3.1.0   "/usr/local/bin/etcd…"   16 m
 The `etcdctl` is the official ETCD client which can be used to put/delete/read data from the ETCD:
 
 ```bash
+// Linux users
 apt-get install etcd-client
-```
 
-**Note for MAC users:** install the ETCD client using following command: 
-```bash
+// MAC users
 brew install etcd
 ```
 
