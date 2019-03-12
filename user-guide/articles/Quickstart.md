@@ -32,7 +32,7 @@ Table of content:
 - **Kafka**
 
 
-The result of this guide prepares folowing topology:
+The result of this guide prepares following topology:
 ![quickstart-diagram](https://user-images.githubusercontent.com/15376606/54192164-a5a0e600-44b7-11e9-9a8c-c034bf6b7443.png)
 
 ### <a name="image">2. Get the agent image from the dockerhub</a>
@@ -81,6 +81,11 @@ The `etcdctl` is the official ETCD client which can be used to put/delete/read d
 apt-get install etcd-client
 ```
 
+**Note for MAC users:** install the ETCD client using following command: 
+```bash
+brew install etcd
+```
+
 According to the documentation, the etcdctl API version must be set. We need the third version:
 
 ```bash
@@ -91,6 +96,11 @@ Verify that the following command does not print any error:
 
 ```bash
 etcdctl get --prefix /vnf-agent
+```
+
+Check the ETCD version (also prints the version of the API):
+```bash
+etcdctl --version
 ```
 
 ### <a name="kafka">4. Start Kafka</a>
