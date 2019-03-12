@@ -16,7 +16,7 @@ This page describes supported key-value data bases and how to use them
 The VPP-Agent uses external KV store to keep desired state of the VPP/Linux configuration, eventually to store and export certain VPP statistics. The Agent reacts to data events created by changes within a data-store, in case the change of the data was done under a watched key with proper microservice label.
 It is the microservice label which allows to use single KVDB to serve multiple Agents. Every Agent defines its own label and uses it to distinguish what data were designed for it. 
 
-![KVDB_microservice_label](img/KVDB_microservice_label.png "Configuration resolution according to microservice label")
+![KVDB_microservice_label](https://user-images.githubusercontent.com/15376606/54192255-c832ff00-44b7-11e9-84d3-626a911538c6.png)
 
 Underlying CN-Infra plugin validates key prefix (always in format `/vnf-agent/<microservice-label>`) and if the label matches, KV-pair is passed to VPP-Agent configuration watchers. If the prefix of the rest of the key is registered, KV-pair is sent via channel to particular watcher for processing.
 
