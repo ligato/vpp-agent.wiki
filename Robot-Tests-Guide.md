@@ -30,6 +30,8 @@ Resource setup in the next step is based on where you have created the file.
 
 When you have the file, you need to define (libraries, resources, tags, variables).
 - Base libraries used are "[OperatingSystem](http://robotframework.org/robotframework/latest/libraries/OperatingSystem.html)" and "[Collections](http://robotframework.org/robotframework/latest/libraries/Collections.html)".
+  OperatingSystem - is for use with the files- create, delete, copy, check if exist file, ... . This is mostly used for configuration, make logs and other.
+  Collections - Append To List, Combine Lists, Convert To Dictionary, Convert To List, Copy Dictionary, Copy List, Count Values In List, Dictionaries Should Be Equal, Should Contain Match, Should Not Contain Match, ... .
  - Resources are defined in [our libraries](https://github.com/ligato/vpp-agent/tree/master/tests/robot/libraries). 
  - Tags are used to skip tests or mark them as non-critical. ["Robot Tags"](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#tagging-test-cases)
  - Example:
