@@ -168,7 +168,7 @@ Check Something Has Been Deleted
     Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    vpp_term: Interface Not Exists  node=agent_vpp_1    mac=${MAC_TAP1_2}
 ```
 After delete, check other configuration for changes (there should not be any):
-```
+```robot
 Check Something_Other Is Still Configured
     No Operation
 ```
