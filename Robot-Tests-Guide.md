@@ -67,6 +67,7 @@ Configure Environment
     [Tags]    setup
     Configure Environment 1
 ```
+Setup nodes(docker) for the test. 
 
  - Configuration keyword is based on add VPP nodes and run them:
 ```robot
