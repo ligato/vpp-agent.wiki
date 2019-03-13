@@ -59,7 +59,7 @@ If you need to add another library, then you add lib into -All libraries:
 ```
 
 ## Core part of the test
-### Configuring the test enviroment
+### Configuring the test environment
 
  - Base configuration:
 ```robot
@@ -96,9 +96,10 @@ Configure Environment
 ```
 
 ### Test Setup, Teardown
- - Mostly used in test is "make snapshots ETCD". This is needed for better test debugging.
+ - Mostly used in the test is "make snapshots ETCD". This part is needed for better test debugging. Add them to the end of the test, in part- Keywords.
 
 ```robot
+*** Keywords ***
 TestSetup
     Make Datastore Snapshots    ${TEST_NAME}_test_setup
 
@@ -109,7 +110,7 @@ TestTeardown
 ### Test body
 Test cases use keywords from our libraries.
 After configuration, setup and teardown you can start with testing.
-Before starting the test, it is a good practise to check whether there is no existing configuration from previous runs.
+Before starting the test, it is a good practice to check whether there is no existing configuration from previous runs.
 ```robot
 Show Something Before Setup
     ${interfaces}=    vpp_term: Show Interfaces    agent_vpp_1
@@ -122,7 +123,7 @@ Add Something
     Put TAP Interface With IP    node=agent_vpp_1    name=${NAME_TAP1}    mac=${MAC_TAP1}    ip=${IP_TAP1}    prefix=${PREFIX}    host_if_name=linux_${NAME_TAP1}
 ```
 
-Every configuration must be checked (sometimes a timeout is needed, in that case use the Wait Until keyword):
+Every configuration must be checked (sometimes a timeout is needed, in that case, use the Wait Until keyword):
 ```robot
 Check Something Is Created
     ${interfaces}=       vat_term: Interfaces Dump    node=agent_vpp_1
@@ -138,7 +139,7 @@ Check Something_Other Is Created
     No Operation
 ```
 
-After this you need to check wheteher the first thing (interface) is still configured and without failure:
+After this, you need to check if the first thing (interface) is still configured and without failure:
 ```robot
 Check Something Is Still Configured
     ${actual_state}=    vpp_term: Check TAP interface State    agent_vpp_1    ${NAME_TAP1}    mac=${MAC_TAP1}    ipv4=${IP_TAP1}/${PREFIX}    state=${UP_STATE}
@@ -208,7 +209,7 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/etcdctl.ro
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/linux.robot
 ```
-Inside are keywords for create, delete or read interfaces and interface status. Also are there keyword for ping in tests(traffic tests).
+Inside are keywords for create, delete or read interfaces and interface status. Also, are there the keywords for ping in tests(traffic tests).
 
  - Most keywords for create, delete, update, show interfaces and routes in VPP-Agent are here:
 ```
