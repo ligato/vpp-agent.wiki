@@ -246,8 +246,14 @@ Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
 
 ## Test examples
 
-  - CRUD test example:
+Tests example directory- vpp-agent/tests/robot/examples/.
 
+ - CRUD test example: 
+  - on github:
+```
+https://github.com/ligato/vpp-agent/blob/dev/tests/robot/examples/example_crud_test.robot
+```
+  - full example:
 ```robot
 *** Settings ***
 Library      OperatingSystem
