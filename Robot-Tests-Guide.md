@@ -9,6 +9,8 @@ This page contains a how-to guide for writing custom integration tests using the
    - [Test Setup, Teardown](#test-setup-teardown)
    - [Test body](#test-body)
 - [Reference guide](#reference-guide)
+   - [Docker container keywords](#docker-container-keywords)
+   - [Read/Write ETCD](#read/write-etcd)
 - [Test examples](#test-examples)
 
 # How to write a test
