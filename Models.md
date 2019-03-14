@@ -7,7 +7,7 @@ The model represents a northbound API data model defined together with specific 
 It is used to allow generating keys prefix and name of model instance using its value data. 
 The key (prefix + name) is used for storing model in a key-value database.
 
-The model is composed of:
+### Model components
 - model spec
 - protobuf message (`proto.Message`)
 - name template (optional)
