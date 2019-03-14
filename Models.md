@@ -1,8 +1,8 @@
 # Table of contents
-- [What is model?](#model)
+- [What is Model?](#model)
 - [Model Spec](#spec)
 
-## <a name="model">What is model?</a>
+## <a name="model">What is Model?</a>
 The model represents a northbound API data model defined together with specific protobuf message. 
 It is used to allow generating keys prefix and name of model instance using its value data. 
 The key (prefix + name) is used for storing model in a key-value database.
