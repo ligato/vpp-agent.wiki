@@ -1,6 +1,6 @@
 Welcome to the user guide for the vpp-agent.
 
-# Table of Contents
+# Table of contents
 - [Getting started with vpp-agent](#getting-started)
 - [Concepts in vpp-agent](#concepts)
 - [Reference guide for vpp-agent](#reference)
