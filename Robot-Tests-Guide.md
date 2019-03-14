@@ -195,7 +195,8 @@ Show Interfaces And Other Objects After Setup
 In this part are examples of keywords, short descriptions and libraries witch you can use for tests.
 
 ## Libraries
- - Docker container keywords: Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
+### Docker container keywords
+ - Add Agent Node, Add Agent VPP Node, Execute In Container, Write Command to Container, ...,
  are here:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/docker.robot
@@ -204,13 +205,14 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/docker.rob
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/etcdctl.robot
 ```
-
+### Linux interfaces and Linux commands 
  - If you will use Linux interfaces and commands inside Linux for tests you need this library:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/linux.robot
 ```
 Inside are keywords for create, delete or read interfaces and interface status. Also, are there the keywords for ping in tests(traffic tests).
 
+### Create, Delete, Update
  - Most keywords for create, delete, update, show interfaces and routes in VPP-Agent are here:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/pretty_keywords.robot
