@@ -201,6 +201,7 @@ In this part are examples of keywords, short descriptions and libraries witch yo
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/docker.robot
 ```
+### Read/Write ETCD
  - Get, Put, keywords for read, write into ETCD:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/etcdctl.robot
@@ -217,30 +218,36 @@ Inside are keywords for create, delete or read interfaces and interface status. 
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/pretty_keywords.robot
 ```
+### SSH Connection, Test Setup/Teardown
  - Keyword used for Open SSH Connection, Testsuite Setup, Test Setup, Testsuite Teardown, Test Teardown, Logs, Datastore, Dump, Snapshots:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/setup-teardown.robot
 ```
+### SSH usage
  - SSH - Execute On Machine, Write To Machine:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/ssh.robot
 ```
+### Read/Write VAT terminal
  - VAT terminal keywords are used for check status interfaces, bridge domains, ... in docker. You read ("Write To Machine") from docker.
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vat_term.robot
 ```
+### Start/Stop VPP
  - Start, stop keywords for VPP(in docker) and write into VPP:
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp.robot
 ```
+### Read/Write VPP terminal
  - Direct keywords to show (interfaces, acl, BD, route, DNAT,...), ping and other commands in VPP(not docker, inside VPP):
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.robot
 ```
- - VXLAN keywords:
+### VXLAN keywords
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
 ```
+
  - "Wait until Keyword" is used when some time is needed to provide to the test:
 ```robot
 Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
