@@ -94,12 +94,12 @@ export ETCDCTL_API=3
 Verify that the following command does not print any error:
 
 ```bash
-etcdctl get --prefix /vnf-agent
+ETCDCTL_API=3 etcdctl get --prefix /vnf-agent
 ```
 
 Check the ETCD version (also prints the version of the API):
 ```bash
-etcdctl --version
+ETCDCTL_API=3 etcdctl --version
 ```
 
 ### <a name="kafka">4. Start Kafka</a>
@@ -153,18 +153,18 @@ This section is divided into several parts:
 
 In this step we configure a simple loopback interface with an IP address putting the key-value data to the ETCD:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/v2/interfaces/loop1 '{"name":"loop1","type":"SOFTWARE_LOOPBACK","enabled":true,"ip_addresses":["192.168.1.1/24"]}'
+ETCDCTL_API=3 etcdctl put /vnf-agent/vpp1/config/vpp/v2/interfaces/loop1 '{"name":"loop1","type":"SOFTWARE_LOOPBACK","enabled":true,"ip_addresses":["192.168.1.1/24"]}'
 ```
 
 Let's add a bridge domain:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd1 '{"name":"bd1","forward":true,"learn":true,"interfaces":[{"name":"loop1"}]}'
+ETCDCTL_API=3 etcdctl put /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd1 '{"name":"bd1","forward":true,"learn":true,"interfaces":[{"name":"loop1"}]}'
 ```
 
 Verify the configuration is present in the ETCD:
 ```bash
-etcdctl get /vnf-agent/vpp1/config/vpp/v2/interfaces/loop1
-etcdctl get /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd1
+ETCDCTL_API=3 etcdctl get /vnf-agent/vpp1/config/vpp/v2/interfaces/loop1
+ETCDCTL_API=3 etcdctl get /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd1
 ```
 
 The output should return the data configured.
@@ -192,7 +192,7 @@ http://localhost:9191/dump/vpp/v2/bd
 
 The vpp-agent publishes interface status to the ETCD. Obtain the status for the `loop1` interface (configured in 5.1):
 ```bash
-etcdctl get /vnf-agent/vpp1/vpp/status/v2/interface/loop1
+ETCDCTL_API=3 etcdctl get /vnf-agent/vpp1/vpp/status/v2/interface/loop1
 ```
 
 Output:
