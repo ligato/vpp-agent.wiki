@@ -19,7 +19,7 @@ This page contains a how-to guide for writing custom integration tests using the
    - [Start/Stop VPP](#startstop-vpp)
    - [Read/Write VPP terminal](#readwrite-vpp-terminal)
    - [VXLAN keywords](#vxlan-keywords)
-   - [Wait until Keyword](#[wait-until-keyword)
+   - [Wait until Keyword](#wait-until-keyword)
 - [Test examples](#test-examples)
 
 # How to write a test
