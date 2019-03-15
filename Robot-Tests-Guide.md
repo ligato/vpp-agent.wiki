@@ -19,6 +19,7 @@ This page contains a how-to guide for writing custom integration tests using the
    - [Start/Stop VPP](#startstop-vpp)
    - [Read/Write VPP terminal](#readwrite-vpp-terminal)
    - [VXLAN keywords](#vxlan-keywords)
+   - [Wait until Keyword](#[wait-until-keyword)
 - [Test examples](#test-examples)
 
 # How to write a test
@@ -257,8 +258,8 @@ https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vpp_term.r
 ```
 https://github.com/ligato/vpp-agent/blob/master/tests/robot/libraries/vxlan.robot
 ```
-
- - "Wait until Keyword" is used when some time is needed to provide to the test:
+### Wait until Keyword
+ - is used when some time is needed to provide to the test:
 ```robot
 Wait Until Keyword Succeeds   ${WAIT_TIMEOUT}   ${SYNC_SLEEP}    ...
 ```
