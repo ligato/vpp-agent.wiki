@@ -1,6 +1,6 @@
 This page is a quickstart how-to guide for the vpp-agent
 
-# Vpp-agent quickstart guide 
+# Vpp-agent quickstart guide 1#
 
 You will learn how to:
 - install the vpp-agent
@@ -264,63 +264,3 @@ The command starting docker container exports port 9191 to allow access from the
 **The cURL or Postman command to access VPP-cli does not work (connection refused).**
 
 The command starting docker container exports port 5002 (the VPP default port) to allow access from the host. Make sure that the vpp-agent docker container is started with parameter `-p 5002:5002`.  
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
