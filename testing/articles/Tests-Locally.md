@@ -41,7 +41,6 @@ git clone https://github.com/ligato/vpp-agent.git
 docker pull ligato/dev-cn-infra:latest             
 docker pull ligato/prod_sfc_controller:latest          
 docker pull quay.io/coreos/etcd:v3.0.16             
-docker pull spotify/kafka:latest 
 docker pull ligato/dev_sfc_controller:latest 
 docker pull ligato/vpp-agent:dev 
 docker pull ligato/dev-vpp-agent:dev

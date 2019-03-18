@@ -191,7 +191,7 @@ Start the agent with the config flag (default path to .conf file is `/opt/vpp-ag
 vpp-agent --etcd-config=/opt/vpp-agent/dev/etcd.conf
 ```
 
-**Example with Kafka:**
+**Example with Kafka (optional):**
 
 Kafka server is started in the separate contained. The command fetches the kafka container (if missing) and starts the Kafka server:
 
