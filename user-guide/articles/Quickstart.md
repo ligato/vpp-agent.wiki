@@ -136,11 +136,6 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 77df69266072        ligato/vpp-agent    "/bin/sh -c 'rm -f /…"   26 seconds ago      Up 25 seconds       0.0.0.0:5002->5002/tcp, 0.0.0.0:9191->9191/tcp   vpp-agent
 ```
 
-The following command opens vpp-agent container console:
-```bash
-docker exec -it vpp-agent bash
-```
-
 ### <a name="manage">6. Manage the vpp-agent</a>
 
 This section is divided into several parts:
@@ -206,6 +201,11 @@ Notice the `internal_name` assigned by the VPP as well as the `if_index`. The `s
 
 #### <a name="managevpp">6.4 Connect to the VPP in the container</a>
 
+The following command opens vpp-agent container console:
+```bash
+docker exec -it vpp-agent bash
+```
+
 Following command opens the VPP-cli:
 ```bash
 vppctl -s localhost:5002
@@ -240,7 +240,7 @@ vpp# sh br
 vpp# 
 ```
 
-Short version of commands (without opening VPP-cli):
+As alternative, without entering the vpp-agent console, the following are short version of commands:
 ```bash
 docker exec -it vpp-agent vppctl -s localhost:5002 sh int
 docker exec -it vpp-agent vppctl -s localhost:5002 sh int addr
