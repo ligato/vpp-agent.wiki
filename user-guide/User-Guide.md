@@ -12,12 +12,13 @@ Welcome to the user guide for the vpp-agent.
 - Get the general [Overview](Overview) of the vpp-agent, what it is, what it can do and what components is it made of.
 - Begin with the [Quickstart](Quickstart) guide how to download, install and run the vpp-agent. 
 - [Learn how-to](Learn-how-to) use the vpp-agent for configuration.
-- Learn more about the [VPP configuration ordering](VPP-conf-order) 
 
 <a name="concepts"></a>
 ## Concepts
 - [Models](Models) - describes model concept used in the northbound API.
 - [Key-value Datastore](KV-Store) - describes key-value datastore usage in vpp-agent.
+- Learn more about the [VPP configuration ordering](VPP-conf-order) 
+- [VPP multi-version support](VPP-multiversion) - describes what is the VPP multi-version support and how it works
 
 <a name="reference"></a>
 ## Reference
