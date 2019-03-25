@@ -19,6 +19,7 @@ Welcome to the user guide for the vpp-agent.
 - [Key-value Datastore](KV-Store) - describes key-value datastore usage in vpp-agent.
 - Learn more about the [VPP configuration ordering](VPP-conf-order) 
 - [VPP multi-version support](VPP-multiversion) - describes what is the VPP multi-version support and how it works
+- See how to use [config files](Config-files)
 
 <a name="reference"></a>
 ## Reference

@@ -52,11 +52,14 @@ Description of all flags currently supported in the vpp-agent:
 - [KV Scheduler](#scheduler)
 - [Linux plugin](#linux)
 - [Linux IP tables](#iptables)
-
-
-
-
-
+- [Linux L3 plugin](#linuxl3)
+- [Linux namespace plugin](#linuxns)
+- [Logging](#logging)
+- [Microservice lable](#mslabel)
+- [Process manager](#pmplugin)
+- [Redis](#redis)
+- [Telemetry](#telemetry)
+- [VPP interface plugin](#ifplugin)
 
 #### <a name="boltdb">BoltDB plugin</a>
 
@@ -226,7 +229,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `disabled`: This option disables the linux ip-tables plugin.
 - `go-routines-count`: Allows to control how many go routines (at most) will split configured network namespaces to execute the Retrieve operation in parallel
 
-**Linux L3 plugin:**
+#### <a name="linuxl3">Linux L3 plugin</a>
 
 ```bash
 -linux-l3plugin-config=
@@ -235,7 +238,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `disabled`: This option disables the linux L3 plugin.
 - `go-routines-count`: Allows to control how many go routines (at most) will split configured network namespaces to execute the Retrieve operation in parallel
 
-**Linux Namespace plugin:**
+#### <a name="linuxns">Linux Namespace plugin</a>
 
 ```bash
 -linux-nsplugin-config=
@@ -243,7 +246,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 
 - `disabled`: This option disables the namespace plugin.
 
-**Logging plugin:**
+#### <a name="logging">Logging plugin</a>
 
 ```bash
 -logs-config=
@@ -253,7 +256,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `loggers`: Allows to set custom log levels for plugins. Every entry requires plugin name and desired log level.
 - `hooks`: Specifies a list of hook for logging to external links with respective parameters (protocol, address, port and levels) for given hook
 
-**Microservice label:**
+#### <a name="mslabel">Microservice label</a>
 
 ```bash
 -microservice-label=
@@ -261,7 +264,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 
 The flag allows to set microservice label for given agent instance.
   
-**Process Manager plugin:**
+#### <a name="pmplugin">Process Manager plugin</a>
 
 ```bash
 -processs-manager-config=
@@ -269,7 +272,7 @@ The flag allows to set microservice label for given agent instance.
 
 - `template-path`: Template path is a path where the templates will be stored in the filesystem.
   
-**Redis plugin:**
+#### <a name="redis">Redis plugin</a>
 
 ```bash
 -redis-config=
@@ -277,7 +280,7 @@ The flag allows to set microservice label for given agent instance.
 
 - `endpoint`: Redis endpoint IP address and port.
 
-**Telemetry plugin:**
+#### <a name="telemetry">Telemetry plugin</a>
 
 ```bash
 -telemetry-config=
@@ -287,7 +290,7 @@ The flag allows to set microservice label for given agent instance.
 - `disabled`: Disables the telemetry plugin.
 
 
-**VPP Interface plugin:**
+#### <a name="ifplugin">VPP Interface plugin</a>
 
 ```bash
 -vpp-ifplugin-config=
@@ -295,42 +298,3 @@ The flag allows to set microservice label for given agent instance.
 
 - `mtu`: Default maximum transmission unit. The value is used if an interface without MTU is created (i.e. MTU in interface configuration is preferred).
 - `status-publishers`:  VPP agent allows to send status data back to ETCD. To allow it, add desired status publishers. Currently supported for `etcd` and `redis` (both options can be chosen together)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
