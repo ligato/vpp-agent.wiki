@@ -3,7 +3,7 @@
 There are many Ligato plugins which may require (or support) providing of an external information in order to have proper behavior. The good example are database connector plugins like ETCD. By default, the plugin tries a default IP address and port to connect to the running database instance. If we want to connect to a different IP address or any custom port, we need to pass this information to the plugin. For that purpose, vpp-agent plugins support configuration files. 
 The plugin configuration file (or just config-file) is a short yaml-formatted file with fields, which can statically modify the initial plugin setup and change some aspects of its behavior. The implementation allows every plugin to define its own fields in the config-file.
 
-### Plugin definition of the config-file
+## Plugin definition of the config-file
 
 The configuration file is passed to the plugin via the vpp-agent flags. Using the command `vpp-agent -h` can be shown the list of all plugins supporting any static config and can be set simply via the flag command:
 
@@ -35,21 +35,42 @@ type Config struct {
 
 As you can see, the config file can contain multiple fields of various types together with the struct tag. Lists and maps are also allowed. In the config, not all fields must be set to value if provided to the vpp-agent - empty fields are set to default values or handled as not set (depends on the plugin implementation). 
 
-### List of supported flags
+## List of supported flags by plugin:
 
 Description of all flags currently supported in the vpp-agent:
 
-**BoltDB plugin:**
+- [BoldDB](#boltdb)
+- [Common](#common)
+- [Consul](#consul)
+- [Crypto-data plugin](#crypto)
+- [ETCD](#etcd)
+- [FilesystemDB](#filesystem)
+- [GoVPPMux plugin](#govppmux)
+- [GRPC plugin](#grpc)
+- [HTTP plugin](#http)
+- [Kafka plugin](#kafka)
+- [KV Scheduler](#scheduler)
+- [Linux plugin](#linux)
+- [Linux IP tables](#iptables)
+
+
+
+
+
+
+#### <a name="boltdb">BoltDB plugin</a>
 
 ```bash
 -bolt-config= 
 ```
 
+Connects BoltDB plugin with the BoldDB.
+
 - `db-path`: Is a path to the bolt `.db` file.
 - `file-mode`: The field sets permission of the bold DB file using standard three or four number linux binary reference.
 - `lock-timeout`: Timeout is the amount of time (in nanoseconds) to wait to obtain a file lock. Set to '0' waits indefinitely.
 
-**Common configuration directory:**
+#### <a name="common">Common configuration directory</a>
 
 ```bash
 -config-dir= 
@@ -57,15 +78,7 @@ Description of all flags currently supported in the vpp-agent:
 
 Can be used to set the common location for all configuration files.
 
-**Configurator:**
-
-```bash
--configurator-config=
-```
-
-Flag reserved for configurator plugin, currently not in use.
-
-**Consul plugin:**
+#### <a name="consul">Consul plugin</a>
 
 ```bash
 -consul-config=
@@ -76,7 +89,7 @@ Connects Consul plugin to the Consul DB.
 - `address`: IP Address of the consul server 
 - `resync-after-reconnect`: this field runs resync procedure for all registered plugins in case the plugin loses connection to the database and then reconnects back 
 
-**Crypto-data plugin:**
+#### <a name="crypto">Crypto-data plugin</a>
 
 ```bash
 -cryptodata-config=
@@ -84,7 +97,7 @@ Connects Consul plugin to the Consul DB.
 
 - `private-key-files`: Path to `.pem` files
 
-**ETCD plugin:**
+#### <a name="etcd">ETCD plugin</a>
 
 ```bash
 -etcd-config=
@@ -105,7 +118,7 @@ Connects ETCD plugin to the ETCD server.
 - `allow-delayed-start`: Can be useful to start the plugin without immediate ETCD connection. Note that the resync will be postponed as well since it is called after the successful connection.
 - `reconnect-interval:`: Interval between connection attempts in nanoseconds. Has no effect if `allow-delayed-start` is disabled.
 
-**Filesystem DB:**
+#### <a name="filesystem">Filesystem DB</a>
 
 ```bash
 -filedb-config=
@@ -114,7 +127,7 @@ Connects ETCD plugin to the ETCD server.
 - `configuration-paths`: A set of files or directories with configuration files. If target is a directory, all .json or .yaml files are read.
 - `status-path`: Path where the status data will be stored. If not defined, status is not propagated. File extension determines whether the data will be stored as .json or .yaml.
 
-**GoVPPMux plugin:**
+#### <a name="govppmux">GoVPPMux plugin</a>
 
 ```bash
 -govpp-config=
@@ -129,7 +142,7 @@ The GoVPP wrapper plugin.
 - `retry-request-count`: if VPP disconnects, this value defines how many times the reconnection can occur. Setting `retry-request-count` must be enabled in order to have effect.
 - `retry-request-timeout`: Interval between VPP connection attempts. Settings `retry-request-count` and `retry-request-count` must be correctly set, otherwise this field has no effect.
 
-**GRPC plugin:**
+#### <a name="grpc">GRPC plugin</a>
 
 ```bash
 -govpp-config=
@@ -150,7 +163,7 @@ Another flag is available for the GRPC plugin, allowing quick set of required po
 -grpc-port=
 ```
 
-**HTTP plugin:**
+#### <a name="http">HTTP plugin</a>
 
 ```bash
 -http-config=
@@ -174,7 +187,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 -http-port=
 ```
 
-**Kafka plugin:**
+#### <a name="kafka">Kafka plugin</a>
 
 ```bash
 -kafka-config=
@@ -184,7 +197,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `group_id:`: A consumer's group ID. 
 - `TLS`: Crypto/TLS configuration.
 
-**KVScheduler plugin:**
+#### <a name="scheduler">KVScheduler plugin</a>
 
 ```bash
 -kvscheduler-config=
@@ -195,7 +208,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `permanently-recorded-init-period`: Set time in minutes.
 - `enable-txn-simulation`: Set to `true` in order to enable transaction simulation.
 
-**Linux plugin:**
+#### <a name="linux">Linux plugin</a>
 
 ```bash
 -linux-ifplugin-config=
@@ -204,7 +217,7 @@ Another flag is available for the HTTP plugin, allowing quick set of required po
 - `disabled`: This option disables the linux plugin.
 - `go-routines-count`: Allows to control how many go routines (at most) will split configured network namespaces to execute the Retrieve operation in parallel
 
-**Linux IPTables plugin:**
+#### <a name="iptables">Linux IPTables plugin</a>
 
 ```bash
 -linux-iptablesplugin-config=
