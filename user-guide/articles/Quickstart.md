@@ -9,7 +9,6 @@ In this guide you will learn how to:
 - interact with the vpp-agent
 
 **Table of contents**
-
 - [1. Prerequisites](#prerequisites)
 - [2. Get the agent image from the dockerhub](#image)
 - [3. Prepare the ETCD](#etcd)
