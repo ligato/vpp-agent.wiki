@@ -8,7 +8,7 @@ You will learn how to:
 - run the vpp-agent container
 - interact with the vpp-agent
 
-Table of content:
+**Table of contents**
 
 - [1. Prerequisites](#prerequisites)
 - [2. Get the agent image from the dockerhub](#image)
