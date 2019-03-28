@@ -4,7 +4,7 @@ This page is a quickstart how-to guide for the vpp-agent
 
 In this guide you will learn how to:
 - install the vpp-agent
-- install and use the ETCD and Kafka
+- install and use the Etcd and Kafka
 - run the vpp-agent container
 - interact with the vpp-agent
 
