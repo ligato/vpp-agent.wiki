@@ -27,7 +27,7 @@ In this guide you will learn how to:
 
 - **Docker** (docker-ce [installation manual](https://docs.docker.com/cs-engine/1.13/))
 - **ETCD** 
-- **Kafka**
+- **Kafka** (optional)
 - **Postman** or **cURL** tool (postman [installation manual](https://learning.getpostman.com/docs/postman/launching_postman/installation_and_updates/)) 
 
 The result of this guide prepares following topology:
