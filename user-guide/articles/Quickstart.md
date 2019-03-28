@@ -34,7 +34,7 @@ The result of this guide prepares following topology:
 - **Kafka** (optional)
 - **cURL** (or **Postman** [installation manual](https://learning.getpostman.com/docs/postman/launching_postman/installation_and_updates/)) 
 
-## <a name="image">2. Download the vpp-agent image from DockerHub</a>
+## <a name="image">2. Download the vpp-agent image</a>
 
 The command will download the vpp-agent image (vpp-agent + compatible vpp) from the [dockerhub](https://hub.docker.com/u/ligato):
 ```
