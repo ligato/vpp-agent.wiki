@@ -6,6 +6,8 @@ In this guide you will learn how to:
 - Run the vpp-agent container
 - Interact with the vpp-agent
 
+---
+
 **Table of contents**
 - [1. Prerequisites](#prerequisites)
 - [2. Get the agent image from the dockerhub](#image)
@@ -20,8 +22,6 @@ In this guide you will learn how to:
   - [6.3 Read the status provided by the vpp-agent](#managestatus)
   - [6.4 Connect to the VPP in the container](#managevpp)
 - [Troubleshooting](#troubleshooting)  
-
----
 
 ## <a name="prerequisites">1. Prerequisites</a>
 
