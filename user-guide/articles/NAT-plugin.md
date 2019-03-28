@@ -36,7 +36,7 @@ How to configure the global NAT status:
 
 Key:
 ```
-/vnf-agent/vpp1/config/vpp/nat/v2/nat44-global/settings
+/vnf-agent/vpp1/config/vpp/nat/v2/nat44-global
 ```
 
 Example value:
@@ -77,13 +77,13 @@ Example value:
 
 Use `etcdctl` to put compacted key-value entry:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/nat/v2/nat44-global/settings {"nat_interfaces":[{"name":"tap1"},{"name":"tap2","output_feature":true},{"name":"tap3","is_inside":true}],"address_pool":[{"address":"192.168.0.1"},{"address":"175.124.0.1"},{"address":"10.10.0.1"}],"virtual_reassembly":{"timeout":10,"max_reassemblies":20,"max_fragments":10,"drop_fragments":true}}
+etcdctl put /vnf-agent/vpp1/config/vpp/nat/v2/nat44-global {"nat_interfaces":[{"name":"tap1"},{"name":"tap2","output_feature":true},{"name":"tap3","is_inside":true}],"address_pool":[{"address":"192.168.0.1"},{"address":"175.124.0.1"},{"address":"10.10.0.1"}],"virtual_reassembly":{"timeout":10,"max_reassemblies":20,"max_fragments":10,"drop_fragments":true}}
 ```
 
 To remove the configuration:
 
 ```bash
-etcdctl del /vnf-agent/vpp1/config/vpp/nat/v2/nat44-global/settings
+etcdctl del /vnf-agent/vpp1/config/vpp/nat/v2/nat44-global
 ```
 
 **2. Using REST:**

@@ -133,7 +133,7 @@ How to configure the proxy ARP:
 
 Key:
 ```
-/vnf-agent/vpp1/config/vpp/v2/proxyarp-global/settings
+/vnf-agent/vpp1/config/vpp/v2/proxyarp-global
 ```
 
 Example value:
@@ -158,7 +158,7 @@ Example value:
 
 Use `etcdctl` to put compacted key-value entry:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/v2/proxyarp-global/settings '{"interfaces":[{"name":"tap1"},{"name":"tap2"}],"ranges":[{"first_ip_addr":"10.0.0.1","last_ip_addr":"10.0.0.3"}]}'
+etcdctl put /vnf-agent/vpp1/config/vpp/v2/proxyarp-global '{"interfaces":[{"name":"tap1"},{"name":"tap2"}],"ranges":[{"first_ip_addr":"10.0.0.1","last_ip_addr":"10.0.0.3"}]}'
 ```
 
 **2. Using REST:**
@@ -352,7 +352,7 @@ How to set IP scan neighbor feature:
 
 Key:
 ```
-/vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings
+/vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global
 ``` 
 
 Example data:
@@ -369,7 +369,7 @@ Example data:
 
 Use `etcdctl` to put compacted data:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings '{"mode":"BOTH","scan_interval":11,"max_proc_time":36,"max_update":5,"scan_int_delay":16,"stale_threshold":26}'
+etcdctl put /vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global '{"mode":"BOTH","scan_interval":11,"max_proc_time":36,"max_update":5,"scan_int_delay":16,"stale_threshold":26}'
 ```
 
 **2. Using REST:**

@@ -64,7 +64,7 @@ Key:
 
 Key (single for the entire proxy-arp configuration):
 ```
-/vnf-agent/vpp1/config/vpp/v2/proxyarp-global/settings
+/vnf-agent/vpp1/config/vpp/v2/proxyarp-global
 ```
 
 **[VPP routes:](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/l3/route.proto)**
@@ -78,14 +78,14 @@ Key (dst_network is with mask in format <ip>/<mask>, gw can be empty if not set)
 
 Key (single for the entire ip-scan-neighbor configuration):
 ```
-/vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global/settings
+/vnf-agent/vpp1/config/vpp/v2/ipscanneigh-global
 ```
 
 **[NAT global settings:](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/nat/nat.proto)**
 
 Key (single for the NAT global configuration):
 ```
-/vnf-agent/vpp1/config/vpp/nat/v2/nat44-global/settings
+/vnf-agent/vpp1/config/vpp/nat/v2/nat44-global
 ```
 
 **[DNAT:](https://github.com/ligato/vpp-agent/blob/master/api/models/vpp/nat/nat.proto)**
