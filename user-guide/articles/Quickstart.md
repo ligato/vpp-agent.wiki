@@ -15,11 +15,11 @@ The result of this guide prepares following topology:
 **Table of contents**
 - [1. Prerequisites](#prerequisites)
 - [2. Get the agent image from the dockerhub](#image)
-- [3. Prepare the ETCD](#etcd)
+- [3. Start ETCD](#etcd)
   - [3.1 Get the ETCD image](#etcdget)
-  - [3.2 Use the ETCD client](#etcdclient)
+  - [3.2 Use ETCD client (etcdctl)](#etcdclient)
 - [4. Start Kafka](#kafka)  
-- [5. Start the vpp-agent](#startagent)
+- [5. Run the vpp-agent](#startagent)
 - [6. Manage the vpp-agent](#manage)
   - [6.1 Configure the VPP using the vpp-agent](#manageconf)
   - [6.2 Read the VPP configuration via the vpp-agent API](#manageread)
@@ -52,7 +52,7 @@ ligato/vpp-agent            latest              17b7db787662        18 hours ago
 
 The `docker ps` should not contain any mention about the vpp-agent in the output, since we did not start the image yet.
 
-### <a name="etcd">3. Prepare the ETCD</a>
+### <a name="etcd">3. Start ETCD</a>
 
 #### <a name="etcdget">3.1 Get the ETCD image</a>
 
@@ -116,7 +116,7 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 dd9bb1a482c5        spotify/kafka       "supervisord -n"    25 seconds ago      Up 24 seconds       0.0.0.0:2181->2181/tcp, 0.0.0.0:9092->9092/tcp   kafka
 ```
 
-## <a name="startagent">5. Start the vpp-agent</a>
+## <a name="startagent">5. Run the vpp-agent</a>
 
 The command starts the Ligato vpp-agent together with the compatible version of the VPP in new docker container:
 ```
