@@ -23,7 +23,7 @@ In this guide you will learn how to:
 
 ---
 
-### <a name="prerequisites">1. Prerequisites</a>
+## <a name="prerequisites">1. Prerequisites</a>
 
 - **Docker** (docker-ce [installation manual](https://docs.docker.com/cs-engine/1.13/))
 - **ETCD** 
@@ -33,7 +33,7 @@ In this guide you will learn how to:
 The result of this guide prepares following topology:
 ![quickstart-diagram](https://user-images.githubusercontent.com/15376606/54192164-a5a0e600-44b7-11e9-9a8c-c034bf6b7443.png)
 
-### <a name="image">2. Download the vpp-agent image from DockerHub</a>
+## <a name="image">2. Download the vpp-agent image from DockerHub</a>
 
 The command will download the vpp-agent image (vpp-agent + compatible vpp) from the [dockerhub](https://hub.docker.com/u/ligato):
 ```
@@ -72,7 +72,7 @@ CONTAINER ID        IMAGE                        COMMAND                  CREATE
 f3db6e6d8975        quay.io/coreos/etcd:latest   "/usr/local/bin/etcd…"   16 minutes ago      Up 16 minutes       0.0.0.0:2379->2379/tcp, 2380/tcp   etcd
 ```
 
-#### <a name="etcdclient">3.2 Use the ETCD client</a>
+### <a name="etcdclient">3.2 Use the ETCD client</a>
 
 The `etcdctl` is the official ETCD client which can be used to put/delete/get key-value pairs from the ETCD. 
 
@@ -102,7 +102,7 @@ With the following command you can list all key-value pairs related to the vpp-a
 $ docker exec etcd etcdctl get --prefix /vnf-agent/
 ```
 
-### <a name="kafka">4. Start Kafka</a>
+## <a name="kafka">4. Start Kafka</a>
 
 **Note:** Since vpp-agent v2.0.0, running Kafka is not required by default.
 
@@ -119,7 +119,7 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 dd9bb1a482c5        spotify/kafka       "supervisord -n"    25 seconds ago      Up 24 seconds       0.0.0.0:2181->2181/tcp, 0.0.0.0:9092->9092/tcp   kafka
 ```
 
-### <a name="startagent">5. Start the vpp-agent</a>
+## <a name="startagent">5. Start the vpp-agent</a>
 
 The command starts the Ligato vpp-agent together with the compatible version of the VPP in new docker container:
 ```
@@ -139,7 +139,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 77df69266072        ligato/vpp-agent    "/bin/sh -c 'rm -f /…"   26 seconds ago      Up 25 seconds       0.0.0.0:5002->5002/tcp, 0.0.0.0:9191->9191/tcp   vpp-agent
 ```
 
-### <a name="manage">6. Manage the vpp-agent</a>
+## <a name="manage">6. Manage the vpp-agent</a>
 
 This section is divided into several parts:
 - How to configure the VPP providing data to the vpp-agent
@@ -147,7 +147,7 @@ This section is divided into several parts:
 - How to obtain the status (stored in the ETCD) provided by the vpp-agent
 - How to connect to the VPP cli and verify the configuration 
 
-#### <a name="manageconf">6.1 Configure the VPP using the vpp-agent</a>
+### <a name="manageconf">6.1 Configure the VPP using the vpp-agent</a>
 
 In this step we configure a simple loopback interface with an IP address putting the key-value pair to the ETCD:
 ```
@@ -168,7 +168,7 @@ $ docker exec etcd etcdctl get /vnf-agent/vpp1/config/vpp/l2/v2/bridge-domain/bd
 ```
 The output should return the data configured.
 
-#### <a name="manageread">6.2 Read the VPP configuration via the vpp-agent API</a>
+### <a name="manageread">6.2 Read the VPP configuration via the vpp-agent API</a>
 
 This command returns the list of VPP interfaces accessing the vpp-agent REST API:
 ```
@@ -187,7 +187,7 @@ URLs can be used to get the same data via postman:
 http://localhost:9191/dump/vpp/v2/interfaces
 http://localhost:9191/dump/vpp/v2/bd
 ```
-#### <a name="managestatus">6.3 Read the status provided by the vpp-agent</a>
+### <a name="managestatus">6.3 Read the status provided by the vpp-agent</a>
 
 The vpp-agent publishes interface status to the ETCD. To obtain the status of the `loop1` interface (configured in 5.1) run following command:
 ```
@@ -203,7 +203,7 @@ Notice the `internal_name` assigned by the VPP as well as the `if_index`. The `s
 
 **Note:** state is exposed only for interfaces (including default interfaces).
 
-#### <a name="managevpp">6.4 Connect to the VPP in the container</a>
+### <a name="managevpp">6.4 Connect to the VPP in the container</a>
 
 The following command starts the VPP CLI in vpp-agent container:
 ```
