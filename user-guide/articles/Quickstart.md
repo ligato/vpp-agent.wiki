@@ -6,6 +6,10 @@ In this guide you will learn how to:
 - Run the vpp-agent container
 - Interact with the vpp-agent
 
+The result of this guide prepares following topology:
+
+![quickstart-diagram](https://user-images.githubusercontent.com/15376606/54192164-a5a0e600-44b7-11e9-9a8c-c034bf6b7443.png)
+
 ---
 
 **Table of contents**
@@ -28,10 +32,7 @@ In this guide you will learn how to:
 - **Docker** (docker-ce [installation manual](https://docs.docker.com/cs-engine/1.13/))
 - **ETCD** 
 - **Kafka** (optional)
-- **Postman** or **cURL** tool (postman [installation manual](https://learning.getpostman.com/docs/postman/launching_postman/installation_and_updates/)) 
-
-The result of this guide prepares following topology:
-![quickstart-diagram](https://user-images.githubusercontent.com/15376606/54192164-a5a0e600-44b7-11e9-9a8c-c034bf6b7443.png)
+- **cURL** (or **Postman** [installation manual](https://learning.getpostman.com/docs/postman/launching_postman/installation_and_updates/)) 
 
 ## <a name="image">2. Download the vpp-agent image from DockerHub</a>
 
