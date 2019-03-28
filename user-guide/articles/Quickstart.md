@@ -1,6 +1,6 @@
 This page is a quickstart how-to guide for the vpp-agent
 
-# Vpp-agent quickstart guide 1#
+# VPP-Agent Quick Start Guide #1
 
 You will learn how to:
 - install the vpp-agent
