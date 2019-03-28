@@ -36,16 +36,12 @@ The result of this guide prepares following topology:
 
 ## <a name="image">2. Download the vpp-agent image</a>
 
-The command will download the vpp-agent image (vpp-agent + compatible vpp) from the [dockerhub](https://hub.docker.com/u/ligato):
+To download the vpp-agent image from the [DockerHub](https://hub.docker.com/u/ligato) use the following command:
 ```
 $ docker pull ligato/vpp-agent
 ```
 
-and for the development image:
-
-```
-$ docker pull ligato/dev-vpp-agent:dev
-```
+This image contains the vpp-agent and also compatible VPP.
 
 The command `docker images` shows us that the image exists:
 
@@ -126,12 +122,6 @@ The command starts the Ligato vpp-agent together with the compatible version of 
 ```
 $ docker run -it --rm --name vpp-agent -p 5002:5002 -p 9191:9191 --privileged ligato/vpp-agent
 ``` 
-
-or for the development image:
-
-```
-$ docker run -it --rm --name vpp-agent -p 5002:5002 -p 9191:9191 --privileged ligato/dev-vpp-agent:dev
-```
 
 Verify the vpp-agent container is running with following command:
 ```
