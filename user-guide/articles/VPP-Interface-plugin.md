@@ -135,7 +135,7 @@ Example value of common interface configuration, since loopback type does not us
 
 Use `etcdctl` to put compacted loop interface key-value entry:
 ```bash
-etcdctl put /vnf-agent/vpp1/config/vpp/v2/interfaces//loop1 '{"name":"loop1","type":"SOFTWARE_LOOPBACK","enabled":true,"phys_address":"7C:4E:E7:8A:63:68","ip_addresses":["192.168.25.3/24","172.125.45.1/24"],"mtu":1478}'
+etcdctl put /vnf-agent/vpp1/config/vpp/v2/interfaces/loop1 '{"name":"loop1","type":"SOFTWARE_LOOPBACK","enabled":true,"phys_address":"7C:4E:E7:8A:63:68","ip_addresses":["192.168.25.3/24","172.125.45.1/24"],"mtu":1478}'
 ```
 
 Another example with memif type interface. Note memif-specific fields in `memif` section:
