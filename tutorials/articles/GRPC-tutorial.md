@@ -1,13 +1,13 @@
-This page describes how to use Ligato plugins to implement the gRPC
+This page describes how to use Ligato plugins to implement a gRPC client
 
-# GRPC tutorial
+# GRPC client tutorial
 
 Related article: [GRPC guide](https://github.com/ligato/vpp-agent/wiki/GRPC)
 
-1. Create a application with GRPC plugin based on Ligato
-2. Learn the application to communicate with the VPP-Agent as the server
+1. Create a GRPC client application based on the Ligato GRPC plugin
+2. Teach the application to communicate with the VPP-Agent's built-in GRPC Server
 
-The tutorial shows how to use CN-Infra/VPP-Agent plugins in order to implement GRPC CRUD client or notification watcher. The main advantage of this solution is that the implementation is easy and short (in terms of LoC). In the first part, we create a generic GRPC plugin providing a client object which allows to send the configuration to the VPP-Agent and also can act as notification watcher which can listen on the VPP-Agent notifications. Next part shows how the plugin works with some example data for both scenarios. 
+The tutorial shows how to use CN-Infra/VPP-Agent plugins to implement a GRPC CRUD client or notification watcher. The main advantage of this solution is that the implementation is easy and short (in terms of LoC). In the first part, we create a generic GRPC plugin providing a client object which allows to send configuration to VPP-Agent and also can act as notification watcher which can listen on the VPP-Agent notifications. The second part shows how the plugin works with some example data for both scenarios. 
 
 The tutorial assumes the GO environment is already set properly.
 
@@ -70,7 +70,7 @@ func (p *GRPCClient) String() string {
 }
 ```
 
-2. **Provide required plugin external dependencies and local fields** for plugin infrastructure and for the GRPC. The plugin infrastructure defines `PluginName`, enables CN-Infra-defined logging and adds support for plugin config file (if needed). The plugin should define the GRPC connection and client, later used for communication with the server. The connection is kept in order to close it properly later.
+2. **Provide the required plugin external dependencies and local fields** for plugin infrastructure and for the GRPC client. The plugin infrastructure defines `PluginName`, enables CN-Infra-defined logging and adds support for the plugin config file (if needed). The plugin should define the GRPC connection and client, later used for communication with the VPP Agent's GRPC server. The connection is kept in order to close it properly later.
 ```go
 import (
 	"github.com/ligato/cn-infra/infra"
@@ -94,7 +94,7 @@ type Deps struct {
 ...
 ``` 
 
-3. **Setup the server connection to the GRPC.** The connection requires several parameters which can be provided from the outside (via flags or the config file). For simplicity, let's just use hard-code values.
+3. **Setup the server connection to the VPP Agent GRPC server.** The connection requires several parameters which can be provided from the outside (via flags or the config file). For simplicity, let's just use hard-code the values:
 ```go
 import (
 	"net"
@@ -132,7 +132,7 @@ func dialer(socket, address string, timeoutVal time.Duration) func(string, time.
 }
 ``` 
 
-4. **Prepare the GRPC client** able to send northbound configuration to the GRPC server (VPP-Agent) or watch notifications from it. The client object implements the configurator client interface generated from the [configurator proto file](https://github.com/ligato/vpp-agent/blob/master/api/configurator/configurator.proto).
+4. **Prepare the GRPC client** that can send northbound configuration to the VPP Agent's GRPC server or watch notifications from it. The client object implements the configurator client interface generated from the [configurator proto file](https://github.com/ligato/vpp-agent/blob/master/api/configurator/configurator.proto).
 ```go
 func (p *GRPCClient) Init() (err error) {
 	p.connection, err = grpc.Dial("unix",
@@ -151,7 +151,7 @@ func (p *GRPCClient) Init() (err error) {
 }
 ```
 
-5. **Close the connection** on the plugin close. Here is like the complete GRPC plugin code looks like:
+5. **Close the connection** on the plugin close. Here is what the complete GRPC plugin code looks like:
 ```go
 package grpc
 
@@ -210,9 +210,9 @@ func dialer(socket, address string, timeoutVal time.Duration) func(string, time.
 }
 ``` 
 
-As you can see, the code only depends on CN-Infra infrastructure (plugin definition) and external GRPC dependency. Later it will consume some VPP-Agent API proto-definitions so it will be dependent at actual VPP-Agent code.
+As you can see, the code only depends on CN-Infra infrastructure (plugin definition) and external GRPC dependency. Later it will consume some VPP-Agent API proto-definitions, so it will be dependent on actual VPP-Agent code.
 
-The plugin is ready to use, with the GRPC client ready. However, is still needs to be [wired as the application](#wiring). See also the [testing](#testing) section in order to learn how to use client to manage the configuration or notifications.
+The plugin is ready to use, with the GRPC client ready. However, it still needs to be [wired as the application](#wiring). See also the [testing](#testing) section in order to learn how to use client to manage the configuration or notifications.
 
 ## <a name="wiring">The application wiring</a>
 
@@ -338,7 +338,7 @@ The GRPC client application can connect to the Ligato-based GRPC server and offe
 
 #### <a name="configpublisher">Config publisher</a>
 
-For the tutorial purpose, we simulate configuration provisioning from the client plugin `Init()`. During the init phase, a new go routine starts and puts example configuration to the GRPC server. Add the following code to the `/grpc/plugins/grpc/grpc_client.go`:
+For the purpose of this tutorial we simulate configuration provisioning from the client plugin `Init()`. During the init phase, a new go routine starts and puts example configuration to the GRPC server. Add the following code to the `/grpc/plugins/grpc/grpc_client.go`:
 
 1. example setup in `configure()` method
 
@@ -390,7 +390,7 @@ func (p *GRPCClient) Init() (err error) {
 }
 ```
 
-After running the `./client`, the example interface config is passed via the GRPC to the VPP-Agent and configured on the VPP the server is connected to.
+After running `./client`, the example interface config is passed via the GRPC to the VPP-Agent and configured on the VPP the server is connected to.
 
 #### <a name="notifwatcher">Notification watcher</a>
 
