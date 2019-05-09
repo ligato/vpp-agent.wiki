@@ -1,7 +1,4 @@
-# Refactor docker & build scripts
-
-**TODO list**
-
+**TODO**
 - [x] add vpp-base image that downloads VPP from packagecloud.io
 - [x] and allow downloading/installing specific VPP versions
 - [ ] cleanup production image
@@ -9,6 +6,16 @@
 - [ ] add build script for building images with all supported VPP versions
 
 ## Images
+
+**Building image**
+- provide quick & simple default behavior for building images
+  + do not build VPP when not needed
+- provide options to customize VPP used in the images
+  + install specific VPP version
+  + build VPP in release/debug mode
+
+**Running image**
+
 
 ### Tags
 
