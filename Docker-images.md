@@ -1,21 +1,21 @@
 **TODO**
 - [x] add vpp-base image that downloads VPP from packagecloud.io
 - [x] and allow downloading/installing specific VPP versions
-- [ ] cleanup production image
+- [ ] use single Dockerfile for production and developement image
 - [ ] build images with VPP in debug mode (requires compiling VPP)
 - [ ] add build script for building images with all supported VPP versions
 
-## Images
+## Goals
 
 **Building image**
 - provide quick & simple default behavior for building images
-  + do not build VPP when not needed
+  + do not build VPP when not needed, instead install from packagecloud
 - provide options to customize VPP used in the images
   + install specific VPP version
   + build VPP in release/debug mode
 
 **Running image**
-
+- provide env variable to control running mode for VPP
 
 ### Tags
 
