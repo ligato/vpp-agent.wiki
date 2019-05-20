@@ -1,5 +1,3 @@
-# Model
-
 ## Model Spec
 - describes model using:
   - `module` (for grouping models)
