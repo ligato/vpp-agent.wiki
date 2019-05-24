@@ -37,6 +37,9 @@ Here is sample dashboard that shows the metrics collected by Prometheus.
 
 and config for the above dashboard:
 
+<details>
+ <summary>dashboard config</summary><p>
+
 ```json
 {
   "annotations": {
@@ -783,3 +786,5 @@ and config for the above dashboard:
   "version": 4
 }
 ```
+
+</p></details>
