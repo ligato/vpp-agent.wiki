@@ -33,7 +33,7 @@ scrape_configs:
 
 Here is sample dashboard that shows the metrics collected by Prometheus.
 
-![](https://i.imgur.com/aOsUt0f.png)
+[![](https://i.imgur.com/aOsUt0f.png)](https://i.imgur.com/aOsUt0f.png)
 
 and config for the above dashboard:
 
