@@ -1,0 +1,15 @@
+### How to access VPP CLI running in container from host
+
+```sh
+# symlink to /run/..
+➢ sudo ln -s /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp/cli.sock /run/mycli.sock
+# access from host normally
+➢ sudo vppctl -s /run/mycli.sock
+    _______    _        _   _____  ___ 
+ __/ __/ _ \  (_)__    | | / / _ \/ _ \
+ _/ _// // / / / _ \   | |/ / ___/ ___/
+ /_/ /____(_)_/\___/   |___/_/  /_/    
+
+# or via another ad-hoc conainer
+ docker run --rm -it -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base:1904 vppctl
+```
