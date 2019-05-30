@@ -11,6 +11,7 @@
  _/ _// // / / / _ \   | |/ / ___/ ___/
  /_/ /____(_)_/\___/   |___/_/  /_/    
 
+vpp#
 
 # or via another ad-hoc conainer
  docker run --rm -it -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base:1904 vppctl
