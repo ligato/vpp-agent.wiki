@@ -86,7 +86,8 @@ Specific tweaks to achieve stable operation while configuring 65k IP addresses:
 Methodology for testing:  
 The test is run 10 times. Lowest and highest value is eliminated. The average is computed.  
 The modified file [tests/perf/run_all.sh](https://github.com/ligato/vpp-agent/blob/master/tests/perf/run_all.sh)
-```
+
+```bash
 #!/bin/bash
 #set -x
 
