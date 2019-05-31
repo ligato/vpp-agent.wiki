@@ -1,9 +1,13 @@
-## Test large number of interface+routes (kiknos)  
-  In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
+## Test high number (5000+/sec) of interface+routes per second - stress test
 
-## Test many agents (pavlov)
+In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
-## Test 65K+ IP addresses on loopback interface 
+## Test many agents interconnected - scale test
+
+// TBD
+
+## Test many (65K+) IP addresses on loopback interface 
+
 Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
 ```go
