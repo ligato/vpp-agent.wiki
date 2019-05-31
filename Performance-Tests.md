@@ -79,7 +79,7 @@ Specific tweaks to achieve stable operation while configuring 65k IP addresses:
   taskset 0x2 vpp -c /etc/vpp/vpp.conf > "$log_vpp" 2>&1 &  
   taskset 0x0c vpp-agent -etcd-config=etcd.conf -grpc-config=grpc.conf -govpp-config=govpp.conf > "$log_agent" 2>&1 &
 - govpp.conf  
-  reply-timeout: 10000000000
+  reply-timeout: 10000000000 (compare with [plugins/govppmux/plugin_impl_govppmux.go](https://github.com/ligato/vpp-agent/blob/master/plugins/govppmux/plugin_impl_govppmux.go#L89))
 
 Methodology for testing:  
 The test is run 10 times. Lowest and highest value is eliminated. The average is computed.  
