@@ -7,6 +7,7 @@
 ### test 65K+ IP addresses on loopback interface 
 Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
+```go
       func (p *GRPCStressPlugin) runGRPCAssignIPAddressToLoopbackInterface(client configurator.ConfiguratorClient) {
         p.Log.Infof("Configuring loopback interfaces..")
 
@@ -65,6 +66,7 @@ Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/p
         }
 
       }
+```
 
 Note: goto command used on purpose - not to have complicated code
 
