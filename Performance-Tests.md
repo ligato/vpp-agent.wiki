@@ -1,10 +1,9 @@
-## Performance Test Types
-### test large number of interface+routes (kiknos)  
+## Test large number of interface+routes (kiknos)  
   In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
-### test many agents (pavlov)
+## Test many agents (pavlov)
 
-### test 65K+ IP addresses on loopback interface 
+## Test 65K+ IP addresses on loopback interface 
 Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
 ```go
