@@ -70,8 +70,8 @@ Note: goto command used on purpose - not to have complicated code
 
 Specific tweaks to achieve stable operation while configuring 65k IP addresses:
 - I used only one gRPC connection/client
-- dialTimeout = time.Second * 2000
-- reqTimeout  = time.Second * 2000
+- dialTimeout = time.Second * 2000 (compare with  [tests/perf/grpc-perf/main.go](https://github.com/ligato/vpp-agent/blob/master/tests/perf/grpc-perf/main.go#L49-L50))
+- reqTimeout  = time.Second * 2000 (compare with  [tests/perf/grpc-perf/main.go](https://github.com/ligato/vpp-agent/blob/master/tests/perf/grpc-perf/main.go#L49-L50))
 - grpc.conf  
   adjusted max-msg-size: 10000000 (in kB - default was 4096)
 - Used [vpp.conf](https://github.com/ligato/vpp-agent/blob/master/docker/dev/vpp.conf) - copied into /etc/vpp/vpp.conf
