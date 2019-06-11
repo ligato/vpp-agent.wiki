@@ -14,6 +14,10 @@ In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/t
 
 Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
+
+<details>
+  <summary>Test code</summary>
+
 ```go
 func (p *GRPCStressPlugin) runGRPCAssignIPAddressToLoopbackInterface(client configurator.ConfiguratorClient) {
         p.Log.Infof("Configuring loopback interfaces..")
@@ -74,6 +78,8 @@ func (p *GRPCStressPlugin) runGRPCAssignIPAddressToLoopbackInterface(client conf
 
 }
 ```
+</details>
+
 
 Note: goto command used on purpose - not to have complicated code
 
