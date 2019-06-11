@@ -1,12 +1,16 @@
-## Test high number (5000+/sec) of interface+routes per second - stress test
+## Scale Tests
 
-In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
-
-## Test many agents interconnected - scale test
+### Test many agents interconnected
 
 // TBD
 
-## Test many (65K+) IP addresses on loopback interface 
+## Stress Tests
+
+### Test config speed for 20000+ interface+routes per second
+
+In the repository [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
+
+### Test many (65K+) IP addresses on loopback interface 
 
 Inspired by [tests/perf](https://github.com/ligato/vpp-agent/tree/master/tests/perf)
 
