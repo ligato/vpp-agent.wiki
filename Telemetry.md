@@ -59,14 +59,14 @@ docker run -d -p 3000:3000 \
     grafana/grafana
 ```
 
-Here is sample dashboard that shows the metrics collected by Prometheus. It can be imported via Grafana GUI.
+Here is sample dashboard that shows the metrics collected by Prometheus. 
 
 [![](https://i.imgur.com/aOsUt0f.png)](https://i.imgur.com/aOsUt0f.png)
 
-and config for the above dashboard:
+And here is the configuration for the dashboard above. It can be imported using Grafana GUI.
 
 <details>
- <summary>dashboard config</summary><p>
+ <summary>grafana dashboard config</summary><p>
 
 ```json
 {
