@@ -2,11 +2,22 @@ VPP Agent has Telemetry plugin that exposes VPP statistics in Prometheus format 
 
 The URL for the VPP metrics is `/metrics/vpp` (previously `/vpp`).
 
-⚠️ configuration samples work properly with `dev` branch only for now.
+NOTE⚠️ Following configuration samples work properly with `dev` branch only for now.
 
 For more info about the Telemetry plugin go to: https://docs.ligato.io/en/latest/plugins/vpp-plugins/#telemetry
 
 ## Prometheus
+
+How to run prometheus:
+
+Guide from Prometheus docs https://prometheus.io/docs/prometheus/latest/installation/
+and Docker docs: https://docs.docker.com/config/thirdparty/prometheus/
+
+```sh
+# point to config below on host
+docker run -p 9090:9090 -v /tmp/prometheus.yml:/etc/prometheus/prometheus.yml \
+       prom/prometheus
+```
 
 Here is sample configuration file for Prometheus to collect the metrics exported by VPP Agent:
 
@@ -33,7 +44,22 @@ scrape_configs:
 
 ## Grafana
 
-Here is sample dashboard that shows the metrics collected by Prometheus.
+How to run grafana:
+
+Guide from Grafana docs: https://grafana.com/docs/installation/docker/
+
+```sh
+# without persistence
+docker run -d -p 3000:3000 grafana/grafana
+
+# to persist data in volumes
+docker run -d -p 3000:3000 \
+    -v /var/lib/grafana:/var/lib/grafana \
+    -e "GF_SECURITY_ADMIN_PASSWORD=secret" \
+    grafana/grafana
+```
+
+Here is sample dashboard that shows the metrics collected by Prometheus. It can be imported via Grafana GUI.
 
 [![](https://i.imgur.com/aOsUt0f.png)](https://i.imgur.com/aOsUt0f.png)
 
