@@ -39,8 +39,12 @@ sudo virsh vol-list default --details
 ```sh
 # dump network config
 sudo virsh net-dumpxml default
+
 # show network info
 sudo virsh net-info default
+
+# show network dhcp leases
+sudo virsh net-dhcp-leases default
 
 # set static dhcp
 sudo virsh net-update default add ip-dhcp-host  "<host mac='52:54:00:e0:fe:1e' name='slave0' ip='192.168.122.10'/>" --live --config 
