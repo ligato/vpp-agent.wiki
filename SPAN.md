@@ -1,6 +1,12 @@
 > SPAN (Switched Port Analyzer), sends a copy of all network packets seen on one port to another port.     
 
-To test SPAN with VPP, I've created four tap interfaces to play with them and configure SPAN in this way:
+To test SPAN with VPP, I've created four tap interfaces and configure SPAN in this way:
+```
+vpp# set int span tap0 destination tap1 both    
+vpp# set int span tap0 destination tap2 rx    
+vpp# set int span tap0 destination tap3 tx    
+```
+The SPAN mirror table now have following records: 
 ```
 vpp# sh int span                                                                                                                                                                                                     
 Source                           Destination                       Device       L2                                                                                                                                   
@@ -68,4 +74,8 @@ tap2                              3      up          9000/0/0/0     tx packets  
 tap3                              4      up          9000/0/0/0     tx packets                     1
                                                                     tx bytes                      98
 ```
-and this shows that the packet was actually sent to those interfaces. Also on linux side of taps, tcpdump captures `ICMP echo request` and `ICMP echo reply` on tap1 and only `request` on tap2 and only `reply` on tap3
+and this shows that the packet was actually sent to those interfaces. Also on linux side of taps, tcpdump captures `ICMP echo request` and `ICMP echo reply` on tap1 and only `request` on tap2 and only `reply` on tap3.
+
+
+* [VPP docs](https://docs.fd.io/vpp/19.04/span_doc.html)
+* [VPP CLI docs](https://docs.fd.io/vpp/19.04/clicmd_src_vnet_span.html)
