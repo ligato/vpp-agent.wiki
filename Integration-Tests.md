@@ -1,8 +1,6 @@
-# Integration Tests
+# VPP Integration
 
-## VPP Integration
-
-### Quick start 
+## Quick start 
 
 ##### Run integration tests with default VPP version
 ```sh
@@ -29,7 +27,7 @@
 ➤ ./tests/integration/vpp_integration.sh -test.v -test.run TestPing
 ```
 
-### Test cases
+## Test cases
   - test installing VPP (deb packages)
   - test starting VPP
   - test running VPP
