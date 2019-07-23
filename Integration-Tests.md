@@ -18,22 +18,27 @@ Test cases
 
 ## Quick start 
 
-###### Run integration tests for default VPP version
+###### Run integration tests with default VPP version
 ```sh
 ➤ make integration-tests
 ```
 
-###### Run integration tests for the supported version of VPP 19.08
+###### Run with the current supported version of VPP 19.08
 ```
 ➤ make integration-tests VPP_VERSION=1908
 ```
 
-###### Running in verbose mode
+###### Run in verbose mode
 ```
 ➤ ./tests/integration/vpp_integration.sh -test.v 
 ```
 
-###### Running specific test case
+###### Run specific test case
 ```
 ➤ ./tests/integration/vpp_integration.sh -test.run TestPing
+```
+
+###### Run specific test case in verbose mode
+```
+➤ ./tests/integration/vpp_integration.sh -test.v -test.run TestPing
 ```
