@@ -1,5 +1,7 @@
 # VPP Integration
 
+https://github.com/ligato/vpp-agent/blob/dev/tests/integration/README.md
+
 ## Quick start 
 
 ##### Run integration tests with default VPP version
