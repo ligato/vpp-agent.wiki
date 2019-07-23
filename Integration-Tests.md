@@ -9,9 +9,11 @@ https://github.com/ligato/vpp-agent/blob/dev/tests/integration/README.md
 ➤ make integration-tests
 ```
 
-##### Run with the current supported version of VPP 19.08
-```
+##### Run with the current supported version of some VPP release
+```sh
 ➤ make integration-tests VPP_VERSION=1908
+➤ make integration-tests VPP_VERSION=1904 # this is default
+➤ make integration-tests VPP_VERSION=1901
 ```
 
 ##### Run in verbose mode
