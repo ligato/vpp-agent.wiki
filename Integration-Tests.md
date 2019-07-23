@@ -2,19 +2,30 @@
 
 https://github.com/ligato/vpp-agent/blob/dev/tests/integration/README.md
 
-## Quick start 
+## Quick start (using Makefile)
 
-##### Run integration tests with default VPP version
+##### Run tests with the default VPP version
 ```sh
 make integration-tests
 ```
 
-##### Run with the current supported version of some VPP release
+##### Run tests with a specific version of some VPP release (has to be listed in `vpp.env`)
 ```sh
 make integration-tests VPP_VERSION=1908
 make integration-tests VPP_VERSION=1904 # this is default
 make integration-tests VPP_VERSION=1901
 ```
+
+### Running tests (using vpp_integration.sh script)
+
+Before running the tests via script you have to set `VPP_IMG` variable to the image that should be used. 
+The simplest way is to export it like this:
+
+```
+export VPP_IMG=ligato/vpp-base:19.04
+```
+
+To run with other images, check the `vpp.env` file for a list of supported ones.
 
 ##### Run in verbose mode
 ```
