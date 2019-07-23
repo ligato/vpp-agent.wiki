@@ -16,7 +16,7 @@ make integration-tests VPP_VERSION=1904 # this is default
 make integration-tests VPP_VERSION=1901
 ```
 
-### Running tests (using vpp_integration.sh script)
+## Running tests (using vpp_integration.sh script)
 
 Before running the tests via script you have to set `VPP_IMG` variable to the image that should be used. 
 The simplest way is to export it like this:
