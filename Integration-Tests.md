@@ -21,6 +21,7 @@ Test cases
 ###### Run integration tests for default VPP version
 ```sh
 ➤ make integration-tests
+```
 
 ###### Run integration tests for the supported version of VPP 19.08
 ```
