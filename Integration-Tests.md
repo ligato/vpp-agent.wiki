@@ -2,7 +2,34 @@
 
 ## VPP Integration
 
-Test cases
+### Quick start 
+
+##### Run integration tests with default VPP version
+```sh
+➤ make integration-tests
+```
+
+##### Run with the current supported version of VPP 19.08
+```
+➤ make integration-tests VPP_VERSION=1908
+```
+
+##### Run in verbose mode
+```
+➤ ./tests/integration/vpp_integration.sh -test.v 
+```
+
+##### Run specific test case
+```
+➤ ./tests/integration/vpp_integration.sh -test.run TestPing
+```
+
+##### Run specific test case in verbose mode
+```
+➤ ./tests/integration/vpp_integration.sh -test.v -test.run TestPing
+```
+
+### Test cases
   - test installing VPP (deb packages)
   - test starting VPP
   - test running VPP
@@ -15,30 +42,3 @@ Test cases
   - test connecting to VPP
     - check API compatibility
   - ...
-
-## Quick start 
-
-###### Run integration tests with default VPP version
-```sh
-➤ make integration-tests
-```
-
-###### Run with the current supported version of VPP 19.08
-```
-➤ make integration-tests VPP_VERSION=1908
-```
-
-###### Run in verbose mode
-```
-➤ ./tests/integration/vpp_integration.sh -test.v 
-```
-
-###### Run specific test case
-```
-➤ ./tests/integration/vpp_integration.sh -test.run TestPing
-```
-
-###### Run specific test case in verbose mode
-```
-➤ ./tests/integration/vpp_integration.sh -test.v -test.run TestPing
-```
