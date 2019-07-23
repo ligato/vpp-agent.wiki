@@ -1,4 +1,4 @@
-# VPP Integration
+# VPP Integration Tests
 
 https://github.com/ligato/vpp-agent/blob/dev/tests/integration/README.md
 
