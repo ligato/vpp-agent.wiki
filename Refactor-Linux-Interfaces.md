@@ -4,8 +4,8 @@ This document contains information related to refactor of the linux interfaces (
 
 ## Motivation
 
-### TAP
-Currently it's not possible to manage TAP interfaces in linux. The vpp-agent recognizes only special TAP interfaces that get created by VPP. 
+### TAP vs VPP
+The vpp-agent currently recognizes only special TAP interfaces that is created by VPP. This tap 
 
 The current linux interface API contains uses interface type `TAP_TO_VPP` for these special TAP interfaces. This often confuses users and also couples linux and VPP plugins.
 
@@ -13,9 +13,9 @@ The linux interface API defines `TapLink` used with `TAP_TO_VPP` type as:
 https://github.com/ligato/vpp-agent/blob/58f912a19e8362cb3b2f8a33402ff4b035cf8b98/api/models/linux/interfaces/interface.proto#L49-L51
 
 ## Use Cases
-1. Allow managing any linux interfaces (like VETH, TAP..) by agent that already existed in system.
-2. Create TAP interface in linux (without VPP) from agent.
-3. Avoid auto-deletion of linux interfaces that were not created by agent.
+1. Recognize all supported linux interfaces (like VETH, TAP..) in a system that already existed before the agent.
+2. Create linux TAP interface in a system using the agent.
+3. Avoid auto-deletion of linux interfaces that were not created by agent (resync).
 
 ## Proposal Overview
 
