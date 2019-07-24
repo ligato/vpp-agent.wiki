@@ -11,6 +11,9 @@ The current API of linux interface contains defines interface type `TAP_TO_VPP` 
 
 There is no linux interface type for generic TAP and it's not possible to currently manage such interface.
 
+### Network Namespaces
+The linux interfaces from non-default namespaces can be currently dumped only if the network namespaces is known by the agent. This can come from the desired configuration (NB).
+
 ## Use Cases
 1. Recognize all supported linux interfaces (like VETH, TAP..) in a system that already existed before the agent.
 2. Create linux TAP interface in a system using the agent.
