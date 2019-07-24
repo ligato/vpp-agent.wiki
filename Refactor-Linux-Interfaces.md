@@ -16,8 +16,9 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 
 ## Use Cases
 1. Recognize all supported linux interfaces (like VETH, TAP..) in a system that already existed before the agent.
-2. Create linux TAP interface in a system using the agent.
-3. Avoid auto-deletion of linux interfaces that were not created by agent (resync).
+2. Support creating all supported linux interfaces (VETH, TAP..) from the agent. *<-- created with alias*
+3. Avoid auto-deletion of linux interfaces that were not created by the agent (resync). *<-- distinguished by alias*
+4. ..
 
 ## Proposal Overview
 
