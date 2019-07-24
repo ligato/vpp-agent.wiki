@@ -57,7 +57,7 @@ message TapLink {
     string vpp_tap_if_name = 1;     /* Logical name of the VPP TAP interface (mandatory for TAP_TO_VPP) */
 };
 ```
-> https://github.com/ligato/vpp-agent/blob/master/api/models/linux/interfaces/interface.proto#L12-L51
+> source: https://github.com/ligato/vpp-agent/blob/master/api/models/linux/interfaces/interface.proto#L12-L51
 
 1. Deprecate linux interface type `TAP_TO_VPP` (?)
 2. Define a generic linux interface type `TAP`
