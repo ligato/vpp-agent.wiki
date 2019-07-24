@@ -30,9 +30,6 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 <details><summary>Current Linux Interface API</summary>
 <p>
 
-#### yes, even hidden code blocks!
-
-
 ```proto
 message Interface {
     enum Type {
