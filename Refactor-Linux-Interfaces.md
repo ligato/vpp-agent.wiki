@@ -26,8 +26,7 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 
 ### API
 
-
-<details><summary>Current Linux Interface API</summary>
+<details><summary>Current Linux Interface API (api/models/linux/interface.proto)</summary>
 <p>
 
 ```proto
