@@ -15,10 +15,13 @@ There is no linux interface type for generic TAP and it's not possible to curren
 The linux interfaces from non-default namespaces can be currently dumped only if the network namespaces is known by the agent. This can come from the desired configuration (NB).
 
 ## Use Cases
-1. Recognize all supported linux interfaces (like VETH, TAP..) in a system that already existed before the agent.
-2. Support creating all supported linux interfaces (VETH, TAP..) from the agent. *<-- created with alias*
-3. Avoid auto-deletion of linux interfaces that were not created by the agent (resync). *<-- distinguished by alias*
-4. ..
+1. Retrieve all supported linux interfaces that already exist in the system.
+   - should avoid deleting such interface
+2. Allow creating any supported linux interface using the agent.
+   - should support at least: loopback, VETH and TAP
+3. Allow managing linux TAP interface that is created by the VPP.
+   - should wait until it gets created
+4. ???
 
 ## Proposal Overview
 
