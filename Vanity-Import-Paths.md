@@ -1,8 +1,6 @@
 This document contains information about using vanity import paths for Go packages. 
 
-## Vanity Import Paths
-
-With vanity import paths it will be possible to retrieve Go packages using `ligato.io` domain. For example:
+With [vanity import paths](https://golang.org/cmd/go/#hdr-Remote_import_paths) it will be possible to retrieve Go packages using `ligato.io` domain. For example:
 
 ```sh
 # instead of this
@@ -38,7 +36,7 @@ Then we define the page that will be served to clients:
 
 ### Using canonical import path
 
-By using canonical import path we restrict downloading of the go packages only to the vanity import path. This will make go command fail when trying to download the package directly from GitHub.
+With [canonical import paths](https://golang.org/s/go14customimport) we can restrict download of the go packages only to the vanity import path. This will make go command fail when trying to download the package directly from GitHub.
 
 ```sh
 $ go get -v github.com/ligato/infra
