@@ -16,11 +16,11 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 
 ## Use Cases
 1. Retrieve all supported linux interfaces that already exist in the system.
-   - should avoid deleting such interface
+   - *should avoid deleting such interface*
 2. Allow creating any supported linux interface using the agent.
-   - should support at least: loopback, VETH and TAP
+   - *should support at least: loopback, VETH and TAP*
 3. Allow managing linux TAP interface that is created by the VPP.
-   - should wait until it gets created
+   - *should wait until it gets created*
 4. ???
 
 ## Proposal Overview
