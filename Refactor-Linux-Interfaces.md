@@ -26,10 +26,16 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 
 ### API
 
-<details><summary>Current Linux Interface API (api/models/linux/interface.proto)</summary>
+<details><summary>Current Linux Interface API </summary>
 <p>
 
 ```proto
+// api/models/linux/interface.proto
+syntax = "proto3";
+package linux.interfaces;
+// ...
+import "models/linux/namespace/namespace.proto";
+
 message Interface {
     enum Type {
         UNDEFINED = 0;
