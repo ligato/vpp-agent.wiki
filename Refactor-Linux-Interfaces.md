@@ -29,10 +29,10 @@ The linux interfaces from non-default namespaces can be currently dumped only if
 <details><summary>Current Linux Interface API </summary>
 <p>
 
-`api/models/linux/interface.proto`
+From `api/models/linux/interface.proto`:
 ```proto
-// api/models/linux/interface.proto
 syntax = "proto3";
+
 package linux.interfaces;
 // ...
 import "models/linux/namespace/namespace.proto";
