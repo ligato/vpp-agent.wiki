@@ -1,6 +1,6 @@
 This document contains information related to refactor of the linux interfaces (ifplugin) in vpp-agent.
 
-:warning: NOTE: This document is work in progress!
+:warning: **NOTE: This document is work in progress!**
 
 ## Motivation
 Currently it's not possible to manage TAP interfaces in linux, because the current API does not support it.
