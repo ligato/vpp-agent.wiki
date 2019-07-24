@@ -9,9 +9,7 @@ The vpp-agent currently recognizes only a special linux TAP interfaces that are 
 
 The current API of linux interface contains defines interface type `TAP_TO_VPP` for these special VPP-TAP interfaces. This often confuses users and also creates coupling between linux and VPP plugins.
 
-The linux interface API defines `TapLink` used with `TAP_TO_VPP` type as:
-https://github.com/ligato/vpp-agent/blob/58f912a19e8362cb3b2f8a33402ff4b035cf8b98/api/models/linux/interfaces/interface.proto#L49-L51
-
+There is no linux interface type for generic TAP and it's not possible to currently manage such interface.
 
 ## Use Cases
 1. Recognize all supported linux interfaces (like VETH, TAP..) in a system that already existed before the agent.
