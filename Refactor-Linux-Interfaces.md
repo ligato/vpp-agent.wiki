@@ -23,13 +23,16 @@ The linux interfaces from non-default namespaces can be currently dumped only if
    - *should wait until it gets created*
 4. ???
 
-## Proposal Overview
-
-The proposal is to define a generic interface type for linux TAP interfaces and look into other ways to keep information for the special linux TAP interfaces that get created by VPP.
 
 ### API
 
-**Current Linux Interface API**
+
+<details><summary>Current Linux Interface API</summary>
+<p>
+
+#### yes, even hidden code blocks!
+
+
 ```proto
 message Interface {
     enum Type {
@@ -73,6 +76,15 @@ message TapLink {
 };
 ```
 > source: https://github.com/ligato/vpp-agent/blob/master/api/models/linux/interfaces/interface.proto#L12-L51
+
+</p>
+</details>
+
+## Proposal Overview
+
+### TAP
+
+The proposal is to define a generic interface type for linux TAP interfaces and look into other ways to keep information for the special linux TAP interfaces that get created by VPP.
 
 1. Deprecate linux interface type `TAP_TO_VPP` (?)
 2. Define a generic linux interface type `TAP`
