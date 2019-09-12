@@ -4,9 +4,6 @@ Agentctl is a command line client to manage not only vpp-agent, but any agent bu
 
 https://docs.ligato.io/en/latest/tools/agentctl
 
-## Preview
-// TBD
-
 ## Usage
 
 To use pre-built version of agentctl, you can use official docker image `ligato/vpp-agent:dev` (`:latest` tag will be available in the next release 2.3.0). 
@@ -52,14 +49,131 @@ The agentctl can also be built using make target `make agentctl`.
 ## Setup
 
 The agentctl currently uses various NB access provided by Ligato agents:
-- Agent host instance running on `127.0.0.1` (use option `-H`/`--host` or env var `AGENT_HOST` to change this)
-- GRPC running on port `9111` by default (use option `--grpc-port` to change this)
-- REST running on port `9191` by default (use option `--http-port` to change this)
-- ETCD datastore used by the agent on `127.0.0.1:2379 `by default (use option `--etcd-endpoints` or env var `ETCD_ENDPOINTS` to change this)
+- Agent host instance running on `127.0.0.1` 
+  - use option `-H`/`--host` or env var `AGENT_HOST` to change this
+- GRPC running on port `9111` by default
+  - use option `--grpc-port` to change this
+- REST running on port `9191` by default
+  - use option `--http-port` to change this
+- ETCD datastore used by the agent on `127.0.0.1:2379 `by default 
+  - use option `--etcd-endpoints` or env var `ETCD_ENDPOINTS` to change this
 
 The option `-H`/`--host` is used for both GRPC and REST access.
 
 ## Examples
+
+### Model
+
+The `model` subcommand provides information about models.
+
+```
+Manage known models
+
+Usage:
+  agentctl model [OPTIONS] COMMAND
+
+Commands:
+  inspect     Display detailed information on one or more models
+  ls          List models
+
+Options:
+  -h, --help   help for model
+```
+
+To list all supported models, run:
+
+```
+➤ agentctl model list
+MODEL                       KEY PREFIX                             PROTO NAME                        
+linux.interfaces.interface  config/linux/interfaces/v2/interface/  linux.interfaces.Interface        
+linux.l3.arp                config/linux/l3/v2/arp/                linux.l3.ARPEntry                 
+linux.l3.route              config/linux/l3/v2/route/              linux.l3.Route                    
+netalloc.ip                 config/netalloc/v1/ip/                 netalloc.IPAllocation             
+vpp.abfs.abf                config/vpp/abfs/v2/abf/                vpp.abf.ABF                       
+vpp.acls.acl                config/vpp/acls/v2/acl/                vpp.acl.ACL                       
+vpp.arp                     config/vpp/v2/arp/                     vpp.l3.ARPEntry                   
+vpp.dhcp-proxy              config/vpp/v2/dhcp-proxy/              vpp.l3.DHCPProxy                  
+vpp.exception               config/vpp/v2/exception/               vpp.punt.Exception                
+vpp.interfaces              config/vpp/v2/interfaces/              vpp.interfaces.Interface          
+vpp.ipredirect              config/vpp/v2/ipredirect/              vpp.punt.IPRedirect               
+vpp.ipscanneigh-global      config/vpp/v2/ipscanneigh-global       vpp.l3.IPScanNeighbor             
+vpp.ipsec.sa                config/vpp/ipsec/v2/sa/                vpp.ipsec.SecurityAssociation     
+vpp.ipsec.spd               config/vpp/ipsec/v2/spd/               vpp.ipsec.SecurityPolicyDatabase  
+vpp.l2.bridge-domain        config/vpp/l2/v2/bridge-domain/        vpp.l2.BridgeDomain               
+vpp.l2.fib                  config/vpp/l2/v2/fib/                  vpp.l2.FIBEntry                   
+vpp.l2.xconnect             config/vpp/l2/v2/xconnect/             vpp.l2.XConnectPair               
+vpp.nat.dnat44              config/vpp/nat/v2/dnat44/              vpp.nat.DNat44                    
+vpp.nat.nat44-global        config/vpp/nat/v2/nat44-global         vpp.nat.Nat44Global               
+vpp.proxyarp-global         config/vpp/v2/proxyarp-global          vpp.l3.ProxyARP                   
+vpp.route                   config/vpp/v2/route/                   vpp.l3.Route                      
+vpp.span                    config/vpp/v2/span/                    vpp.interfaces.Span               
+vpp.srv6.localsid           config/vpp/srv6/v2/localsid/           vpp.srv6.LocalSID                 
+vpp.srv6.policy             config/vpp/srv6/v2/policy/             vpp.srv6.Policy                   
+vpp.srv6.steering           config/vpp/srv6/v2/steering/           vpp.srv6.Steering                 
+vpp.stn.rule                config/vpp/stn/v2/rule/                vpp.stn.Rule                      
+vpp.tohost                  config/vpp/v2/tohost/                  vpp.punt.ToHost                   
+vpp.vrf-table               config/vpp/v2/vrf-table/               vpp.l3.VrfTable                   
+```
+
+To show details about specific model, run:
+
+```
+➤ agentctl model inspect vpp.interfaces
+[
+  {
+    "Name": "vpp.interfaces",
+    "Module": "vpp",
+    "Type": "interfaces",
+    "Version": "v2",
+    "KeyPrefix": "config/vpp/v2/interfaces/",
+    "ProtoName": "vpp.interfaces.Interface",
+    "Location": "models/vpp/interfaces/interface.proto"
+  }
+]
+```
+
+### Dump
+
+The `dump` subcommand dumps running state from the scheduler. This command uses name of the model to specify what to dump. You can also pick different view type for the dump (uses `cached` view by default).
+
+```
+Dump running state
+
+Usage:
+  agentctl dump MODEL
+
+Aliases:
+  dump, d
+
+Examples:
+
+ To dump VPP interfaces run:
+  $ agentctl dump vpp.interfaces
+
+ To use different dump view use --view flag:
+  $ agentctl dump --view=NB vpp.interfaces
+
+ For a list of all supported models that can be dumped run:
+  $ agentctl model list
+
+ To specify the HTTP address of the agent use --host flag:
+  $ agentctl --host 172.17.0.3 dump vpp.interfaces
+
+
+Options:
+  -h, --help          help for dump
+  -v, --view string   Dump view type: cached, NB, SB (default "cached")
+```
+
+To dump VPP interfaces, run:
+
+```
+➤ agentctl dump vpp.interfaces
+KEY                                        VALUE                        ORIGIN    METADATA                                                  
+config/vpp/v2/interfaces/UNTAGGED-local0   [vpp.interfaces.Interface]   from-SB   map[IPAddresses:<nil> SwIfIndex:0 TAPHostIfName: Vrf:0]   
+                                           name: "UNTAGGED-local0"                                                                          
+                                           type: SOFTWARE_LOOPBACK                                                                          
+```
 
 ### Status
 
@@ -88,4 +202,111 @@ vpp.vrf-table            id/0/protocol/IPV6                              obtaine
                          vpp/interface/UNTAGGED-local0/link-state/DOWN   obtained    
 ```
 
+### KVDB
+
+The `kvdb` subcommand managed data stored in KV datastore.
+
+```
+Manage agent data in KVDB
+
+Usage:
+  agentctl kvdb [OPTIONS] COMMAND
+
+Aliases:
+  kvdb, kv
+
+Commands:
+  del         Delete key-value entry from KVDB
+  get         Get key-value entry from KVDB
+  list        List key-value entries from KVDB
+  put         Put key-value entry into KVDB
+
+Options:
+  -h, --help   help for kvdb
+```
+
+### VPP
+
+The `vpp` subcommand manages the connected VPP instance.
+
+```
+Manage VPP instance
+
+Usage:
+  agentctl vpp [OPTIONS] COMMAND
+
+Commands:
+  cli         Execute VPP CLI command
+  info        Retrieve info about VPP
+
+Options:
+  -h, --help   help for vpp
+```
+
+### Log
+
+The `log` subcommand manages the logging of the agent instance.
+
+```
+Manage agent logging
+
+Usage:
+  agentctl log [OPTIONS] COMMAND
+
+Commands:
+  list        Show vppagent logs
+  set         Set vppagent logger type
+
+Options:
+  -h, --help   help for log
+```
+
+### Import
+
+The `import` subcommand can be used to import config data from file using GRPC or ETCD.
+
+```
+Import config data from file
+
+Usage:
+  agentctl import file [flags]
+
+Examples:
+
+ To import file contents into Etcd, run:
+  $ cat input.txt
+  config/vpp/v2/interfaces/loop1 {"name":"loop1","type":"SOFTWARE_LOOPBACK"}
+  config/vpp/l2/v2/bridge-domain/bd1 {"name":"bd1"}
+  $ agentctl import input.txt
+
+ To import it via gRPC, include --grpc flag:
+  $ agentctl import --grpc=localhost:9111 input.txt
+
+FILE FORMAT
+
+ Contents of the import file must contain single key-value pair per line:
+
+    <key1> <value1>
+    <key2> <value2>
+    ...
+    <keyN> <valueN>
+
+ Empty lines and lines starting with '#' are ignored.
+
+KEY FORMAT
+
+ Keys can be defined in two ways:
+
+    - full: 	/vnf-agent/vpp1/config/vpp/v2/interfaces/iface1
+    - short:	config/vpp/v2/interfaces/iface1
+ 
+ For short keys, the import command uses microservice label defined with --service-label.
+
+
+Options:
+      --grpc         Enable to import config via gRPC
+  -h, --help         help for import
+  -t, --time uint    Timeout (in seconds) to wait for server response (default 30)
+      --txops uint   Number of ops per transaction (default 128)
+```
 
