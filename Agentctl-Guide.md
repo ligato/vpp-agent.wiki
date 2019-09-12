@@ -51,14 +51,13 @@ The agentctl can also be built using make target `make agentctl`.
 The agentctl currently uses various NB access provided by Ligato agents:
 - Agent host instance running on `127.0.0.1` 
   - use option `-H`/`--host` or env var `AGENT_HOST` to change this
+  - this is used for both GRPC and REST access
 - GRPC running on port `9111` by default
   - use option `--grpc-port` to change this
 - REST running on port `9191` by default
   - use option `--http-port` to change this
 - ETCD datastore used by the agent on `127.0.0.1:2379 `by default 
   - use option `--etcd-endpoints` or env var `ETCD_ENDPOINTS` to change this
-
-The option `-H`/`--host` is used for both GRPC and REST access.
 
 ## Examples
 
