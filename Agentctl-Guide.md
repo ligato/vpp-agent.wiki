@@ -1,12 +1,19 @@
-# Intro
+## Intro
 
 Agentctl is a command line client to manage not only vpp-agent, but any agent built with Ligato framework.
 
 https://docs.ligato.io/en/latest/tools/agentctl
 
+### Table of contents
+
+- [Intro](#intro)
+- [Usage](#usage)
+- [Setup](#setup)
+- [Subcommands](#subcommands)
+
 ## Usage
 
-To use pre-built version of agentctl, you can use official docker image `ligato/vpp-agent:dev` (`:latest` tag will be available in the next release 2.3.0). 
+To use pre-built version of agentctl, you can use official docker image `ligato/vpp-agent:dev` (the `:latest` tag will be available in the next release 2.3.0).
 
 ```
 ➤ docker run --rm -it ligato/vpp-agent:dev agentctl
@@ -46,7 +53,7 @@ Run "agentctl COMMAND --help" for more information about a command.
 
 The agentctl can also be built using make target `make agentctl`.
 
-## Setup
+### Setup
 
 The agentctl currently uses various NB access provided by Ligato agents:
 - Agent host instance running on `127.0.0.1` 
@@ -59,7 +66,18 @@ The agentctl currently uses various NB access provided by Ligato agents:
 - ETCD datastore used by the agent on `127.0.0.1:2379 `by default 
   - use option `--etcd-endpoints` or env var `ETCD_ENDPOINTS` to change this
 
-## Examples
+## Subcommands
+
+List of agentctl subcommands:
+
+- [model](#model)
+- [dump](#dump)
+- [status](#status)
+- [kvdb](#kvdb)
+- [vpp](#vpp)
+- [import](#import)
+- [generate](#generate)
+- [log](#log)
 
 ### Model
 
@@ -137,7 +155,7 @@ To show details about specific model, run:
 
 ### Dump
 
-<details><summary>The <code>dump</code> subcommand dumps running state from the scheduler. This command uses name of the model to specify what to dump. You can also pick different view type for the dump (uses <code>cached</code> view by default).</summary>
+<details><summary>The <code>dump</code> subcommand dumps running state from the scheduler.</summary>
 <p>
 
 
@@ -173,6 +191,8 @@ Options:
 </p>
 </details>
 
+It uses model name to specify what to dump and provides 3 different view types (uses <code>cached</code> view by default).
+
 To dump VPP interfaces, run:
 
 ```
@@ -189,25 +209,31 @@ This command retrieves agent current status from the scheduler and lists all the
 
 ```
 ➤ agentctl status
-MODEL                    NAME                                            STATE      DETAILS   LAST OP   ERROR     
-vpp.nat.nat44-global                                                     obtained                                 
-vpp.interfaces           UNTAGGED-local0                                 obtained                                 
-vpp.ipscanneigh-global                                                   obtained                                 
-vpp.proxyarp-global                                                      obtained                                 
-vpp.route                vrf/0/dst/0.0.0.0/0/gw/0.0.0.0                  obtained                                 
-vpp.route                vrf/0/dst/0.0.0.0/32/gw/0.0.0.0                 obtained                                 
-vpp.route                vrf/0/dst/224.0.0.0/4/gw/0.0.0.0                obtained                                 
-vpp.route                vrf/0/dst/240.0.0.0/4/gw/0.0.0.0                obtained                                 
-vpp.route                vrf/0/dst/255.255.255.255/32/gw/0.0.0.0         obtained                                 
-vpp.route                vrf/0/dst/::/0/gw/::                            obtained                                 
-vpp.route                vrf/0/dst/fe80::/10/gw/::                       obtained                                 
-vpp.vrf-table            id/0/protocol/IPV4                              obtained                                 
-vpp.vrf-table            id/0/protocol/IPV6                              obtained                                 
-                         linux/interface/host-name/eth0                  obtained                                 
-                         linux/interface/host-name/lo                    obtained                                 
-                         linux/microservice/agent1                       obtained                                 
-                         linux/microservice/myagent                      obtained                                 
-                         vpp/interface/UNTAGGED-local0/link-state/DOWN   obtained    
+MODEL                    NAME                                            STATE        DETAILS            LAST OP   ERROR                                             
+vpp.l2.bridge-domain     bd1                                             CONFIGURED                      UPDATE                                                      
+                         vpp/bd/bd1/interface/loop1                      CONFIGURED                      UPDATE                                                      
+                         vpp/bd/bd1/interface/loop2                      PENDING      interface-exists   CREATE                                                      
+vpp.nat.nat44-global                                                     obtained                                                                                    
+vpp.interfaces           UNTAGGED-local0                                 obtained                                                                                    
+vpp.interfaces           loop1                                           CONFIGURED                      UPDATE                                                      
+vpp.interfaces           loop2                                           INVALID                         CREATE    VPP interface type MEMIF must have link defined   
+vpp.ipscanneigh-global                                                   obtained                                                                                    
+vpp.proxyarp-global                                                      obtained                                                                                    
+vpp.route                vrf/0/dst/0.0.0.0/0/gw/0.0.0.0                  obtained                                                                                    
+vpp.route                vrf/0/dst/0.0.0.0/32/gw/0.0.0.0                 obtained                                                                                    
+vpp.route                vrf/0/dst/224.0.0.0/4/gw/0.0.0.0                obtained                                                                                    
+vpp.route                vrf/0/dst/240.0.0.0/4/gw/0.0.0.0                obtained                                                                                    
+vpp.route                vrf/0/dst/255.255.255.255/32/gw/0.0.0.0         obtained                                                                                    
+vpp.route                vrf/0/dst/::/0/gw/::                            obtained                                                                                    
+vpp.route                vrf/0/dst/fe80::/10/gw/::                       obtained                                                                                    
+vpp.vrf-table            id/0/protocol/IPV4                              obtained                                                                                    
+vpp.vrf-table            id/0/protocol/IPV6                              obtained                                                                                    
+                         linux/interface/host-name/eth0                  obtained                                                                                    
+                         linux/interface/host-name/lo                    obtained                                                                                    
+                         linux/microservice/agent1                       obtained                                                                                    
+                         linux/microservice/myagent                      obtained                                                                                    
+                         vpp/interface/UNTAGGED-local0/link-state/DOWN   obtained                                                                                    
+                         vpp/interface/loop1/link-state/DOWN             obtained                                                                                    
 ```
 
 ### KVDB
@@ -259,27 +285,13 @@ Options:
 </p>
 </details>
 
-### Log
-
-<details><summary>The  <code>log</code> subcommand manages the logging of the agent instance.</summary>
-<p>
+To run VPP CLI command, run:
 
 ```
-Manage agent logging
-
-Usage:
-  agentctl log [OPTIONS] COMMAND
-
-Commands:
-  list        Show vppagent logs
-  set         Set vppagent logger type
-
-Options:
-  -h, --help   help for log
+➤ agentctl vpp cli show version
+# show version
+vpp v19.08-rc2~12-g1c586de48~b37 built by root on 9ce218d4b187 at Wed Aug 21 17:50:31 UTC 2019
 ```
-
-</p>
-</details>
 
 ### Import
 
@@ -334,3 +346,93 @@ Options:
 </p>
 </details>
 
+The import command supports importing via GRPC which can be enabled with `--grpc` option.
+
+To import config data from file, run:
+
+```
+➤ cat ./myconfig
+config/vpp/v2/interfaces/loop1 {"name":"loop1","type":"SOFTWARE_LOOPBACK"}
+config/vpp/v2/interfaces/loop2 {"name":"loop2","type":"MEMIF"}
+config/vpp/l2/v2/bridge-domain/bd1 {"name":"bd1","interfaces":[{"name":"loop1"},{"name":"loop2"}]}
+
+➤ agentctl --service-label=agent1 import ./myconfig
+importing 3 key vals
+ - /vnf-agent/agent1/config/vpp/v2/interfaces/loop1
+ - /vnf-agent/agent1/config/vpp/v2/interfaces/loop2
+ - /vnf-agent/agent1/config/vpp/l2/v2/bridge-domain/bd1
+commiting tx with 3 ops
+```
+
+The import file supports full version of keys including agent namespace (microservice label) or short keys which require setting `--service-label` option.
+
+### Generate
+
+<details><summary>The <code>generate</code> subcommand can be used to generate config samples for models.</summary>
+<p>
+
+
+```
+Generate config samples
+
+Usage:
+  agentctl generate MODEL
+
+Aliases:
+  generate, gen
+
+Options:
+  -f, --format string   Output formats: json, yaml (default "json")
+  -h, --help            help for generate
+      --oneline         Print output as single line (only json format)
+```
+
+</p>
+</details>
+
+To generate config sample for VPP route, run:
+
+```
+➤ agentctl generate vpp.route
+{
+  "type": "INTRA_VRF",
+  "vrf_id": 0,
+  "dst_network": "",
+  "next_hop_addr": "",
+  "outgoing_interface": "",
+  "weight": 0,
+  "preference": 0,
+  "via_vrf_id": 0
+}
+```
+
+### Log
+
+<details><summary>The  <code>log</code> subcommand manages the logging of the agent instance.</summary>
+<p>
+
+```
+Manage agent logging
+
+Usage:
+  agentctl log [OPTIONS] COMMAND
+
+Commands:
+  list        Show vppagent logs
+  set         Set vppagent logger type
+
+Options:
+  -h, --help   help for log
+```
+
+</p>
+</details>
+
+To list current loggers and their log levels, run `log list`.
+
+To set log level for specific logger, run:
+
+```
+➤ agentctl log set kvscheduler debug
+logger kvscheduler has been set to level debug
+```
