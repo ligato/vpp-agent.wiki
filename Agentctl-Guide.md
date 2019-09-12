@@ -63,7 +63,8 @@ The agentctl currently uses various NB access provided by Ligato agents:
 
 ### Model
 
-The `model` subcommand provides information about models.
+<details><summary>The <code>model</code> subcommand provides information about models.</summary>
+<p>
 
 ```
 Manage known models
@@ -78,6 +79,9 @@ Commands:
 Options:
   -h, --help   help for model
 ```
+
+</p>
+</details>
 
 To list all supported models, run:
 
@@ -133,7 +137,9 @@ To show details about specific model, run:
 
 ### Dump
 
-The `dump` subcommand dumps running state from the scheduler. This command uses name of the model to specify what to dump. You can also pick different view type for the dump (uses `cached` view by default).
+<details><summary>The <code>dump</code> subcommand dumps running state from the scheduler. This command uses name of the model to specify what to dump. You can also pick different view type for the dump (uses <code>cached</code> view by default).</summary>
+<p>
+
 
 ```
 Dump running state
@@ -163,6 +169,9 @@ Options:
   -h, --help          help for dump
   -v, --view string   Dump view type: cached, NB, SB (default "cached")
 ```
+
+</p>
+</details>
 
 To dump VPP interfaces, run:
 
@@ -203,7 +212,8 @@ vpp.vrf-table            id/0/protocol/IPV6                              obtaine
 
 ### KVDB
 
-The `kvdb` subcommand managed data stored in KV datastore.
+<details><summary>The <code>kvdb</code> subcommand managed data stored in KV datastore.</summary>
+<p>
 
 ```
 Manage agent data in KVDB
@@ -224,9 +234,13 @@ Options:
   -h, --help   help for kvdb
 ```
 
+</p>
+</details>
+
 ### VPP
 
-The `vpp` subcommand manages the connected VPP instance.
+<details><summary>The <code>vpp</code> subcommand manages the connected VPP instance.</summary>
+<p>
 
 ```
 Manage VPP instance
@@ -242,9 +256,13 @@ Options:
   -h, --help   help for vpp
 ```
 
+</p>
+</details>
+
 ### Log
 
-The `log` subcommand manages the logging of the agent instance.
+<details><summary>The  <code>log</code> subcommand manages the logging of the agent instance.</summary>
+<p>
 
 ```
 Manage agent logging
@@ -260,9 +278,13 @@ Options:
   -h, --help   help for log
 ```
 
+</p>
+</details>
+
 ### Import
 
-The `import` subcommand can be used to import config data from file using GRPC or ETCD.
+<details><summary>The <code>import</code> subcommand can be used to import config data from file using GRPC or ETCD.</summary>
+<p>
 
 ```
 Import config data from file
@@ -308,4 +330,7 @@ Options:
   -t, --time uint    Timeout (in seconds) to wait for server response (default 30)
       --txops uint   Number of ops per transaction (default 128)
 ```
+
+</p>
+</details>
 
