@@ -5,13 +5,14 @@ Agentctl is intended to be utility application providing CLI access for users to
 https://docs.ligato.io/en/latest/tools/agentctl/
 
 ## Preview
-
 // TBD
 
 ## Usage
 
+The agentctl is available as part of official docker image `ligato/vpp-agent:dev` (`:latest` tag will be available in the next release 2.3.0). 
+
 ```
-$ agentctl
+$ docker run --rm -it ligato/vpp-agent:dev agentctl
      ___                    __  ________  __
     /   | ____ ____  ____  / /_/ ____/ /_/ /
    / /| |/ __ '/ _ \/ __ \/ __/ /   / __/ / 
@@ -44,6 +45,5 @@ Options:
       --version                  version for agentctl
 
 Run "agentctl COMMAND --help" for more information about a command.
-
 ```
 
