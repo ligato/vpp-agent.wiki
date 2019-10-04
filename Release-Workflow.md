@@ -1,17 +1,16 @@
-# Versioning (Tags)
+# Versioning
 
-All new releases are preferably tagged by using [semantic versioning](https://semver.org/) format. 
-* Always use full format: `MAJOR.MINOR.PATCH` (e.g. **v2.0.0**)
-
-# Development
-
-All new development is merged into development branch (`dev`). The development branch should be tagged with an _alpha_ version of next release.
+Versions should follow [semantic versioning](https://semver.org/) format. Version tags must always use full format: `v<MAJOR>.<MINOR>.<PATCH>` (e.g. `v2.3.0`).
 
 # Releases
 
+## Development
+
+All new development is done on development branch (`dev`) by merging GitHub PRs into `dev` branch. When starting new release cycle, the development branch should be tagged with an _alpha_ version of the next release.
+
 ## New Release
 
-New releases increase major or minor number for the release version. 
+New releases are releases that increase major or minor number for the version. New releases are prepared on _release_ branches, e.g.  release `2.3.0` would be prepared in branch `release/2.3.x`.
 
 Release process consists of following steps:
 1. create new release branch `release/<MAJOR>.<MINOR>.x` based on `dev` branch (e.g. release `2.3.0` would have `release/2.3.x`)
@@ -35,8 +34,8 @@ Then the tag is pushed to the upstream repository (`git push --tags upstream`). 
 - release title: `Release 2.0.0`
 - description: `See [Release notes](https://github.com/ligato/vpp-agent/blob/master/CHANGELOG.md#v2.0.0)`
 
-## Patch Releases
+## Patch Release
 
-For patch releases, new release branch is created (if doesn't exist yet) based on the last release from same minor version. The release branch has name in following format: `release/2.0.x`.
+Patch releases are , new release branch is created (if doesn't exist yet) based on the last release from same minor version. The release branch has name in following format: `release/2.0.x`.
 
 Then all the necessary fixes are cherry-picked to this release branch, after that the `CHANGELOG.md` file is updated with relevant information and new tag is created for the respective patch version. After that the release branch can be merged into `dev` branch (used to sync CHANGELOG).
