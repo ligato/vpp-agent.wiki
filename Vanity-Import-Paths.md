@@ -20,7 +20,7 @@ To make this work, the webserver running on ligato.io has to serve proper meta t
 
 #### Add redirect
 
-First we setup redirect for `/vpp-agent` path using `_redirects` file:
+First we setup redirect for `/vpp-agent` path in the file `_redirects`:
 
 ```
 /vpp-agent* go-get=1 /golang/vpp-agent.html 200
