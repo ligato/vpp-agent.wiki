@@ -48,7 +48,7 @@ github.com/ligato/infra (download)
 package github.com/ligato/infra: code in directory /go/src/github.com/ligato/infra expects import "ligato.io/pkg/infra"
 ```
 
-To define the canonical import path we add following comment:
+To define the canonical import path we add following comment to package declaration:
 
 ```go
 package main // import "ligato.io/vpp-agent/cmd/vpp-agent"
