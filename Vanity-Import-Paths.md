@@ -9,7 +9,7 @@ With [vanity import paths](https://golang.org/cmd/go/#hdr-Remote_import_paths) i
 go get github.com/ligato/vpp-agent
 
 # users can use
-go get ligato.io/vpp-agent
+go get go.ligato.io/vpp-agent
 ```
 
 ### Setting up webserver
