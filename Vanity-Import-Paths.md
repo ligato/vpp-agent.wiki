@@ -2,7 +2,7 @@ This document contains information about using vanity import paths for Go packag
 
 ## What is Vanity Import Path?
 
-With [vanity import paths](https://golang.org/cmd/go/#hdr-Remote_import_paths) it will be possible to retrieve Go packages using `ligato.io` domain. For example:
+With [vanity import paths](https://golang.org/cmd/go/#hdr-Remote_import_paths) it will be possible to retrieve Go packages using custom domain. For example:
 
 ```sh
 # instead of this
