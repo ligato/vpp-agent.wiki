@@ -1,1 +1,0 @@
-This document provides information about working with Protobuf files (`.proto`), using Protobuf compiler (`protoc`) and generating Go code from proto files.
