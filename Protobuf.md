@@ -2,5 +2,4 @@ This document provides info about working with Protobuf files and using Protobuf
 
 ## Protobuf files location
 
-- All Protobuf files (`.proto`) should go into directory `proto` in root of the repository.
-- Third-pary Protobuf files, that are imported in the `.proto` files, should go into `proto` directory.
+All Project Protobuf files (`.proto`) should go into directory `proto` in root of the repository. This includes third-pary Protobuf files, that are imported in the `.proto` files.
