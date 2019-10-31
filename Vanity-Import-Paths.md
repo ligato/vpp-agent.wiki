@@ -54,5 +54,7 @@ To define the canonical import path we add following comment to package declarat
 package main // import "ligato.io/vpp-agent/cmd/vpp-agent"
 ```
 
+There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
+
 ## References
 - https://sagikazarmark.hu/blog/vanity-import-paths-in-go/
