@@ -2,7 +2,7 @@
 
 ```sh
 # run in a container with shared IPC and mounted /run from VPP container's /run/vpp
-docker run --rm -it --ipc="container:dcc33c2ee967" -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base:1904 vpp_get_stats ls
+docker run --rm -it --ipc="container:dcc33c2ee967" -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base vpp_get_stats ls
 /sys/vector_rate
 /sys/input_rate
 /sys/last_update
@@ -32,5 +32,5 @@ docker run --rm -it --ipc="container:dcc33c2ee967" -v /var/lib/docker/overlay2/e
 vpp#
 
 # or via another ad-hoc conainer
- docker run --rm -it -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base:1904 vppctl
+ docker run --rm -it -v /var/lib/docker/overlay2/ed6f1cf6b67ee816c2aaa6199b750066b8e94802da3c7a5d5bfdd2daef97589b/merged/run/vpp:/run/vpp ligato/vpp-base vppctl
 ```
