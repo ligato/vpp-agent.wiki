@@ -8,7 +8,7 @@ we need to do following for each VPP version:
 
 To achieve multi-version support in the same build we need to pick the right implementation during runtime. Upon connecting to VPP we do a compatibility check by checking a list of binapi message. We try each include version one by one until we find one for which all messages pass the compatibility check.
 
-https://github.com/ligato/vpp-agent/blob/dev/plugins/vpp/handlers.go#L85
+[VPP handlers](https://github.com/ligato/vpp-agent/blob/dev/plugins/vpp/handlers.go#L85)
 
 [binapi]: https://github.com/ligato/vpp-agent/tree/dev/plugins/vpp/binapi
 [core]: https://github.com/ligato/vpp-agent/blob/dev/plugins/govppmux/vppcalls/vpp_handler_api.go#L27
