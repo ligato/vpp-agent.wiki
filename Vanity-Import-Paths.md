@@ -40,6 +40,9 @@ Then we define the page that will be served to clients:
 
 ### Using canonical import path
 
+
+⚠️ NOTE: There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
+
 With [canonical import paths](https://golang.org/s/go14customimport) we can restrict download of the go packages only to the vanity import path. This will make go command fail when trying to download the package directly from GitHub.
 
 ```sh
@@ -51,11 +54,8 @@ package github.com/ligato/infra: code in directory /go/src/github.com/ligato/inf
 To define the canonical import path we add following comment to package declaration:
 
 ```go
-// this was used before Go modules!!
 package main // import "ligato.io/vpp-agent/cmd/vpp-agent"
 ```
-
-⚠️ NOTE: There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
 
 ## References
 - https://sagikazarmark.hu/blog/vanity-import-paths-in-go/
