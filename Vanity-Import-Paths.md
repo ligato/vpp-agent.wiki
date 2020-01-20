@@ -51,10 +51,11 @@ package github.com/ligato/infra: code in directory /go/src/github.com/ligato/inf
 To define the canonical import path we add following comment to package declaration:
 
 ```go
+// this was used before Go modules!!
 package main // import "ligato.io/vpp-agent/cmd/vpp-agent"
 ```
 
-There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
+⚠️ NOTE: There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
 
 ## References
 - https://sagikazarmark.hu/blog/vanity-import-paths-in-go/
