@@ -2134,10 +2134,14 @@ cd vpp-agent
 bash ./scripts/run_perf_test.sh
 ``` 
 
-Here's example of perf test output:
+:warning: Please checkout branch `testing` if the following PR is not yet merged:
+
+![GitHub issue/pull request detail](https://img.shields.io/github/pulls/detail/state/ligato/vpp-agent/1630?logo=github)
+
+Here's perf test output:
 
 <details>
-   <summary>perf test output</summary>
+   <summary><b>perf test output</b> [open]</summary>
 
 ```sh
 ➤ AGENT_IMG=dev_vpp_agent bash ./scripts/run_perf_test.sh 1000 10 10
