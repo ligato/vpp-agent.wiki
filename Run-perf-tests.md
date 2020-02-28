@@ -1,3 +1,5 @@
+This document provides info how to run performance tests for VPP Agent along with metrics collection by Prometheus and sample dashboard in Grafana.
+
 ## Prepare
 
 Before we start, we create docker network for agent and prometheus+grafana so they can access each other based on their container names. This makes the cofiguration files simpler and we don't need to lookup IP addresses.
@@ -2131,6 +2133,130 @@ cd vpp-agent
 # run basic perf test
 bash ./scripts/run_perf_test.sh
 ``` 
+
+Here's example of perf test output:
+
+<details>
+   <summary>perf test output</summary>
+```sh
+➤ AGENT_IMG=dev_vpp_agent bash ./scripts/run_perf_test.sh 1000 10 10
+Starting perf test run: 1000-req
+Preparing PERF testing..
+================================================================================
+ PERF TEST - grpc-perf
+================================================================================
+report dir: /report
+
+settings:
+ - requests per client: 1000
+ - tunnels per request: 10
+ - clients: 10
+--------------------------------------------------------------------------------
+-> compiling test client grpc-perf..
+-> starting VPP (/usr/bin/vpp).. ok! (PID:641)
+-> starting agent.. ok! (PID:647)
+-> sleeping for 5 seconds before starting test
+-> starting grpc-perf test..
+--------------------------------------------------------------
+time="2020-02-28 09:58:37.22111" level=info msg="Starting agent version: v3.1.0-dev" BuildDate="Mon Jan  1 00:00:00 UTC 0001" CommitHash=unknown loc="agent/agent.go(134)" logger=agent
+time="2020-02-28 09:58:37.22162" level=info msg="Agent started with 1 plugins (took 0s)" loc="agent/agent.go(179)" logger=agent
+INFO[0001] Configuring memif interfaces..               
+INFO[0001] ----------------------------------------     
+INFO[0001]  SETTINGS:                                   
+INFO[0001] ----------------------------------------     
+INFO[0001]  -> Clients: 10                              
+INFO[0001]  -> Requests: 1000                           
+INFO[0001]  -> Tunnels per request: 10                  
+INFO[0001] ----------------------------------------     
+INFO[0001] Launching all clients..                      
+INFO[0004] client #8 - progress  20% -> 200 tunnels took 3.254s (61.5 tunnels/sec) 
+INFO[0004] client #9 - progress  20% -> 200 tunnels took 3.646s (54.9 tunnels/sec) 
+INFO[0005] client #4 - progress  20% -> 200 tunnels took 3.817s (52.4 tunnels/sec) 
+INFO[0005] client #1 - progress  20% -> 200 tunnels took 3.946s (50.7 tunnels/sec) 
+INFO[0005] client #2 - progress  20% -> 200 tunnels took 3.956s (50.6 tunnels/sec) 
+INFO[0005] client #3 - progress  20% -> 200 tunnels took 3.968s (50.4 tunnels/sec) 
+INFO[0005] client #6 - progress  20% -> 200 tunnels took 4.000s (50.0 tunnels/sec) 
+INFO[0005] client #5 - progress  20% -> 200 tunnels took 4.039s (49.5 tunnels/sec) 
+INFO[0005] client #7 - progress  20% -> 200 tunnels took 4.124s (48.5 tunnels/sec) 
+INFO[0005] client #0 - progress  20% -> 200 tunnels took 4.168s (48.0 tunnels/sec) 
+INFO[0007] client #8 - progress  40% -> 200 tunnels took 3.327s (60.1 tunnels/sec) 
+INFO[0007] client #9 - progress  40% -> 200 tunnels took 3.111s (64.3 tunnels/sec) 
+INFO[0007] client #4 - progress  40% -> 200 tunnels took 2.958s (67.6 tunnels/sec) 
+INFO[0008] client #1 - progress  40% -> 200 tunnels took 2.856s (70.0 tunnels/sec) 
+INFO[0008] client #2 - progress  40% -> 200 tunnels took 2.865s (69.8 tunnels/sec) 
+INFO[0008] client #3 - progress  40% -> 200 tunnels took 2.871s (69.7 tunnels/sec) 
+INFO[0008] client #6 - progress  40% -> 200 tunnels took 2.873s (69.6 tunnels/sec) 
+INFO[0008] client #5 - progress  40% -> 200 tunnels took 2.852s (70.1 tunnels/sec) 
+INFO[0008] client #7 - progress  40% -> 200 tunnels took 2.780s (71.9 tunnels/sec) 
+INFO[0008] client #0 - progress  40% -> 200 tunnels took 2.753s (72.6 tunnels/sec) 
+INFO[0011] client #8 - progress  60% -> 200 tunnels took 3.898s (51.3 tunnels/sec) 
+INFO[0012] client #9 - progress  60% -> 200 tunnels took 4.096s (48.8 tunnels/sec) 
+INFO[0012] client #4 - progress  60% -> 200 tunnels took 4.097s (48.8 tunnels/sec) 
+INFO[0012] client #1 - progress  60% -> 200 tunnels took 4.093s (48.9 tunnels/sec) 
+INFO[0012] client #2 - progress  60% -> 200 tunnels took 4.102s (48.8 tunnels/sec) 
+INFO[0012] client #3 - progress  60% -> 200 tunnels took 4.281s (46.7 tunnels/sec) 
+INFO[0012] client #6 - progress  60% -> 200 tunnels took 4.265s (46.9 tunnels/sec) 
+INFO[0012] client #5 - progress  60% -> 200 tunnels took 4.287s (46.6 tunnels/sec) 
+INFO[0012] client #7 - progress  60% -> 200 tunnels took 4.293s (46.6 tunnels/sec) 
+INFO[0012] client #0 - progress  60% -> 200 tunnels took 4.292s (46.6 tunnels/sec) 
+INFO[0015] client #8 - progress  80% -> 200 tunnels took 3.929s (50.9 tunnels/sec) 
+INFO[0015] client #9 - progress  80% -> 200 tunnels took 3.856s (51.9 tunnels/sec) 
+INFO[0015] client #4 - progress  80% -> 200 tunnels took 3.850s (51.9 tunnels/sec) 
+INFO[0015] client #1 - progress  80% -> 200 tunnels took 3.840s (52.1 tunnels/sec) 
+INFO[0015] client #2 - progress  80% -> 200 tunnels took 3.830s (52.2 tunnels/sec) 
+INFO[0015] client #3 - progress  80% -> 200 tunnels took 3.648s (54.8 tunnels/sec) 
+INFO[0016] client #6 - progress  80% -> 200 tunnels took 3.646s (54.9 tunnels/sec) 
+INFO[0016] client #5 - progress  80% -> 200 tunnels took 3.661s (54.6 tunnels/sec) 
+INFO[0016] client #7 - progress  80% -> 200 tunnels took 3.660s (54.6 tunnels/sec) 
+INFO[0016] client #0 - progress  80% -> 200 tunnels took 3.666s (54.6 tunnels/sec) 
+INFO[0018] client #8 - progress  100% -> 200 tunnels took 2.903s (68.9 tunnels/sec) 
+INFO[0018] client #8 done => 1000 tunnels took 17.311s (57.8 tunnels/sec) 
+INFO[0018] client #9 - progress  100% -> 200 tunnels took 2.805s (71.3 tunnels/sec) 
+INFO[0018] client #9 done => 1000 tunnels took 17.514s (57.1 tunnels/sec) 
+INFO[0018] client #4 - progress  100% -> 200 tunnels took 2.805s (71.3 tunnels/sec) 
+INFO[0018] client #4 done => 1000 tunnels took 17.526s (57.1 tunnels/sec) 
+INFO[0018] client #1 - progress  100% -> 200 tunnels took 2.809s (71.2 tunnels/sec) 
+INFO[0018] client #1 done => 1000 tunnels took 17.544s (57.0 tunnels/sec) 
+INFO[0018] client #2 - progress  100% -> 200 tunnels took 2.807s (71.3 tunnels/sec) 
+INFO[0018] client #2 done => 1000 tunnels took 17.560s (56.9 tunnels/sec) 
+INFO[0018] client #6 - progress  100% -> 200 tunnels took 2.916s (68.6 tunnels/sec) 
+INFO[0018] client #6 done => 1000 tunnels took 17.700s (56.5 tunnels/sec) 
+INFO[0018] client #3 - progress  100% -> 200 tunnels took 2.959s (67.6 tunnels/sec) 
+INFO[0018] client #3 done => 1000 tunnels took 17.726s (56.4 tunnels/sec) 
+INFO[0018] client #5 - progress  100% -> 200 tunnels took 2.925s (68.4 tunnels/sec) 
+INFO[0018] client #5 done => 1000 tunnels took 17.764s (56.3 tunnels/sec) 
+INFO[0019] client #7 - progress  100% -> 200 tunnels took 2.924s (68.4 tunnels/sec) 
+INFO[0019] client #7 done => 1000 tunnels took 17.782s (56.2 tunnels/sec) 
+INFO[0019] client #0 - progress  100% -> 200 tunnels took 2.960s (67.6 tunnels/sec) 
+INFO[0019] client #0 done => 1000 tunnels took 17.839s (56.1 tunnels/sec) 
+INFO[0019] All clients done!                            
+INFO[0019] ========================================     
+INFO[0019]  RESULTS:                                    
+INFO[0019] ========================================     
+INFO[0019] 	Elapsed: 17.84 sec                          
+INFO[0019] 	Average: 560.6 req/sec                      
+INFO[0019] ========================================     
+time="2020-02-28 09:58:56.27255" level=info msg="Stopping agent" loc="agent/agent.go(269)" logger=agent
+time="2020-02-28 09:58:56.27261" level=info msg="Agent stopped" loc="agent/agent.go(291)" logger=agent
+--------------------------------------------------------------
+-> grpc-perf test finished (exit code: 0)
+-> checking VPP.. ok!
+-> checking vpp-agent.. ok!
+-> collecting system info to: /report/sys-info.txt
+-> collecting agent data..
+-> collecting VPP data to: /report/vpp-info.txt
+--------------------------------------------------------------------------------
+ ✓ Test run passed!
+--------------------------------------------------------------------------------
+-> sleeping for 5 seconds before stopping
+-> stopping vpp-agent (PID: 647)..
+-> stopping VPP (PID: 641)..
+-> processing profiles.. 
+./scripts/run_perf_test.sh: line 41: ests/perf/perf_test.sh: No such file or directory
+a72e536333854d6e68aa2953fe8bcb9f1527b5abf22d298842a07b722110d507
+```
+
+</details>
 
 Customize test parameters:
 
