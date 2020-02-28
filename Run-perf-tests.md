@@ -14,7 +14,7 @@ docker inspect perftest
 
 Now we can run containers with `--network perftest` to start them in network we created instead of default docker bridge.
 
-## Prometheus
+### Prometheus
 
 How to run prometheus:
 
@@ -62,7 +62,7 @@ scrape_configs:
 </details>
 
 
-## Grafana
+### Grafana
 
 How to run grafana:
 
