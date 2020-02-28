@@ -2146,7 +2146,7 @@ bash ./scripts/run_perf_test.sh 10000 10 5
 
 Using image built locally:
 
-```
+```sh
 # build dev image
 make dev-image
 
