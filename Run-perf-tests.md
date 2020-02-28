@@ -2138,6 +2138,7 @@ Here's example of perf test output:
 
 <details>
    <summary>perf test output</summary>
+
 ```sh
 ➤ AGENT_IMG=dev_vpp_agent bash ./scripts/run_perf_test.sh 1000 10 10
 Starting perf test run: 1000-req
