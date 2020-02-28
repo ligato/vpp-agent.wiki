@@ -2259,7 +2259,7 @@ a72e536333854d6e68aa2953fe8bcb9f1527b5abf22d298842a07b722110d507
 
 </details>
 
-Customize test parameters:
+### With custom test parameters
 
 ```sh
 # usage: run_perf_test.sh <client_req> <tunnels_per_req> <num_clients>
@@ -2271,7 +2271,7 @@ bash ./scripts/run_perf_test.sh 20000 100
 bash ./scripts/run_perf_test.sh 10000 10 5
 ```
 
-Using image built locally:
+### Using image built locally
 
 ```sh
 # build dev image
