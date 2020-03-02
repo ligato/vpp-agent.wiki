@@ -2134,9 +2134,10 @@ cd vpp-agent
 bash ./scripts/run_perf_test.sh
 ``` 
 
+<!--
 :warning: Please checkout branch `testing` if the following PR is not yet merged:
-
 ![GitHub issue/pull request detail](https://img.shields.io/github/pulls/detail/state/ligato/vpp-agent/1630?logo=github)
+-->
 
 Here's perf test output:
 
