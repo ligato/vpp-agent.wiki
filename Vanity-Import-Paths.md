@@ -38,10 +38,9 @@ Then we define the page that will be served to clients:
 </head></html>
 ```
 
-### Using canonical import path
+### Using canonical import path (before Go modules)
 
-
-⚠️ NOTE: There is no need to setup canonical import path for projects using Go modules, since `go.mod` files contains it already.
+⚠️ NOTE: No need to setup canonical import path for projects using Go modules! (`go.mod` files contains it already)
 
 With [canonical import paths](https://golang.org/s/go14customimport) we can restrict download of the go packages only to the vanity import path. This will make go command fail when trying to download the package directly from GitHub.
 
