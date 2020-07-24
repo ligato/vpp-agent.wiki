@@ -1,8 +1,6 @@
 VPP Agent has Telemetry plugin that exposes VPP statistics in Prometheus format through the default webserver running at port `9191`.
 
-The URL for the VPP metrics is `/metrics/vpp` (previously `/vpp`).
-
-NOTE⚠️ Following configuration samples work properly with `dev` branch only for now.
+The URL for the VPP metrics is `/metrics`.
 
 For more info about the Telemetry plugin go to: https://docs.ligato.io/en/latest/plugins/vpp-plugins/#telemetry
 
