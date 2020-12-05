@@ -2,6 +2,6 @@ Welcome to the vpp-agent wiki!
 
 ---
 
-NOTE: This WIKI contains various information like **proposal drafts**, **design/spec docs** which might contain info which is incomplete, **not implemented** or already **be out of date**. :warning: 
+Please, note that this wiki contains various documents like **proposal drafts**, **design/spec docs** which might contain **incomplete info**, describing something that was **not implemented** or might already **be out of date**. :warning: 
 
 The official documentation that is better maintained can be found at https://docs.ligato.io/ 👈🏼 
