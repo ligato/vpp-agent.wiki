@@ -1,5 +1,7 @@
 Welcome to the vpp-agent wiki!
 
-You can find various design documents here. However, there is a lot of incomplete information here. 
+---
 
-For a documentation to vpp-agent go to: https://docs.ligato.io/
+:warning: NOTE: This WIKI contains various information like proposal drafts, design/spec docs and some of those might be incomplete or out of date.
+
+The official documentation that is better maintained can be found at : https://docs.ligato.io/ 👈🏼 
