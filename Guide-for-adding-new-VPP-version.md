@@ -4,8 +4,12 @@ This document describes step-by-step process for adding support of a new VPP ver
 
 Steps
 1. add new version to `vpp.env`, but keep path to binapi code from previous version (`VPP_2101_BINAPI=plugins/vpp/binapi/vpp2009` to force overwriting
-2. regenerate binapi code - make generate-binapi VPP_VERSION=2101
+2. regenerate binapi code
   - this might throw issues if some plugin was renamed/removed
+  - to generate binapi without installing vpp to your host:
+    - run `make dev-image VPP_VERSION=2101` to build dev imaeg
+    - run the built image with volume mount for your vpp-agent source code (`--volume $(pwd):/src/ligato/vpp-agent`)
+    - inside image run `make generate-binapi VPP_VERSION=2101`
 3. try compile to the code
   - this might throw some compilation errors, but most likely not since recent VPP versions add xxx_v2 messages instead of breaking old ones
 4. run integration tests - `make integration-tests VPP_VERSION=2101`
